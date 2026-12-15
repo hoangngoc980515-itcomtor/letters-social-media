@@ -461,3 +461,51 @@ p {
     transition: none !important;
   }
 }
+/* ==================================
+   THÔNG TIN NGƯỜI ĐĂNG BÀI
+================================== */
+
+.post-author {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.post-author .post-username {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.post-details {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.post-details span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Trạng thái công khai */
+
+.post-visibility {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Biểu tượng quả địa cầu */
+
+.globe-icon {
+    width: 15px;
+    height: 15px;
+    color: #64748b;
+    flex-shrink: 0;
+}
