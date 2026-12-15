@@ -1,21 +1,65 @@
 import merryChristmas from "../assets/merry-christmas.png";
 
+// Danh sách câu hỏi ôn tập
+const reviewQuestions = [
+  {
+    id: 1,
+    question: "Rendering khác DOM Commit như thế nào?",
+    answer:
+      "Rendering là quá trình React gọi các Component để tính toán giao diện mới. DOM Commit là quá trình React áp dụng những thay đổi cần thiết vào DOM thực tế.",
+    file: "App.jsx",
+    example: 'console.log("Render App");',
+  },
+  {
+    id: 2,
+    question: "Vì sao không sửa trực tiếp post.likes++ trong State?",
+    answer:
+      "Vì State trong React cần được cập nhật theo nguyên tắc bất biến. Cần tạo mảng mới và Object mới thông qua setPosts để React nhận biết sự thay đổi.",
+    file: "App.jsx",
+    example: "{ ...post, likes: post.likes + 1 }",
+  },
+  {
+    id: 3,
+    question: "Vì sao cần key={post.id} khi dùng map()?",
+    answer:
+      "Key giúp React nhận diện từng bài viết trong danh sách. Khi thêm, xóa hoặc thay đổi vị trí bài viết, React có thể xác định đúng Component tương ứng.",
+    file: "NewsFeed.jsx",
+    example: "key={post.id}",
+  },
+  {
+    id: 4,
+    question: "Điều gì xảy ra khi NewsFeed bị unmount?",
+    answer:
+      "Khi NewsFeed bị unmount, React gỡ NewsFeed và các PostCard khỏi cây giao diện, đồng thời thực hiện hàm cleanup trong useEffect. Tuy nhiên, danh sách bài viết và số lượt thích vẫn được giữ nguyên vì State được quản lý tại Component cha App.",
+    file: "NewsFeed.jsx",
+    example: 'return () => console.log("NewsFeed: effect cleanup");',
+  },
+  {
+    id: 5,
+    question: "useEffect có phải công cụ xử lý mọi sự kiện click không?",
+    answer:
+      "Không. Sự kiện click được xử lý bằng onClick và handleLike. useEffect được sử dụng để đồng bộ tiêu đề trình duyệt và quan sát vòng đời của NewsFeed.",
+    file: "PostCard.jsx",
+    example: "onClick={() => onLike(post.id)}",
+  },
+];
+
 function RightSidebar() {
   return (
-    <aside className="right-sidebar" aria-label="Góc Giáng Sinh">
+    <aside className="right-sidebar">
+      {/* Banner Giáng Sinh */}
       <img
         className="christmas-banner"
         src={merryChristmas}
         alt="Merry Christmas"
       />
 
+      {/* Sự kiện sắp tới */}
       <section className="panel event-card" id="christmas-events">
         <h2>📅 Sự kiện sắp tới</h2>
 
         <div className="event-content">
-          <span className="event-icon" aria-hidden="true">
-            🎄
-          </span>
+          <span className="event-icon">🎄</span>
 
           <div>
             <strong>Giáng Sinh 2026</strong>
@@ -24,16 +68,74 @@ function RightSidebar() {
         </div>
       </section>
 
-      <section className="panel tips-card">
-        <h2>❄️ Góc nhỏ Giáng Sinh</h2>
+      {/* Câu hỏi và bài tập */}
+      <section className="panel review-card">
+        <h2>📚 Câu hỏi và bài tập</h2>
 
-        <ul>
-          <li>Trang trí giao diện theo chủ đề Noel.</li>
+        <p className="review-subtitle">BUỔI 5 • REACT FUNDAMENTALS</p>
 
-          <li>Thêm hiệu ứng tuyết rơi nhẹ nhàng.</li>
+        <div className="question-list">
+          {reviewQuestions.map((question) => (
+            <details className="question-item" key={question.id}>
+              <summary>
+                <span className="question-number">
+                  {String(question.id).padStart(2, "0")}
+                </span>
 
-          <li>Giữ trải nghiệm dễ nhìn, dễ sử dụng.</li>
-        </ul>
+                <span className="question-title">{question.question}</span>
+              </summary>
+
+              <div className="question-content">
+                <h4>✓ Câu trả lời</h4>
+
+                <p>{question.answer}</p>
+
+                <h5>Minh chứng: {question.file}</h5>
+
+                <pre className="code-example">
+                  <code>{question.example}</code>
+                </pre>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Bài tập bổ sung */}
+      <section className="panel exercise-card">
+        <h2>📝 Bài tập bổ sung</h2>
+
+        <p className="exercise-description">
+          Bổ sung 2 bài viết mẫu và quan sát tiêu đề tab trình duyệt.
+        </p>
+
+        <div className="exercise-result">
+          <div className="result-item">
+            <strong>5</strong>
+            <span>Ban đầu</span>
+          </div>
+
+          <span className="result-arrow">→</span>
+
+          <div className="result-item result-new">
+            <strong>7</strong>
+            <span>Sau bổ sung</span>
+          </div>
+        </div>
+
+        <div className="exercise-checklist">
+          <p>✓ Bổ sung dữ liệu trong posts.js</p>
+
+          <p>✓ Sử dụng map() tạo thêm PostCard</p>
+
+          <p>✓ Quan sát tiêu đề tab trình duyệt</p>
+
+          <p>✓ Kiểm tra chức năng tăng lượt thích</p>
+        </div>
+
+        <div className="exercise-note">
+          💡 Kỹ thuật: Props, State, map() và useEffect.
+        </div>
       </section>
     </aside>
   );

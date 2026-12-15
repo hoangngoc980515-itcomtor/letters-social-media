@@ -43,5 +43,27 @@ export const initialPosts = [
         content: "Cùng xây dựng Letters Social Mini!",
         likes: 3,
         avatar: "avatar-5.png"
+    },
+
+    // Bài tập bổ sung - Bài viết số 6
+    {
+        id: 6,
+        author: "Nguyễn Thị Hoang Ngọc",
+        username: "hoangngoc",
+        time: "14:30",
+        content: "Mình đã hiểu Props, Callback và Lifting State Up trong React!",
+        likes: 0,
+        avatar: "avatar-4.png"
+    },
+
+    // Bài tập bổ sung - Bài viết số 7
+    {
+        id: 7,
+        author: "Trần Minh Khang",
+        username: "minhkhang",
+        time: "15:00",
+        content: "Hoàn thành bài thực hành Buổi 5. Chúc cả lớp một mùa Giáng Sinh vui vẻ! 🎄",
+        likes: 0,
+        avatar: "avatar-5.png"
     }
 ];

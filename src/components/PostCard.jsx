@@ -3,22 +3,22 @@ function PostCard({ post, onLike }) {
 
   return (
     <article className="post-card">
+      {/* Ảnh đại diện */}
       <img
         className="post-avatar"
-        src={`${import.meta.env.BASE_URL}images/avatar-${post.id}.png`}
+        src={`${import.meta.env.BASE_URL}images/${post.avatar}`}
         alt={`Ảnh đại diện của ${post.author}`}
       />
 
       <div className="post-body">
+        {/* Thông tin người đăng */}
         <div className="post-meta">
-          {/* Tên người đăng và tên tài khoản */}
           <div className="post-author">
             <strong>{post.author}</strong>
 
             <span className="post-username">@{post.username}</span>
           </div>
 
-          {/* Thời gian và quyền riêng tư */}
           <div className="post-details">
             <span>{post.time}</span>
 
@@ -54,7 +54,7 @@ function PostCard({ post, onLike }) {
         {/* Nội dung bài viết */}
         <p className="post-content">{post.content}</p>
 
-        {/* Số lượt thích và nút Thích */}
+        {/* Thao tác bài viết */}
         <div className="post-actions">
           <span className="like-count">❤️ {post.likes} lượt thích</span>
 
@@ -64,6 +64,7 @@ function PostCard({ post, onLike }) {
         </div>
       </div>
 
+      {/* Trang trí bông tuyết */}
       <span className="card-snowflake" aria-hidden="true">
         ❄
       </span>

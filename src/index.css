@@ -466,46 +466,279 @@ p {
 ================================== */
 
 .post-author {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 8px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .post-author .post-username {
-    color: #64748b;
-    font-size: 14px;
-    font-weight: 400;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .post-details {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
-    color: #64748b;
-    font-size: 13px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+  color: #64748b;
+  font-size: 13px;
 }
 
 .post-details span {
-    color: #64748b;
-    font-size: 13px;
+  color: #64748b;
+  font-size: 13px;
 }
 
 /* Trạng thái công khai */
 
 .post-visibility {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
 /* Biểu tượng quả địa cầu */
 
 .globe-icon {
-    width: 15px;
-    height: 15px;
-    color: #64748b;
-    flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+/* ======================================
+   REVIEW QUESTIONS - CÂU HỎI ÔN TẬP
+====================================== */
+
+.review-card {
+  background: rgba(232, 243, 249, 0.96);
+  border: 2px solid white;
+  border-radius: 18px;
+  padding: 18px;
+  color: #214b65;
+  box-shadow: 0 4px 15px rgba(33, 75, 101, 0.08);
+}
+
+.review-card h2 {
+  font-size: 20px;
+  color: #214b65;
+  margin-bottom: 8px;
+}
+
+.review-subtitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #64859a;
+  margin-bottom: 18px;
+}
+
+/* Danh sách câu hỏi */
+
+.question-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.question-item {
+  background: #ffffff;
+  border: 1px solid #d7e5ed;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.2s ease;
+}
+
+.question-item:hover {
+  border-color: #8eb7cd;
+}
+
+/* Tiêu đề câu hỏi */
+
+.question-item summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.question-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.question-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  background: #e5f0f7;
+  border-radius: 7px;
+  color: #214b65;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.question-title {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Dấu cộng khi câu hỏi đang đóng */
+
+.question-item summary::after {
+  content: "+";
+  font-size: 20px;
+  font-weight: 600;
+  color: #47758e;
+}
+
+/* Dấu trừ khi câu hỏi đang mở */
+
+.question-item[open] summary::after {
+  content: "−";
+}
+
+.question-item[open] summary {
+  background: #f0f7fb;
+}
+
+/* Nội dung câu trả lời */
+
+.question-content {
+  padding: 14px;
+  border-top: 1px solid #d7e5ed;
+}
+
+.question-content h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: #247343;
+}
+
+.question-content p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #334155;
+  margin: 0;
+}
+
+.question-content h5 {
+  font-size: 11px;
+  color: #64748b;
+  margin: 14px 0 6px;
+}
+
+/* Khung minh chứng code */
+
+.code-example {
+  background: #edf3f7;
+  border-left: 3px solid #648fa9;
+  border-radius: 6px;
+  padding: 10px;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-example code {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.6;
+  color: #214b65;
+}
+
+/* ======================================
+   EXERCISE - BÀI TẬP BỔ SUNG
+====================================== */
+
+.exercise-card {
+  background: rgba(232, 243, 231, 0.96);
+  border: 2px solid white;
+  border-radius: 18px;
+  padding: 18px;
+  color: #256438;
+  box-shadow: 0 4px 15px rgba(37, 100, 56, 0.08);
+}
+
+.exercise-card h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+  color: #256438;
+}
+
+.exercise-description {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Kết quả từ 5 bài lên 7 bài */
+
+.exercise-result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  padding: 18px 10px;
+  margin: 16px 0;
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.result-item strong {
+  font-size: 32px;
+  color: #64748b;
+}
+
+.result-item span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.result-new strong {
+  color: #256438;
+}
+
+.result-arrow {
+  font-size: 25px;
+  color: #256438;
+}
+
+/* Danh sách yêu cầu bài tập */
+
+.exercise-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.exercise-checklist p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #256438;
+}
+
+/* Ghi chú kỹ thuật */
+
+.exercise-note {
+  background: #d6ead7;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.7;
 }
