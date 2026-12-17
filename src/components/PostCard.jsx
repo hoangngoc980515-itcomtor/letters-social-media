@@ -1,5 +1,11 @@
-function PostCard({ post, onLike }) {
+import ToSangTuKhoa from "./ToSangTuKhoa";
+
+function PostCard({ post, onLike, tuKhoa }) {
   console.log("Render PostCard:", post.id);
+
+  // Tìm bằng "@username" thì chỉ tô sáng username, không tô tên và nội dung
+  const timTheoTenDangNhap = tuKhoa.trim().startsWith("@");
+  const tuKhoaChoTenVaNoiDung = timTheoTenDangNhap ? "" : tuKhoa;
 
   return (
     <article className="post-card">
@@ -14,9 +20,13 @@ function PostCard({ post, onLike }) {
         {/* Thông tin người đăng */}
         <div className="post-meta">
           <div className="post-author">
-            <strong>{post.author}</strong>
+            <strong>
+              <ToSangTuKhoa vanBan={post.author} tuKhoa={tuKhoaChoTenVaNoiDung} />
+            </strong>
 
-            <span className="post-username">@{post.username}</span>
+            <span className="post-username">
+              @<ToSangTuKhoa vanBan={post.username} tuKhoa={tuKhoa} />
+            </span>
           </div>
 
           <div className="post-details">
@@ -52,7 +62,9 @@ function PostCard({ post, onLike }) {
         </div>
 
         {/* Nội dung bài viết */}
-        <p className="post-content">{post.content}</p>
+        <p className="post-content">
+          <ToSangTuKhoa vanBan={post.content} tuKhoa={tuKhoaChoTenVaNoiDung} />
+        </p>
 
         {/* Thao tác bài viết */}
         <div className="post-actions">
