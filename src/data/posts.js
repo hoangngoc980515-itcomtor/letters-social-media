@@ -1,48 +1,100 @@
+import { truocDay } from "../tienIch/thoiGian";
+
+// Mỗi bài viết gồm:
+//  - id, author, username, content, likes, avatar: như các buổi trước
+//  - thoiGianDang: mốc thời gian đăng bài (để hiện "5 phút trước")
+//  - daThich: người dùng hiện tại đã bấm Thích chưa (true/false)
+//  - binhLuan: danh sách bình luận của bài
 export const initialPosts = [
   {
     id: 1,
     author: "Nguyễn Minh Anh",
     username: "minhanh",
-    time: "08:30",
+    thoiGianDang: truocDay({ ngay: 2, gio: 3 }),
     content: "Hôm nay bắt đầu học React!",
     likes: 4,
+    daThich: false,
     avatar: "avatar-1.png",
+    binhLuan: [
+      {
+        id: 101,
+        tacGia: "Trần Quốc Bảo",
+        tenDangNhap: "quocbao",
+        anhDaiDien: "avatar-2.png",
+        noiDung: "Cố lên nha, React vui lắm! 💪",
+        thoiGian: truocDay({ ngay: 2, gio: 2 }),
+      },
+    ],
   },
   {
     id: 2,
     author: "Trần Quốc Bảo",
     username: "quocbao",
-    time: "09:15",
+    thoiGianDang: truocDay({ ngay: 1, gio: 5 }),
     content: "Mình vừa tạo Component đầu tiên.",
     likes: 7,
+    daThich: false,
     avatar: "avatar-2.png",
+    binhLuan: [
+      {
+        id: 201,
+        tacGia: "Lê Hoài Nam",
+        tenDangNhap: "hoainam",
+        anhDaiDien: "avatar-3.png",
+        noiDung: "Component đầu tiên của mình là cái nút bấm 😆",
+        thoiGian: truocDay({ ngay: 1, gio: 4 }),
+      },
+      {
+        id: 202,
+        tacGia: "Phạm Thu Hà",
+        tenDangNhap: "thuha",
+        anhDaiDien: "avatar-4.png",
+        noiDung: "Nhớ tên Component phải viết hoa chữ cái đầu nha!",
+        thoiGian: truocDay({ ngay: 1, gio: 3 }),
+      },
+    ],
   },
   {
     id: 3,
     author: "Lê Hoài Nam",
     username: "hoainam",
-    time: "10:00",
+    thoiGianDang: truocDay({ gio: 9 }),
     content: "Props giúp tái sử dụng giao diện.",
     likes: 2,
+    daThich: false,
     avatar: "avatar-3.png",
+    binhLuan: [],
   },
   {
     id: 4,
     author: "Phạm Thu Hà",
     username: "thuha",
-    time: "11:20",
+    thoiGianDang: truocDay({ gio: 6 }),
     content: "State thay đổi, giao diện cập nhật.",
     likes: 9,
+    daThich: false,
     avatar: "avatar-4.png",
+    binhLuan: [
+      {
+        id: 401,
+        tacGia: "Võ Gia Huy",
+        tenDangNhap: "giahuy",
+        anhDaiDien: "avatar-5.png",
+        noiDung: "Chuẩn luôn! Gọi setState là React render lại.",
+        thoiGian: truocDay({ gio: 5 }),
+      },
+    ],
   },
   {
     id: 5,
     author: "Võ Gia Huy",
     username: "giahuy",
-    time: "13:45",
+    thoiGianDang: truocDay({ gio: 3 }),
     content: "Cùng xây dựng Letters Social Mini!",
     likes: 3,
+    daThich: false,
     avatar: "avatar-5.png",
+    binhLuan: [],
   },
 
   // Bài tập bổ sung - Bài viết số 6
@@ -50,10 +102,12 @@ export const initialPosts = [
     id: 6,
     author: "Nguyễn Thị Hoàng Ngọc",
     username: "hoangngoc",
-    time: "14:30",
+    thoiGianDang: truocDay({ gio: 1, phut: 20 }),
     content: "Mình đã hiểu Props, Callback và Lifting State Up trong React!",
     likes: 0,
+    daThich: false,
     avatar: "avatar-4.png",
+    binhLuan: [],
   },
 
   // Bài tập bổ sung - Bài viết số 7
@@ -61,10 +115,12 @@ export const initialPosts = [
     id: 7,
     author: "Trần Minh Khang",
     username: "minhkhang",
-    time: "15:00",
+    thoiGianDang: truocDay({ phut: 15 }),
     content:
       "Hoàn thành bài thực hành Buổi 5. Chúc cả lớp một mùa Giáng Sinh vui vẻ! 🎄",
     likes: 0,
+    daThich: false,
     avatar: "avatar-5.png",
+    binhLuan: [],
   },
 ];

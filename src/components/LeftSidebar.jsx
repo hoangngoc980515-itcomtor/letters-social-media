@@ -1,6 +1,13 @@
 import classAvatar from "../assets/class-avatar.png";
+import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 
-function LeftSidebar() {
+function LeftSidebar({ manHinh, khiChuyenManHinh }) {
+    const laTrangCuaToi =
+        manHinh.loai === "caNhan" && manHinh.tenDangNhap === nguoiDungHienTai.tenDangNhap;
+
+    // Trả về class "active" cho mục đang được chọn
+    const lopMenu = (dangChon) => (dangChon ? "menu-item active" : "menu-item");
+
     return (
         <aside className="left-sidebar" aria-label="Thông tin lớp">
 
@@ -24,12 +31,12 @@ function LeftSidebar() {
 
             <nav className="side-menu" aria-label="Menu">
 
-                <a
-                    className="menu-item active"
-                    href="#feed-area"
+                <button
+                    className={lopMenu(manHinh.loai === "bangTin")}
+                    onClick={() => khiChuyenManHinh({ loai: "bangTin" })}
                 >
                     🏠 Bảng tin
-                </a>
+                </button>
 
                 <button
                     className="menu-item"
@@ -40,11 +47,19 @@ function LeftSidebar() {
                 </button>
 
                 <button
-                    className="menu-item"
-                    disabled
-                    title="Chưa triển khai"
+                    className={lopMenu(manHinh.loai === "thanhVien")}
+                    onClick={() => khiChuyenManHinh({ loai: "thanhVien" })}
                 >
                     👥 Thành viên
+                </button>
+
+                <button
+                    className={lopMenu(laTrangCuaToi)}
+                    onClick={() =>
+                        khiChuyenManHinh({ loai: "caNhan", tenDangNhap: nguoiDungHienTai.tenDangNhap })
+                    }
+                >
+                    👤 Trang của tôi
                 </button>
 
                 <a

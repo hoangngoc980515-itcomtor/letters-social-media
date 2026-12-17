@@ -1,14 +1,9 @@
 import { useRef, useState } from "react";
 import ThanhTimKiem from "./ThanhTimKiem";
 import { useBamRaNgoai } from "../tienIch/useBamRaNgoai";
-
-// Người dùng đang đăng nhập (tạm thời ghi cứng, sau này lấy từ đăng nhập)
-const nguoiDungHienTai = {
-  ten: "Nguyễn Thị Hoàng Ngọc",
-  tenNgan: "Hoàng Ngọc",
-  tenDangNhap: "hoangngoc",
-  anhDaiDien: "avatar-4.png",
-};
+import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
+import { sapXepBaiViet } from "../tienIch/xuLyBaiViet";
+import { thoiGianTuongDoi } from "../tienIch/thoiGian";
 
 // Số thông báo hiển thị = 3 bài viết mới nhất
 const SO_THONG_BAO = 3;
@@ -17,10 +12,22 @@ const SO_THONG_BAO = 3;
 // COMPONENT: DauTrang (Header)
 // Gồm 2 phần:
 //  1. Banner Giáng Sinh (cuộn đi bình thường)
-//  2. Thanh công cụ DÍNH trên cùng: tìm kiếm, điều hướng,
-//     thông báo, menu tài khoản
+//  2. Thanh công cụ DÍNH trên cùng: điều hướng, tìm kiếm,
+//     đổi giao diện sáng/tối, thông báo, menu tài khoản
 // =============================================================
-function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiViet }) {
+function DauTrang({
+  tuKhoaTimKiem,
+  khiDoiTuKhoa,
+  danhSachNguoiDung,
+  danhSachBaiViet,
+  manHinh,
+  khiChuyenManHinh,
+  khiMoTrangCaNhan,
+  cheDoToi,
+  khiDoiGiaoDien,
+  khiKhoiPhucDuLieu,
+  bayGio,
+}) {
   // Menu nào đang mở: null (không mở) | "thongBao" | "taiKhoan"
   // -> Dùng 1 state thay vì 2 biến true/false để đảm bảo chỉ mở 1 menu một lúc
   const [menuDangMo, setMenuDangMo] = useState(null);
@@ -29,8 +36,8 @@ function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiV
   const khungMenu = useRef(null);
   useBamRaNgoai(khungMenu, () => setMenuDangMo(null));
 
-  // Thông báo dẫn xuất từ dữ liệu bài viết: những bài đăng gần nhất
-  const danhSachThongBao = danhSachBaiViet.slice(-SO_THONG_BAO).reverse();
+  // Thông báo dẫn xuất từ dữ liệu bài viết: những bài đăng mới nhất
+  const danhSachThongBao = sapXepBaiViet(danhSachBaiViet, "moiNhat").slice(0, SO_THONG_BAO);
   const soThongBaoChuaXem = daXemThongBao ? 0 : danhSachThongBao.length;
 
   function batTatMenu(tenMenu) {
@@ -38,6 +45,12 @@ function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiV
     if (tenMenu === "thongBao") {
       setDaXemThongBao(true);
     }
+  }
+
+  // Chọn 1 mục trong menu: đóng menu rồi mới làm việc tương ứng
+  function chonMuc(hanhDong) {
+    setMenuDangMo(null);
+    hanhDong();
   }
 
   const duongDanAnh = (tenAnh) => `${import.meta.env.BASE_URL}images/${tenAnh}`;
@@ -62,10 +75,18 @@ function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiV
       <div className="thanh-cong-cu">
         <div className="thanh-cong-cu-ben-trong">
           <nav className="menu-dieu-huong" aria-label="Điều hướng chính">
-            <a className="nut-dieu-huong dang-chon" href="#feed-area" title="Trang chủ">
+            <button
+              className={manHinh.loai === "bangTin" ? "nut-dieu-huong dang-chon" : "nut-dieu-huong"}
+              onClick={() => khiChuyenManHinh({ loai: "bangTin" })}
+              title="Trang chủ"
+            >
               🏠 <span>Trang chủ</span>
-            </a>
-            <button className="nut-dieu-huong" disabled title="Chưa triển khai">
+            </button>
+            <button
+              className={manHinh.loai === "thanhVien" ? "nut-dieu-huong dang-chon" : "nut-dieu-huong"}
+              onClick={() => khiChuyenManHinh({ loai: "thanhVien" })}
+              title="Thành viên"
+            >
               👥 <span>Thành viên</span>
             </button>
           </nav>
@@ -74,13 +95,24 @@ function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiV
             tuKhoa={tuKhoaTimKiem}
             khiDoiTuKhoa={khiDoiTuKhoa}
             danhSachNguoiDung={danhSachNguoiDung}
+            khiChonNguoiDung={khiMoTrangCaNhan}
           />
 
           <div className="cum-ben-phai" ref={khungMenu}>
+            {/* --- Nút đổi giao diện sáng / tối --- */}
+            <button
+              className="nut-tron"
+              onClick={khiDoiGiaoDien}
+              aria-label={cheDoToi ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
+              title={cheDoToi ? "Giao diện sáng" : "Giao diện tối"}
+            >
+              {cheDoToi ? "☀️" : "🌙"}
+            </button>
+
             {/* --- Nút thông báo --- */}
             <div className="khung-menu">
               <button
-                className="nut-thong-bao"
+                className="nut-tron"
                 onClick={() => batTatMenu("thongBao")}
                 aria-expanded={menuDangMo === "thongBao"}
                 aria-label={`Thông báo (${soThongBaoChuaXem} chưa xem)`}
@@ -95,13 +127,17 @@ function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiV
                 <div className="hop-tha-xuong">
                   <h3>🔔 Thông báo</h3>
                   {danhSachThongBao.map((baiViet) => (
-                    <div className="muc-thong-bao" key={baiViet.id}>
+                    <button
+                      className="muc-thong-bao"
+                      key={baiViet.id}
+                      onClick={() => chonMuc(() => khiMoTrangCaNhan(baiViet.username))}
+                    >
                       <img src={duongDanAnh(baiViet.avatar)} alt="" />
-                      <p>
+                      <span>
                         <strong>{baiViet.author}</strong> vừa đăng bài viết mới
-                        <small>lúc {baiViet.time}</small>
-                      </p>
-                    </div>
+                        <small>{thoiGianTuongDoi(baiViet.thoiGianDang, bayGio)}</small>
+                      </span>
+                    </button>
                   ))}
                 </div>
               )}
@@ -128,11 +164,17 @@ function DauTrang({ tuKhoaTimKiem, khiDoiTuKhoa, danhSachNguoiDung, danhSachBaiV
                       <small>@{nguoiDungHienTai.tenDangNhap}</small>
                     </p>
                   </div>
-                  <button className="muc-menu" disabled title="Chưa triển khai">
+                  <button
+                    className="muc-menu"
+                    onClick={() => chonMuc(() => khiMoTrangCaNhan(nguoiDungHienTai.tenDangNhap))}
+                  >
                     👤 Trang cá nhân
                   </button>
-                  <button className="muc-menu" disabled title="Chưa triển khai">
-                    ⚙️ Cài đặt
+                  <button className="muc-menu" onClick={() => chonMuc(khiDoiGiaoDien)}>
+                    {cheDoToi ? "☀️ Giao diện sáng" : "🌙 Giao diện tối"}
+                  </button>
+                  <button className="muc-menu" onClick={() => chonMuc(khiKhoiPhucDuLieu)}>
+                    🔄 Khôi phục dữ liệu mẫu
                   </button>
                   <button className="muc-menu" disabled title="Chưa triển khai">
                     🚪 Đăng xuất

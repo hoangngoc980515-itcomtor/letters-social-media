@@ -44,7 +44,7 @@ export function locBaiViet(danhSachBaiViet, tuKhoa) {
 }
 
 // Lấy danh sách người dùng KHÔNG TRÙNG LẶP từ các bài viết,
-// kèm số bài viết của từng người.
+// kèm số bài viết và tổng lượt thích của từng người.
 export function layDanhSachNguoiDung(danhSachBaiViet) {
   const bangNguoiDung = new Map(); // key: username, value: thông tin người dùng
 
@@ -53,12 +53,14 @@ export function layDanhSachNguoiDung(danhSachBaiViet) {
 
     if (nguoiDungDaCo) {
       nguoiDungDaCo.soBaiViet += 1;
+      nguoiDungDaCo.tongLuotThich += baiViet.likes;
     } else {
       bangNguoiDung.set(baiViet.username, {
         ten: baiViet.author,
         tenDangNhap: baiViet.username,
         anhDaiDien: baiViet.avatar,
         soBaiViet: 1,
+        tongLuotThich: baiViet.likes,
       });
     }
   }

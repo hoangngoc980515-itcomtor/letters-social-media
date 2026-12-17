@@ -1,16 +1,58 @@
-# React + Vite
+# 💌 Letters Social Mini
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + Vite**, phiên bản Giáng Sinh 2026 🎄.
 
-Currently, two official plugins are available:
+🔗 **Xem trực tiếp:** https://hoangngoc980515-itcomtor.github.io/letters-social-media/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Chức năng
 
-## React Compiler
+- 🔍 **Tìm kiếm** theo tên, `@username` hoặc nội dung, không cần gõ dấu ("ngoc" vẫn ra "Ngọc"), có gợi ý người dùng và tô sáng chữ tìm thấy
+- 📌 **Header dính** trên cùng: điều hướng, thông báo, menu tài khoản
+- 👍 **Thích / bỏ thích** (bấm lần nữa để bỏ thích)
+- 💬 **Bình luận** dưới mỗi bài viết
+- ✏️ **Sửa / xóa** bài viết của chính mình qua nút "⋯"
+- 🕒 **Thời gian tương đối**: "Vừa xong", "5 phút trước", "Hôm qua"... tự cập nhật mỗi phút
+- 👥 **Trang Thành viên** và 👤 **Trang cá nhân** của từng người
+- 🗂️ **Lọc** (Tất cả / Đã thích / Bài của tôi) và **sắp xếp** (Mới nhất / Nhiều lượt thích / Nhiều bình luận)
+- 💾 **Lưu dữ liệu** vào localStorage: F5 không mất lượt thích, bình luận
+- 🌙 **Giao diện sáng / tối**
+- 📱 **Responsive**: trên điện thoại ẩn 2 cột bên, có thanh menu dưới cùng
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Chạy dự án
 
-## Expanding the ESLint configuration
+```bash
+npm install      # cài thư viện (chỉ cần 1 lần)
+npm run dev      # chạy thử ở máy, mở link hiện ra trong terminal
+npm run build    # đóng gói vào thư mục docs/ để đưa lên GitHub Pages
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Cấu trúc thư mục
+
+```
+src/
+├── App.jsx                  Component gốc: giữ state chung, chứa các hàm xử lý
+├── components/
+│   ├── DauTrang.jsx         Header + thanh công cụ dính
+│   ├── ThanhTimKiem.jsx     Ô tìm kiếm + gợi ý người dùng
+│   ├── ToSangTuKhoa.jsx     Tô vàng chữ khớp từ khóa
+│   ├── NewsFeed.jsx         Bảng tin + thanh lọc / sắp xếp
+│   ├── PostCard.jsx         Một bài viết (thích, bình luận, sửa, xóa)
+│   ├── KhungBinhLuan.jsx    Danh sách + ô nhập bình luận
+│   ├── MenuTuyChon.jsx      Menu "⋯" (Sửa / Xóa)
+│   ├── TrangThanhVien.jsx   Trang danh sách thành viên
+│   ├── TrangCaNhan.jsx      Trang cá nhân 1 người
+│   ├── ThanhDieuHuongDuoi.jsx  Menu dưới cùng trên điện thoại
+│   └── LeftSidebar.jsx, RightSidebar.jsx, Footer.jsx
+├── data/
+│   ├── posts.js             Dữ liệu bài viết mẫu
+│   └── nguoiDungHienTai.js  Người dùng đang đăng nhập
+└── tienIch/                 Hàm tiện ích và custom hook tự viết
+    ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng
+    ├── xuLyBaiViet.js       Sắp xếp và lọc bảng tin
+    ├── thoiGian.js          "5 phút trước"...
+    ├── useLuuTru.js         Hook lưu state vào localStorage
+    ├── useDongHo.js         Hook đồng hồ tự cập nhật mỗi phút
+    └── useBamRaNgoai.js     Hook đóng menu khi bấm ra ngoài
+```
+
+📖 Giải thích chi tiết các kỹ thuật React đã dùng: xem [ON_TAP_VAN_DAP.md](ON_TAP_VAN_DAP.md).

@@ -4,40 +4,122 @@ import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
 import LeftSidebar from "./components/LeftSidebar";
 import RightSidebar from "./components/RightSidebar";
+import TrangThanhVien from "./components/TrangThanhVien";
+import TrangCaNhan from "./components/TrangCaNhan";
+import ThanhDieuHuongDuoi from "./components/ThanhDieuHuongDuoi";
 import { initialPosts } from "./data/posts";
+import { nguoiDungHienTai } from "./data/nguoiDungHienTai";
 import { locBaiViet, layDanhSachNguoiDung } from "./tienIch/xuLyChuoi";
+import { sapXepBaiViet, locTheoBoLoc } from "./tienIch/xuLyBaiViet";
+import { useLuuTru } from "./tienIch/useLuuTru";
+import { useDongHo } from "./tienIch/useDongHo";
 
 function App() {
-  const [posts, setPosts] = useState(initialPosts);
+  // ================= 1. STATE =================
+  // posts và cheDoToi được LƯU VÀO localStorage (F5 không mất)
+  const [posts, setPosts] = useLuuTru("letters-social:bai-viet", initialPosts);
+  const [cheDoToi, setCheDoToi] = useLuuTru("letters-social:che-do-toi", false);
+
   const [showFeed, setShowFeed] = useState(true);
   // State lưu từ khóa tìm kiếm - đặt ở App (component cha) để cả
   // DauTrang (nơi nhập) và NewsFeed (nơi hiển thị) cùng dùng được -> Lifting State Up
   const [tuKhoaTimKiem, setTuKhoaTimKiem] = useState("");
-  console.log("Render App");
+  const [kieuSapXep, setKieuSapXep] = useState("moiNhat");
+  const [boLoc, setBoLoc] = useState("tatCa");
+  // Màn hình đang xem: { loai: "bangTin" } | { loai: "thanhVien" } | { loai: "caNhan", tenDangNhap }
+  const [manHinh, setManHinh] = useState({ loai: "bangTin" });
 
-  // Dữ liệu dẫn xuất (derived data): tính từ state có sẵn mỗi lần render,
-  // KHÔNG tạo thêm state và KHÔNG cần useEffect
-  const baiVietDaLoc = locBaiViet(posts, tuKhoaTimKiem);
+  // Giờ hiện tại, tự cập nhật mỗi phút (để "5 phút trước" tự đổi)
+  const bayGio = useDongHo();
+
+  // ================= 2. DỮ LIỆU DẪN XUẤT =================
+  // Tính ra từ state có sẵn mỗi lần render: KHÔNG tạo thêm state, KHÔNG cần useEffect
   const danhSachNguoiDung = layDanhSachNguoiDung(posts);
+  const baiVietSauTimKiem = locBaiViet(posts, tuKhoaTimKiem);
+  const baiVietSauLoc = locTheoBoLoc(baiVietSauTimKiem, boLoc, nguoiDungHienTai.tenDangNhap);
+  const baiVietHienThi = sapXepBaiViet(baiVietSauLoc, kieuSapXep);
 
-  function xuLyDoiTuKhoa(tuKhoaMoi) {
-    setTuKhoaTimKiem(tuKhoaMoi);
-    // Đang ẩn bảng tin mà người dùng gõ tìm kiếm -> tự hiện lại bảng tin
-    if (tuKhoaMoi.trim() !== "") {
-      setShowFeed(true);
-    }
-  }
-
-  function handleLike(id) {
-    setPosts(prev => prev.map(post =>
-      post.id === id ? { ...post, likes: post.likes + 1 } : post
-    ));
-  }
-
+  // ================= 3. EFFECT (đồng bộ với bên ngoài React) =================
   useEffect(() => {
     document.title = `Letters Social - ${posts.length} bài viết`;
   }, [posts.length]);
 
+  // Gắn thuộc tính data-giao-dien lên thẻ <html> để CSS đổi màu sáng / tối
+  useEffect(() => {
+    document.documentElement.dataset.giaoDien = cheDoToi ? "toi" : "sang";
+  }, [cheDoToi]);
+
+  // ================= 4. HÀM XỬ LÝ SỰ KIỆN =================
+  // Thích dạng bật / tắt: đang thích thì bỏ thích (-1), chưa thích thì thích (+1)
+  function handleLike(id) {
+    setPosts(prev => prev.map(post =>
+      post.id === id
+        ? { ...post, daThich: !post.daThich, likes: post.daThich ? post.likes - 1 : post.likes + 1 }
+        : post
+    ));
+  }
+
+  function xuLyBinhLuan(idBaiViet, noiDung) {
+    const binhLuanMoi = {
+      id: Date.now(),
+      tacGia: nguoiDungHienTai.ten,
+      tenDangNhap: nguoiDungHienTai.tenDangNhap,
+      anhDaiDien: nguoiDungHienTai.anhDaiDien,
+      noiDung,
+      thoiGian: Date.now(),
+    };
+    setPosts(prev => prev.map(post =>
+      post.id === idBaiViet
+        ? { ...post, binhLuan: [...post.binhLuan, binhLuanMoi] } // tạo mảng bình luận MỚI
+        : post
+    ));
+  }
+
+  function xuLySuaBaiViet(id, noiDungMoi) {
+    setPosts(prev => prev.map(post =>
+      post.id === id ? { ...post, content: noiDungMoi, daChinhSua: true } : post
+    ));
+  }
+
+  function xuLyXoaBaiViet(id) {
+    setPosts(prev => prev.filter(post => post.id !== id)); // giữ lại các bài KHÁC id cần xóa
+  }
+
+  function khoiPhucDuLieuMau() {
+    if (window.confirm("Khôi phục dữ liệu mẫu? Lượt thích, bình luận và chỉnh sửa sẽ bị xóa.")) {
+      setPosts(initialPosts);
+    }
+  }
+
+  function chuyenManHinh(manHinhMoi) {
+    setManHinh(manHinhMoi);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function moTrangCaNhan(tenDangNhap) {
+    chuyenManHinh({ loai: "caNhan", tenDangNhap });
+  }
+
+  function xuLyDoiTuKhoa(tuKhoaMoi) {
+    setTuKhoaTimKiem(tuKhoaMoi);
+    // Gõ tìm kiếm -> tự quay về bảng tin và hiện bảng tin nếu đang ẩn
+    if (tuKhoaMoi.trim() !== "") {
+      setShowFeed(true);
+      setManHinh({ loai: "bangTin" });
+    }
+  }
+
+  // Gom các props mà mọi PostCard đều cần vào 1 object, rồi truyền bằng {...hanhDongBaiViet}
+  const hanhDongBaiViet = {
+    onLike: handleLike,
+    onBinhLuan: xuLyBinhLuan,
+    onSua: xuLySuaBaiViet,
+    onXoa: xuLyXoaBaiViet,
+    onMoTrangCaNhan: moTrangCaNhan,
+    bayGio,
+  };
+
+  // ================= 5. GIAO DIỆN (JSX) =================
   return (
     <>
       <DauTrang
@@ -45,30 +127,66 @@ function App() {
         khiDoiTuKhoa={xuLyDoiTuKhoa}
         danhSachNguoiDung={danhSachNguoiDung}
         danhSachBaiViet={posts}
+        manHinh={manHinh}
+        khiChuyenManHinh={chuyenManHinh}
+        khiMoTrangCaNhan={moTrangCaNhan}
+        cheDoToi={cheDoToi}
+        khiDoiGiaoDien={() => setCheDoToi(cu => !cu)}
+        khiKhoiPhucDuLieu={khoiPhucDuLieuMau}
+        bayGio={bayGio}
       />
       <div className="page">
-        <LeftSidebar />
+        <LeftSidebar manHinh={manHinh} khiChuyenManHinh={chuyenManHinh} />
         <main className="feed-panel" id="feed-area">
-          <div className="feed-heading">
-            <h2>📣 Bảng tin lớp</h2>
-            <button className="toggle-button" aria-expanded={showFeed} onClick={() => setShowFeed(prev => !prev)}>
-              {showFeed ? "◉ Ẩn bảng tin" : "◉ Hiện bảng tin"}
-            </button>
-          </div>
-          <p className="feed-description">Chia sẻ, học tập và cùng xây dựng dự án Letters Social Mini! 🎄</p>
-          {showFeed && (
-            <NewsFeed
-              posts={baiVietDaLoc}
-              onLike={handleLike}
-              tuKhoa={tuKhoaTimKiem}
-              tongSoBaiViet={posts.length}
-              khiXoaTuKhoa={() => setTuKhoaTimKiem("")}
+          {/* Hiện màn hình tương ứng với state manHinh (conditional rendering) */}
+          {manHinh.loai === "bangTin" && (
+            <>
+              <div className="feed-heading">
+                <h2>📣 Bảng tin lớp</h2>
+                <button className="toggle-button" aria-expanded={showFeed} onClick={() => setShowFeed(prev => !prev)}>
+                  {showFeed ? "◉ Ẩn bảng tin" : "◉ Hiện bảng tin"}
+                </button>
+              </div>
+              <p className="feed-description">Chia sẻ, học tập và cùng xây dựng dự án Letters Social Mini! 🎄</p>
+              {showFeed && (
+                <NewsFeed
+                  posts={baiVietHienThi}
+                  tuKhoa={tuKhoaTimKiem}
+                  tongSoBaiViet={posts.length}
+                  khiXoaTuKhoa={() => setTuKhoaTimKiem("")}
+                  kieuSapXep={kieuSapXep}
+                  khiDoiKieuSapXep={setKieuSapXep}
+                  boLoc={boLoc}
+                  khiDoiBoLoc={setBoLoc}
+                  {...hanhDongBaiViet}
+                />
+              )}
+            </>
+          )}
+
+          {manHinh.loai === "thanhVien" && (
+            <TrangThanhVien danhSachNguoiDung={danhSachNguoiDung} khiMoTrangCaNhan={moTrangCaNhan} />
+          )}
+
+          {manHinh.loai === "caNhan" && (
+            <TrangCaNhan
+              tenDangNhap={manHinh.tenDangNhap}
+              danhSachBaiViet={posts}
+              danhSachNguoiDung={danhSachNguoiDung}
+              khiQuayLai={() => chuyenManHinh({ loai: "bangTin" })}
+              {...hanhDongBaiViet}
             />
           )}
         </main>
         <RightSidebar />
       </div>
       <Footer />
+      <ThanhDieuHuongDuoi
+        manHinh={manHinh}
+        khiChuyenManHinh={chuyenManHinh}
+        cheDoToi={cheDoToi}
+        khiDoiGiaoDien={() => setCheDoToi(cu => !cu)}
+      />
       <div className="snow-layer" aria-hidden="true">
         {Array.from({ length: 18 }, (_, index) => (
           <span key={index} style={{ left: `${(index * 37) % 100}%`, animationDelay: `${-(index * 1.7)}s`, animationDuration: `${10 + index % 7}s`, fontSize: `${12 + (index % 4) * 4}px` }}>❄</span>

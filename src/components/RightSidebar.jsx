@@ -8,7 +8,7 @@ const reviewQuestions = [
     answer:
       "Rendering là quá trình React gọi các Component để tính toán giao diện mới. DOM Commit là quá trình React áp dụng những thay đổi cần thiết vào DOM thực tế.",
     file: "App.jsx",
-    example: 'console.log("Render App");',
+    example: "setPosts(...) → React gọi lại App() (Render) → cập nhật DOM (Commit)",
   },
   {
     id: 2,
@@ -16,7 +16,7 @@ const reviewQuestions = [
     answer:
       "Vì State trong React cần được cập nhật theo nguyên tắc bất biến. Cần tạo mảng mới và Object mới thông qua setPosts để React nhận biết sự thay đổi.",
     file: "App.jsx",
-    example: "{ ...post, likes: post.likes + 1 }",
+    example: "{ ...post, daThich: !post.daThich, likes: post.daThich ? post.likes - 1 : post.likes + 1 }",
   },
   {
     id: 3,

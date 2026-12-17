@@ -1,40 +1,87 @@
+import { useState } from "react";
 import ToSangTuKhoa from "./ToSangTuKhoa";
+import KhungBinhLuan from "./KhungBinhLuan";
+import MenuTuyChon from "./MenuTuyChon";
+import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
+import { thoiGianTuongDoi, thoiGianDayDu } from "../tienIch/thoiGian";
 
-function PostCard({ post, onLike, tuKhoa }) {
-  console.log("Render PostCard:", post.id);
+// =============================================================
+// COMPONENT: PostCard - hiển thị 1 bài viết
+// Nhận dữ liệu qua props `post` và các hàm callback (onLike, onBinhLuan,
+// onSua, onXoa, onMoTrangCaNhan) để báo hành động của người dùng lên App.
+// =============================================================
+function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa, onMoTrangCaNhan }) {
+  // ----- State cục bộ: chỉ thẻ bài viết này cần, nên để ngay tại đây -----
+  const [dangSua, setDangSua] = useState(false); // đang ở chế độ sửa không
+  const [noiDungDangSua, setNoiDungDangSua] = useState(""); // chữ trong ô sửa
+  const [dangMoBinhLuan, setDangMoBinhLuan] = useState(false); // đang mở bình luận không
+
+  // ----- Dữ liệu dẫn xuất -----
+  const laBaiCuaToi = post.username === nguoiDungHienTai.tenDangNhap;
+  const soBinhLuan = post.binhLuan.length;
 
   // Tìm bằng "@username" thì chỉ tô sáng username, không tô tên và nội dung
   const timTheoTenDangNhap = tuKhoa.trim().startsWith("@");
   const tuKhoaChoTenVaNoiDung = timTheoTenDangNhap ? "" : tuKhoa;
 
+  // ----- Các hàm xử lý sự kiện -----
+  function batDauSua() {
+    setNoiDungDangSua(post.content); // đưa nội dung hiện tại vào ô sửa
+    setDangSua(true);
+  }
+
+  function luuChinhSua(suKien) {
+    suKien.preventDefault();
+    const noiDungMoi = noiDungDangSua.trim();
+    if (noiDungMoi === "") return;
+    onSua(post.id, noiDungMoi); // báo lên App để cập nhật state posts
+    setDangSua(false);
+  }
+
+  function xoaBaiViet() {
+    if (window.confirm("Bạn chắc chắn muốn xóa bài viết này?")) {
+      onXoa(post.id);
+    }
+  }
+
   return (
     <article className="post-card">
-      {/* Ảnh đại diện */}
-      <img
-        className="post-avatar"
-        src={`${import.meta.env.BASE_URL}images/${post.avatar}`}
-        alt={`Ảnh đại diện của ${post.author}`}
-      />
+      {/* Ảnh đại diện: bấm vào để xem trang cá nhân */}
+      <button
+        type="button"
+        className="nut-anh-dai-dien"
+        onClick={() => onMoTrangCaNhan(post.username)}
+        aria-label={`Xem trang cá nhân của ${post.author}`}
+      >
+        <img
+          className="post-avatar"
+          src={`${import.meta.env.BASE_URL}images/${post.avatar}`}
+          alt={`Ảnh đại diện của ${post.author}`}
+        />
+      </button>
 
       <div className="post-body">
         {/* Thông tin người đăng */}
         <div className="post-meta">
           <div className="post-author">
-            <strong>
-              <ToSangTuKhoa vanBan={post.author} tuKhoa={tuKhoaChoTenVaNoiDung} />
-            </strong>
+            <button type="button" className="nut-ten" onClick={() => onMoTrangCaNhan(post.username)}>
+              <strong>
+                <ToSangTuKhoa vanBan={post.author} tuKhoa={tuKhoaChoTenVaNoiDung} />
+              </strong>
+            </button>
 
             <span className="post-username">
               @<ToSangTuKhoa vanBan={post.username} tuKhoa={tuKhoa} />
             </span>
+
+            {laBaiCuaToi && <span className="nhan-cua-ban">Bạn</span>}
           </div>
 
           <div className="post-details">
-            <span>{post.time}</span>
-
-            <span>•</span>
-
-            <span>Hôm nay</span>
+            {/* Thời gian tương đối, rê chuột để xem ngày giờ đầy đủ */}
+            <span title={thoiGianDayDu(post.thoiGianDang)}>
+              {thoiGianTuongDoi(post.thoiGianDang, bayGio)}
+            </span>
 
             <span>•</span>
 
@@ -51,35 +98,94 @@ function PostCard({ post, onLike, tuKhoa }) {
                 aria-hidden="true"
               >
                 <circle cx="12" cy="12" r="10" />
-
                 <path d="M2 12h20" />
-
                 <ellipse cx="12" cy="12" rx="4" ry="10" />
               </svg>
               Công khai
             </span>
+
+            {post.daChinhSua && (
+              <>
+                <span>•</span>
+                <span>Đã chỉnh sửa</span>
+              </>
+            )}
           </div>
         </div>
 
-        {/* Nội dung bài viết */}
-        <p className="post-content">
-          <ToSangTuKhoa vanBan={post.content} tuKhoa={tuKhoaChoTenVaNoiDung} />
-        </p>
+        {/* Chỉ bài của mình mới có nút "⋯" để sửa / xóa */}
+        {laBaiCuaToi && <MenuTuyChon khiSua={batDauSua} khiXoa={xoaBaiViet} />}
+
+        {/* Nội dung bài viết: đang sửa thì hiện ô sửa, không thì hiện chữ */}
+        {dangSua ? (
+          <form className="form-sua-bai" onSubmit={luuChinhSua}>
+            <textarea
+              value={noiDungDangSua}
+              onChange={(suKien) => setNoiDungDangSua(suKien.target.value)}
+              onKeyDown={(suKien) => suKien.key === "Escape" && setDangSua(false)}
+              aria-label="Sửa nội dung bài viết"
+              rows={3}
+              autoFocus
+            />
+            <div className="nut-form-sua">
+              <button type="button" className="nut-phu" onClick={() => setDangSua(false)}>
+                Hủy
+              </button>
+              <button type="submit" className="toggle-button" disabled={noiDungDangSua.trim() === ""}>
+                💾 Lưu
+              </button>
+            </div>
+          </form>
+        ) : (
+          <p className="post-content">
+            <ToSangTuKhoa vanBan={post.content} tuKhoa={tuKhoaChoTenVaNoiDung} />
+          </p>
+        )}
 
         {/* Thao tác bài viết */}
         <div className="post-actions">
-          <span className="like-count">❤️ {post.likes} lượt thích</span>
+          <span className="like-count">
+            ❤️ {post.likes} lượt thích · 💬 {soBinhLuan} bình luận
+          </span>
 
-          <button className="like-button" onClick={() => onLike(post.id)}>
-            👍 Thích
-          </button>
+          <div className="nhom-nut-tuong-tac">
+            <button
+              type="button"
+              className="nut-phu"
+              onClick={() => setDangMoBinhLuan((moCu) => !moCu)}
+              aria-expanded={dangMoBinhLuan}
+            >
+              💬 Bình luận
+            </button>
+
+            {/* Nút Thích dạng bật/tắt: đã thích thì đổi chữ và đổi màu */}
+            <button
+              type="button"
+              className={post.daThich ? "like-button da-thich" : "like-button"}
+              onClick={() => onLike(post.id)}
+              aria-pressed={post.daThich}
+            >
+              {post.daThich ? "❤️ Đã thích" : "👍 Thích"}
+            </button>
+          </div>
         </div>
+
+        {dangMoBinhLuan && (
+          <KhungBinhLuan
+            danhSachBinhLuan={post.binhLuan}
+            bayGio={bayGio}
+            khiGuiBinhLuan={(noiDung) => onBinhLuan(post.id, noiDung)}
+            khiMoTrangCaNhan={onMoTrangCaNhan}
+          />
+        )}
       </div>
 
-      {/* Trang trí bông tuyết */}
-      <span className="card-snowflake" aria-hidden="true">
-        ❄
-      </span>
+      {/* Trang trí bông tuyết (ẩn ở bài của mình để chừa chỗ cho nút "⋯") */}
+      {!laBaiCuaToi && (
+        <span className="card-snowflake" aria-hidden="true">
+          ❄
+        </span>
+      )}
     </article>
   );
 }

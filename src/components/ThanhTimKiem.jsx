@@ -7,9 +7,10 @@ import { useBamRaNgoai } from "../tienIch/useBamRaNgoai";
 // COMPONENT: ThanhTimKiem
 // - Ô nhập là "controlled input": giá trị lấy từ props `tuKhoa`
 //   (state nằm ở App), mỗi lần gõ gọi `khiDoiTuKhoa` báo lên cha.
-// - Bên dưới hiện danh sách GỢI Ý NGƯỜI DÙNG khớp với từ khóa.
+// - Bên dưới hiện danh sách GỢI Ý NGƯỜI DÙNG khớp với từ khóa,
+//   bấm vào 1 người thì mở trang cá nhân của người đó.
 // =============================================================
-function ThanhTimKiem({ tuKhoa, khiDoiTuKhoa, danhSachNguoiDung }) {
+function ThanhTimKiem({ tuKhoa, khiDoiTuKhoa, danhSachNguoiDung, khiChonNguoiDung }) {
   // State riêng của thanh tìm kiếm: có đang mở ô gợi ý không
   const [dangMoGoiY, setDangMoGoiY] = useState(false);
 
@@ -27,8 +28,9 @@ function ThanhTimKiem({ tuKhoa, khiDoiTuKhoa, danhSachNguoiDung }) {
   }
 
   function chonNguoiDung(nguoiDung) {
-    khiDoiTuKhoa("@" + nguoiDung.tenDangNhap);
+    khiDoiTuKhoa(""); // xóa từ khóa
     setDangMoGoiY(false);
+    khiChonNguoiDung(nguoiDung.tenDangNhap); // báo lên App: mở trang cá nhân
   }
 
   function xoaTuKhoa() {
