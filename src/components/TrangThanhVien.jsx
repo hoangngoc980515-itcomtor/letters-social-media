@@ -2,8 +2,8 @@ import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 
 // =============================================================
 // COMPONENT: TrangThanhVien - danh sách thành viên của lớp
-// Danh sách thành viên được App tính ra từ các bài viết
-// (lấy các tác giả không trùng nhau) rồi truyền xuống qua props.
+// Danh sách thành viên lấy từ data/thanhVien.js, được App gắn thêm
+// thống kê (số bài, lượt thích) rồi truyền xuống qua props.
 // =============================================================
 function TrangThanhVien({ danhSachNguoiDung, khiMoTrangCaNhan }) {
   // Sắp xếp theo tên tiếng Việt (sao chép mảng trước khi sort)
@@ -17,7 +17,7 @@ function TrangThanhVien({ danhSachNguoiDung, khiMoTrangCaNhan }) {
         <h2>👥 Thành viên</h2>
       </div>
       <p className="feed-description">
-        Lớp có {danhSachNguoiDung.length} thành viên đã đăng bài. Bấm vào một người để xem trang cá nhân.
+        Lớp có {danhSachNguoiDung.length} thành viên. Bấm vào một người để xem trang cá nhân.
       </p>
 
       <ul className="luoi-thanh-vien">
@@ -31,6 +31,7 @@ function TrangThanhVien({ danhSachNguoiDung, khiMoTrangCaNhan }) {
               <img src={`${import.meta.env.BASE_URL}images/${nguoiDung.anhDaiDien}`} alt="" />
               <strong>{nguoiDung.ten}</strong>
               <span className="post-username">@{nguoiDung.tenDangNhap}</span>
+              <span className="gioi-thieu">{nguoiDung.gioiThieu}</span>
               <span className="thong-ke-nho">
                 ✍️ {nguoiDung.soBaiViet} bài · ❤️ {nguoiDung.tongLuotThich}
               </span>

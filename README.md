@@ -8,11 +8,12 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 
 - 🔍 **Tìm kiếm** theo tên, `@username` hoặc nội dung, không cần gõ dấu ("ngoc" vẫn ra "Ngọc"), có gợi ý người dùng và tô sáng chữ tìm thấy
 - 📌 **Header dính** trên cùng: điều hướng, thông báo, menu tài khoản
+- ✏️ **Đăng bài viết** (bấm nút hoặc Ctrl + Enter), bài mới hiện ở đầu bảng tin
 - 👍 **Thích / bỏ thích** (bấm lần nữa để bỏ thích)
 - 💬 **Bình luận** dưới mỗi bài viết
 - ✏️ **Sửa / xóa** bài viết của chính mình qua nút "⋯"
 - 🕒 **Thời gian tương đối**: "Vừa xong", "5 phút trước", "Hôm qua"... tự cập nhật mỗi phút
-- 👥 **Trang Thành viên** và 👤 **Trang cá nhân** của từng người
+- 👥 **Trang Thành viên** (có lời giới thiệu, xóa hết bài vẫn là thành viên) và 👤 **Trang cá nhân** của từng người
 - 🗂️ **Lọc** (Tất cả / Đã thích / Bài của tôi) và **sắp xếp** (Mới nhất / Nhiều lượt thích / Nhiều bình luận)
 - 💾 **Lưu dữ liệu** vào localStorage: F5 không mất lượt thích, bình luận
 - 🌙 **Giao diện sáng / tối**
@@ -35,6 +36,7 @@ src/
 │   ├── DauTrang.jsx         Header + thanh công cụ dính
 │   ├── ThanhTimKiem.jsx     Ô tìm kiếm + gợi ý người dùng
 │   ├── ToSangTuKhoa.jsx     Tô vàng chữ khớp từ khóa
+│   ├── KhungDangBai.jsx     Khung viết bài mới
 │   ├── NewsFeed.jsx         Bảng tin + thanh lọc / sắp xếp
 │   ├── PostCard.jsx         Một bài viết (thích, bình luận, sửa, xóa)
 │   ├── KhungBinhLuan.jsx    Danh sách + ô nhập bình luận
@@ -45,6 +47,7 @@ src/
 │   └── LeftSidebar.jsx, RightSidebar.jsx, Footer.jsx
 ├── data/
 │   ├── posts.js             Dữ liệu bài viết mẫu
+│   ├── thanhVien.js         Danh sách thành viên của lớp
 │   └── nguoiDungHienTai.js  Người dùng đang đăng nhập
 └── tienIch/                 Hàm tiện ích và custom hook tự viết
     ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng

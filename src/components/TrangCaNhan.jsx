@@ -10,10 +10,8 @@ import { sapXepBaiViet } from "../tienIch/xuLyBaiViet";
 function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayLai, ...hanhDongBaiViet }) {
   const laTrangCuaToi = tenDangNhap === nguoiDungHienTai.tenDangNhap;
 
-  // Tìm thông tin người dùng. Nếu là mình mà chưa có bài nào thì vẫn hiện trang.
-  const thongTin =
-    danhSachNguoiDung.find((nguoiDung) => nguoiDung.tenDangNhap === tenDangNhap) ??
-    (laTrangCuaToi ? { ...nguoiDungHienTai, soBaiViet: 0, tongLuotThich: 0 } : null);
+  // Tìm thông tin thành viên (kể cả người chưa có bài viết nào)
+  const thongTin = danhSachNguoiDung.find((nguoiDung) => nguoiDung.tenDangNhap === tenDangNhap);
 
   if (!thongTin) {
     return (
@@ -53,6 +51,7 @@ function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayL
           {thongTin.ten} {laTrangCuaToi && <span className="nhan-cua-ban">Bạn</span>}
         </h2>
         <p className="post-username">@{thongTin.tenDangNhap}</p>
+        <p className="gioi-thieu">{thongTin.gioiThieu}</p>
 
         <div className="thong-ke-ca-nhan">
           <div>

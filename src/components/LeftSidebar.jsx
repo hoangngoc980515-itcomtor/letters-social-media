@@ -1,7 +1,7 @@
 import classAvatar from "../assets/class-avatar.png";
 import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 
-function LeftSidebar({ manHinh, khiChuyenManHinh }) {
+function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai }) {
     const laTrangCuaToi =
         manHinh.loai === "caNhan" && manHinh.tenDangNhap === nguoiDungHienTai.tenDangNhap;
 
@@ -40,8 +40,7 @@ function LeftSidebar({ manHinh, khiChuyenManHinh }) {
 
                 <button
                     className="menu-item"
-                    disabled
-                    title="Chức năng dành cho buổi 6"
+                    onClick={khiMoKhungDangBai}
                 >
                     ✏️ Đăng bài
                 </button>

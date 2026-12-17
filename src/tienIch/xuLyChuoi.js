@@ -43,29 +43,22 @@ export function locBaiViet(danhSachBaiViet, tuKhoa) {
   );
 }
 
-// Lấy danh sách người dùng KHÔNG TRÙNG LẶP từ các bài viết,
-// kèm số bài viết và tổng lượt thích của từng người.
-export function layDanhSachNguoiDung(danhSachBaiViet) {
-  const bangNguoiDung = new Map(); // key: username, value: thông tin người dùng
+// Tạo danh sách thành viên KÈM THỐNG KÊ (số bài viết, tổng lượt thích).
+// - Thông tin thành viên lấy từ danhSachThanhVien (cố định, không phụ thuộc bài viết)
+// - Thống kê thì tính từ bài viết
+// => Thành viên chưa có bài nào (hoặc đã xóa hết bài) VẪN có trong danh sách, với 0 bài viết.
+export function layDanhSachNguoiDung(danhSachThanhVien, danhSachBaiViet) {
+  return danhSachThanhVien.map((thanhVien) => {
+    const baiVietCuaNguoiNay = danhSachBaiViet.filter(
+      (baiViet) => baiViet.username === thanhVien.tenDangNhap
+    );
 
-  for (const baiViet of danhSachBaiViet) {
-    const nguoiDungDaCo = bangNguoiDung.get(baiViet.username);
-
-    if (nguoiDungDaCo) {
-      nguoiDungDaCo.soBaiViet += 1;
-      nguoiDungDaCo.tongLuotThich += baiViet.likes;
-    } else {
-      bangNguoiDung.set(baiViet.username, {
-        ten: baiViet.author,
-        tenDangNhap: baiViet.username,
-        anhDaiDien: baiViet.avatar,
-        soBaiViet: 1,
-        tongLuotThich: baiViet.likes,
-      });
-    }
-  }
-
-  return Array.from(bangNguoiDung.values());
+    return {
+      ...thanhVien, // chép thông tin: ten, tenDangNhap, anhDaiDien, gioiThieu
+      soBaiViet: baiVietCuaNguoiNay.length,
+      tongLuotThich: baiVietCuaNguoiNay.reduce((tong, baiViet) => tong + baiViet.likes, 0),
+    };
+  });
 }
 
 // Tìm người dùng để hiện ở ô gợi ý (tối đa 5 người).

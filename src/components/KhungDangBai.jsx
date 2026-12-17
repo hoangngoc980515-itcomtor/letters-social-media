@@ -1,0 +1,70 @@
+import { useState } from "react";
+import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
+
+const SO_KY_TU_TOI_DA = 500;
+
+// =============================================================
+// COMPONENT: KhungDangBai - ô viết bài mới ở đầu bảng tin
+// - Chữ đang gõ là state cục bộ `noiDung` (chỉ khung này cần biết)
+// - Bấm "Đăng bài" -> gọi callback `khiDangBai(noiDung)` báo lên App,
+//   App mới là nơi thêm bài viết vào state `posts`
+// - `thamChieuONhap` là ref do App truyền xuống, để khi bấm "✏️ Đăng bài"
+//   ở menu trái thì App đưa được con trỏ chuột vào ô nhập này
+// =============================================================
+function KhungDangBai({ khiDangBai, thamChieuONhap }) {
+  const [noiDung, setNoiDung] = useState("");
+
+  // Dữ liệu dẫn xuất
+  const noiDungGon = noiDung.trim();
+  const coTheDang = noiDungGon !== "";
+  const sapHetKyTu = SO_KY_TU_TOI_DA - noiDung.length <= 50;
+
+  function xuLyDang(suKien) {
+    suKien.preventDefault(); // chặn form tải lại trang
+    if (!coTheDang) return;
+    khiDangBai(noiDungGon); // báo lên App
+    setNoiDung(""); // đăng xong thì xóa trắng ô nhập
+  }
+
+  // Ctrl + Enter (hoặc Cmd + Enter trên Mac) để đăng nhanh
+  function xuLyBanPhim(suKien) {
+    if (suKien.key === "Enter" && (suKien.ctrlKey || suKien.metaKey)) {
+      xuLyDang(suKien);
+    }
+  }
+
+  return (
+    <form className="khung-dang-bai" onSubmit={xuLyDang}>
+      <img
+        className="anh-nguoi-dang"
+        src={`${import.meta.env.BASE_URL}images/${nguoiDungHienTai.anhDaiDien}`}
+        alt=""
+      />
+
+      <div className="noi-dung-dang-bai">
+        <textarea
+          ref={thamChieuONhap}
+          value={noiDung}
+          onChange={(suKien) => setNoiDung(suKien.target.value)}
+          onKeyDown={xuLyBanPhim}
+          placeholder={`${nguoiDungHienTai.tenNgan} ơi, bạn đang nghĩ gì thế? 🎄`}
+          aria-label="Nội dung bài viết mới"
+          maxLength={SO_KY_TU_TOI_DA}
+          rows={3}
+        />
+
+        <div className="thanh-dang-bai">
+          <span className={sapHetKyTu ? "dem-ky-tu sap-het" : "dem-ky-tu"}>
+            {noiDung.length}/{SO_KY_TU_TOI_DA}
+          </span>
+          <span className="goi-y-phim">Ctrl + Enter để đăng nhanh</span>
+          <button type="submit" className="toggle-button" disabled={!coTheDang}>
+            📤 Đăng bài
+          </button>
+        </div>
+      </div>
+    </form>
+  );
+}
+
+export default KhungDangBai;

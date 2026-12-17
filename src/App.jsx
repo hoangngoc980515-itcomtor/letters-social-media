@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import DauTrang from "./components/DauTrang";
 import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
@@ -7,8 +7,10 @@ import RightSidebar from "./components/RightSidebar";
 import TrangThanhVien from "./components/TrangThanhVien";
 import TrangCaNhan from "./components/TrangCaNhan";
 import ThanhDieuHuongDuoi from "./components/ThanhDieuHuongDuoi";
+import KhungDangBai from "./components/KhungDangBai";
 import { initialPosts } from "./data/posts";
 import { nguoiDungHienTai } from "./data/nguoiDungHienTai";
+import { danhSachThanhVien } from "./data/thanhVien";
 import { locBaiViet, layDanhSachNguoiDung } from "./tienIch/xuLyChuoi";
 import { sapXepBaiViet, locTheoBoLoc } from "./tienIch/xuLyBaiViet";
 import { useLuuTru } from "./tienIch/useLuuTru";
@@ -32,9 +34,12 @@ function App() {
   // Giờ hiện tại, tự cập nhật mỗi phút (để "5 phút trước" tự đổi)
   const bayGio = useDongHo();
 
+  // Ref trỏ tới ô nhập của khung đăng bài (để đưa con trỏ chuột vào khi cần)
+  const oNhapDangBai = useRef(null);
+
   // ================= 2. DỮ LIỆU DẪN XUẤT =================
   // Tính ra từ state có sẵn mỗi lần render: KHÔNG tạo thêm state, KHÔNG cần useEffect
-  const danhSachNguoiDung = layDanhSachNguoiDung(posts);
+  const danhSachNguoiDung = layDanhSachNguoiDung(danhSachThanhVien, posts);
   const baiVietSauTimKiem = locBaiViet(posts, tuKhoaTimKiem);
   const baiVietSauLoc = locTheoBoLoc(baiVietSauTimKiem, boLoc, nguoiDungHienTai.tenDangNhap);
   const baiVietHienThi = sapXepBaiViet(baiVietSauLoc, kieuSapXep);
@@ -57,6 +62,38 @@ function App() {
         ? { ...post, daThich: !post.daThich, likes: post.daThich ? post.likes - 1 : post.likes + 1 }
         : post
     ));
+  }
+
+  // Đăng bài mới: tạo object bài viết rồi thêm vào ĐẦU danh sách
+  function xuLyDangBai(noiDung) {
+    const baiVietMoi = {
+      id: Date.now(), // dùng thời điểm hiện tại làm id (không trùng)
+      author: nguoiDungHienTai.ten,
+      username: nguoiDungHienTai.tenDangNhap,
+      avatar: nguoiDungHienTai.anhDaiDien,
+      thoiGianDang: Date.now(),
+      content: noiDung,
+      likes: 0,
+      daThich: false,
+      binhLuan: [],
+    };
+    setPosts(prev => [baiVietMoi, ...prev]); // tạo mảng MỚI: bài mới + các bài cũ
+
+    // Bỏ tìm kiếm / bộ lọc để chắc chắn thấy ngay bài vừa đăng ở đầu bảng tin
+    setTuKhoaTimKiem("");
+    setBoLoc("tatCa");
+    setKieuSapXep("moiNhat");
+    setShowFeed(true);
+  }
+
+  // Bấm "✏️ Đăng bài" ở menu trái: về bảng tin rồi đưa con trỏ vào ô nhập
+  function moKhungDangBai() {
+    setManHinh({ loai: "bangTin" });
+    // setTimeout: đợi React vẽ xong màn hình bảng tin (có khung đăng bài) rồi mới focus
+    setTimeout(() => {
+      oNhapDangBai.current?.focus();
+      oNhapDangBai.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 0);
   }
 
   function xuLyBinhLuan(idBaiViet, noiDung) {
@@ -136,7 +173,11 @@ function App() {
         bayGio={bayGio}
       />
       <div className="page">
-        <LeftSidebar manHinh={manHinh} khiChuyenManHinh={chuyenManHinh} />
+        <LeftSidebar
+          manHinh={manHinh}
+          khiChuyenManHinh={chuyenManHinh}
+          khiMoKhungDangBai={moKhungDangBai}
+        />
         <main className="feed-panel" id="feed-area">
           {/* Hiện màn hình tương ứng với state manHinh (conditional rendering) */}
           {manHinh.loai === "bangTin" && (
@@ -148,6 +189,7 @@ function App() {
                 </button>
               </div>
               <p className="feed-description">Chia sẻ, học tập và cùng xây dựng dự án Letters Social Mini! 🎄</p>
+              <KhungDangBai khiDangBai={xuLyDangBai} thamChieuONhap={oNhapDangBai} />
               {showFeed && (
                 <NewsFeed
                   posts={baiVietHienThi}
