@@ -44,7 +44,11 @@ const reviewQuestions = [
   },
 ];
 
-function RightSidebar() {
+// Props mới (từ App truyền xuống):
+//  - hashtagNoiBat: danh sách hashtag nhiều bài nhất, vd [{ hashtag: "#react", soBai: 3 }]
+//  - tuKhoaTimKiem: để tô đậm hashtag đang được chọn
+//  - khiBamHashtag: callback, bấm vào 1 hashtag thì báo lên App
+function RightSidebar({ hashtagNoiBat, tuKhoaTimKiem, khiBamHashtag }) {
   return (
     <aside className="right-sidebar">
       {/* Banner Giáng Sinh */}
@@ -66,6 +70,35 @@ function RightSidebar() {
             <p>Thứ Sáu, 25/12/2026</p>
           </div>
         </div>
+      </section>
+
+      {/* Hashtag nổi bật */}
+      <section className="panel hashtag-card">
+        <h2>🔥 Hashtag nổi bật</h2>
+
+        {hashtagNoiBat.length === 0 ? (
+          <p className="chua-co-hashtag">Chưa có hashtag nào. Hãy gõ #chủđề khi đăng bài!</p>
+        ) : (
+          <ol className="danh-sach-hashtag">
+            {hashtagNoiBat.map((muc, viTri) => (
+              <li key={muc.hashtag}>
+                <button
+                  type="button"
+                  className={
+                    tuKhoaTimKiem.trim().toLowerCase() === muc.hashtag
+                      ? "muc-hashtag dang-chon"
+                      : "muc-hashtag"
+                  }
+                  onClick={() => khiBamHashtag(muc.hashtag)}
+                >
+                  <span className="thu-hang">{viTri + 1}</span>
+                  <span className="ten-hashtag">{muc.hashtag}</span>
+                  <span className="so-bai">{muc.soBai} bài</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
 
       {/* Câu hỏi và bài tập */}

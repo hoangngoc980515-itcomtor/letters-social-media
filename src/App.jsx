@@ -13,6 +13,7 @@ import { nguoiDungHienTai } from "./data/nguoiDungHienTai";
 import { danhSachThanhVien } from "./data/thanhVien";
 import { locBaiViet, layDanhSachNguoiDung } from "./tienIch/xuLyChuoi";
 import { sapXepBaiViet, locTheoBoLoc } from "./tienIch/xuLyBaiViet";
+import { demHashtag } from "./tienIch/hashtag";
 import { useLuuTru } from "./tienIch/useLuuTru";
 import { useDongHo } from "./tienIch/useDongHo";
 
@@ -43,6 +44,7 @@ function App() {
   const baiVietSauTimKiem = locBaiViet(posts, tuKhoaTimKiem);
   const baiVietSauLoc = locTheoBoLoc(baiVietSauTimKiem, boLoc, nguoiDungHienTai.tenDangNhap);
   const baiVietHienThi = sapXepBaiViet(baiVietSauLoc, kieuSapXep);
+  const hashtagNoiBat = demHashtag(posts); // top 5 hashtag, đếm từ tất cả bài viết
 
   // ================= 3. EFFECT (đồng bộ với bên ngoài React) =================
   useEffect(() => {
@@ -146,6 +148,14 @@ function App() {
     }
   }
 
+  // Bấm vào 1 hashtag (trong bài viết hoặc ở ô "Hashtag nổi bật"):
+  // coi như gõ "#react" vào ô tìm kiếm -> tái sử dụng toàn bộ chức năng tìm kiếm
+  function xuLyBamHashtag(hashtag) {
+    xuLyDoiTuKhoa(hashtag); // đổi từ khóa + về bảng tin + hiện bảng tin
+    setBoLoc("tatCa"); // bỏ bộ lọc để không bị sót bài
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   // Gom các props mà mọi PostCard đều cần vào 1 object, rồi truyền bằng {...hanhDongBaiViet}
   const hanhDongBaiViet = {
     onLike: handleLike,
@@ -153,6 +163,7 @@ function App() {
     onSua: xuLySuaBaiViet,
     onXoa: xuLyXoaBaiViet,
     onMoTrangCaNhan: moTrangCaNhan,
+    onBamHashtag: xuLyBamHashtag,
     bayGio,
   };
 
@@ -220,7 +231,11 @@ function App() {
             />
           )}
         </main>
-        <RightSidebar />
+        <RightSidebar
+          hashtagNoiBat={hashtagNoiBat}
+          tuKhoaTimKiem={tuKhoaTimKiem}
+          khiBamHashtag={xuLyBamHashtag}
+        />
       </div>
       <Footer />
       <ThanhDieuHuongDuoi

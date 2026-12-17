@@ -57,7 +57,7 @@ function KhungDangBai({ khiDangBai, thamChieuONhap }) {
           <span className={sapHetKyTu ? "dem-ky-tu sap-het" : "dem-ky-tu"}>
             {noiDung.length}/{SO_KY_TU_TOI_DA}
           </span>
-          <span className="goi-y-phim">Ctrl + Enter để đăng nhanh</span>
+          <span className="goi-y-phim">Gõ #chủđề để gắn hashtag · Ctrl + Enter để đăng</span>
           <button type="submit" className="toggle-button" disabled={!coTheDang}>
             📤 Đăng bài
           </button>

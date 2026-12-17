@@ -9,6 +9,7 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 - 🔍 **Tìm kiếm** theo tên, `@username` hoặc nội dung, không cần gõ dấu ("ngoc" vẫn ra "Ngọc"), có gợi ý người dùng và tô sáng chữ tìm thấy
 - 📌 **Header dính** trên cùng: điều hướng, thông báo, menu tài khoản
 - ✏️ **Đăng bài viết** (bấm nút hoặc Ctrl + Enter), bài mới hiện ở đầu bảng tin
+- #️⃣ **Hashtag**: gõ `#chủđề` trong bài, bấm vào hashtag để xem các bài cùng chủ đề; ô **🔥 Hashtag nổi bật** xếp hạng 5 hashtag có nhiều bài nhất
 - 👍 **Thích / bỏ thích** (bấm lần nữa để bỏ thích)
 - 💬 **Bình luận** dưới mỗi bài viết
 - ✏️ **Sửa / xóa** bài viết của chính mình qua nút "⋯"
@@ -39,6 +40,7 @@ src/
 │   ├── KhungDangBai.jsx     Khung viết bài mới
 │   ├── NewsFeed.jsx         Bảng tin + thanh lọc / sắp xếp
 │   ├── PostCard.jsx         Một bài viết (thích, bình luận, sửa, xóa)
+│   ├── NoiDungBaiViet.jsx   Nội dung bài, biến hashtag thành nút bấm
 │   ├── KhungBinhLuan.jsx    Danh sách + ô nhập bình luận
 │   ├── MenuTuyChon.jsx      Menu "⋯" (Sửa / Xóa)
 │   ├── TrangThanhVien.jsx   Trang danh sách thành viên
@@ -52,6 +54,7 @@ src/
 └── tienIch/                 Hàm tiện ích và custom hook tự viết
     ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng
     ├── xuLyBaiViet.js       Sắp xếp và lọc bảng tin
+    ├── hashtag.js           Tìm và đếm hashtag
     ├── thoiGian.js          "5 phút trước"...
     ├── useLuuTru.js         Hook lưu state vào localStorage
     ├── useDongHo.js         Hook đồng hồ tự cập nhật mỗi phút

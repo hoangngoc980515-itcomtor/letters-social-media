@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ToSangTuKhoa from "./ToSangTuKhoa";
+import NoiDungBaiViet from "./NoiDungBaiViet";
 import KhungBinhLuan from "./KhungBinhLuan";
 import MenuTuyChon from "./MenuTuyChon";
 import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
@@ -10,7 +11,7 @@ import { thoiGianTuongDoi, thoiGianDayDu } from "../tienIch/thoiGian";
 // Nhận dữ liệu qua props `post` và các hàm callback (onLike, onBinhLuan,
 // onSua, onXoa, onMoTrangCaNhan) để báo hành động của người dùng lên App.
 // =============================================================
-function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa, onMoTrangCaNhan }) {
+function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa, onMoTrangCaNhan, onBamHashtag }) {
   // ----- State cục bộ: chỉ thẻ bài viết này cần, nên để ngay tại đây -----
   const [dangSua, setDangSua] = useState(false); // đang ở chế độ sửa không
   const [noiDungDangSua, setNoiDungDangSua] = useState(""); // chữ trong ô sửa
@@ -137,9 +138,11 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
             </div>
           </form>
         ) : (
-          <p className="post-content">
-            <ToSangTuKhoa vanBan={post.content} tuKhoa={tuKhoaChoTenVaNoiDung} />
-          </p>
+          <NoiDungBaiViet
+            noiDung={post.content}
+            tuKhoa={tuKhoaChoTenVaNoiDung}
+            khiBamHashtag={onBamHashtag}
+          />
         )}
 
         {/* Thao tác bài viết */}
