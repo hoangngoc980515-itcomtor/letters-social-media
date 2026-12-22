@@ -475,6 +475,21 @@ Mỗi bài có thêm trường `daThich` ([posts.js:18](src/data/posts.js#L18)).
 
 **Ý tưởng chính:** bấm hashtag **coi như gõ "#react" vào ô tìm kiếm**. Vì vậy mình **tái sử dụng** toàn bộ chức năng tìm kiếm đã có, không phải viết thêm bộ lọc mới.
 
+#### Bản đồ file: hashtag nằm ở đâu, file nào chứa gì
+
+| Thứ tự | File | Chứa gì | Dòng |
+|---|---|---|---|
+| 1. Dữ liệu | `data/posts.js` | Hashtag chỉ là **chữ** trong `content`, không có trường riêng | [posts.js:15](src/data/posts.js#L15), [36](src/data/posts.js#L36), [65](src/data/posts.js#L65), [77](src/data/posts.js#L77), [99](src/data/posts.js#L99), [113](src/data/posts.js#L113), [128](src/data/posts.js#L128) |
+| 2. Công cụ (hàm thuần) | `tienIch/hashtag.js` | Regex nhận ra hashtag, `layHashtag`, `demHashtag` | [hashtag.js:16-49](src/tienIch/hashtag.js#L16-L49) |
+| 3. Nơi giữ state + hàm xử lý | `App.jsx` | Import `demHashtag`, tính `hashtagNoiBat`, hàm `xuLyBamHashtag`, truyền props | [App.jsx:16](src/App.jsx#L16), [51](src/App.jsx#L51), [160-165](src/App.jsx#L160-L165), [180](src/App.jsx#L180), [265-267](src/App.jsx#L265-L267) |
+| 4. Trạm trung chuyển | `NewsFeed.jsx`, `DanhSachBaiViet.jsx` | Không xử lý gì, chỉ chuyển `onBamHashtag` xuống bằng `...hanhDongBaiViet` | [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23), [102](src/components/NewsFeed.jsx#L102), [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) |
+| 5. Thẻ bài viết | `PostCard.jsx` | Nhận `onBamHashtag`, đưa tiếp cho `NoiDungBaiViet` | [PostCard.jsx:17](src/components/PostCard.jsx#L17), [163-167](src/components/PostCard.jsx#L163-L167) |
+| 6. Biến chữ thành nút | `NoiDungBaiViet.jsx` | `split` tách hashtag, vẽ `<button>`, `onClick` gọi callback | [NoiDungBaiViet.jsx:14-31](src/components/NoiDungBaiViet.jsx#L14-L31) |
+| 7. Ô xếp hạng | `RightSidebar.jsx` | Vẽ top 5, tô màu cái đang chọn, bấm thì gọi callback | [RightSidebar.jsx:75-102](src/components/RightSidebar.jsx#L75-L102) |
+| 8. Lọc bài (dùng lại) | `tienIch/xuLyChuoi.js` | `locBaiViet` tìm "#react" trong `content`, không viết riêng cho hashtag | [xuLyChuoi.js:42](src/tienIch/xuLyChuoi.js#L42) |
+| 9. Gợi ý cho người dùng | `KhungDangBai.jsx` | Dòng chữ "Gõ #chủđề để gắn hashtag" | [KhungDangBai.jsx:87](src/components/KhungDangBai.jsx#L87) |
+| 10. Màu sắc | `index.css` | `.hashtag`, `.muc-hashtag`, `.dang-chon`, `.thu-hang` | [index.css:1699-1782](src/index.css#L1699-L1782) |
+
 #### Sơ đồ cây component (ai truyền gì cho ai)
 
 ```
