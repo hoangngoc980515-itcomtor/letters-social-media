@@ -12,7 +12,7 @@ import { initialPosts } from "./data/posts";
 import { nguoiDungHienTai } from "./data/nguoiDungHienTai";
 import { danhSachThanhVien } from "./data/thanhVien";
 import { locBaiViet, layDanhSachNguoiDung } from "./tienIch/xuLyChuoi";
-import { sapXepBaiViet, locTheoBoLoc } from "./tienIch/xuLyBaiViet";
+import { sapXepBaiViet, locTheoBoLoc, locTheoChuDe, TAT_CA_CHU_DE } from "./tienIch/xuLyBaiViet";
 import { demHashtag } from "./tienIch/hashtag";
 import { useLuuTru } from "./tienIch/useLuuTru";
 import { useDongHo } from "./tienIch/useDongHo";
@@ -29,6 +29,9 @@ function App() {
   const [tuKhoaTimKiem, setTuKhoaTimKiem] = useState("");
   const [kieuSapXep, setKieuSapXep] = useState("moiNhat");
   const [boLoc, setBoLoc] = useState("tatCa");
+  // Buổi 7: ẩn/hiện khung đăng bài và lọc theo chủ đề
+  const [hienKhungDangBai, setHienKhungDangBai] = useState(false);
+  const [chuDeDangChon, setChuDeDangChon] = useState(TAT_CA_CHU_DE);
   // Màn hình đang xem: { loai: "bangTin" } | { loai: "thanhVien" } | { loai: "caNhan", tenDangNhap }
   const [manHinh, setManHinh] = useState({ loai: "bangTin" });
 
@@ -42,7 +45,8 @@ function App() {
   // Tính ra từ state có sẵn mỗi lần render: KHÔNG tạo thêm state, KHÔNG cần useEffect
   const danhSachNguoiDung = layDanhSachNguoiDung(danhSachThanhVien, posts);
   const baiVietSauTimKiem = locBaiViet(posts, tuKhoaTimKiem);
-  const baiVietSauLoc = locTheoBoLoc(baiVietSauTimKiem, boLoc, nguoiDungHienTai.tenDangNhap);
+  const baiVietSauChuDe = locTheoChuDe(baiVietSauTimKiem, chuDeDangChon);
+  const baiVietSauLoc = locTheoBoLoc(baiVietSauChuDe, boLoc, nguoiDungHienTai.tenDangNhap);
   const baiVietHienThi = sapXepBaiViet(baiVietSauLoc, kieuSapXep);
   const hashtagNoiBat = demHashtag(posts); // top 5 hashtag, đếm từ tất cả bài viết
 
@@ -67,7 +71,7 @@ function App() {
   }
 
   // Đăng bài mới: tạo object bài viết rồi thêm vào ĐẦU danh sách
-  function xuLyDangBai(noiDung) {
+  function xuLyDangBai(noiDung, chuDe) {
     const baiVietMoi = {
       id: Date.now(), // dùng thời điểm hiện tại làm id (không trùng)
       author: nguoiDungHienTai.ten,
@@ -75,6 +79,7 @@ function App() {
       avatar: nguoiDungHienTai.anhDaiDien,
       thoiGianDang: Date.now(),
       content: noiDung,
+      chuDe,
       likes: 0,
       daThich: false,
       binhLuan: [],
@@ -84,6 +89,7 @@ function App() {
     // Bỏ tìm kiếm / bộ lọc để chắc chắn thấy ngay bài vừa đăng ở đầu bảng tin
     setTuKhoaTimKiem("");
     setBoLoc("tatCa");
+    setChuDeDangChon(TAT_CA_CHU_DE);
     setKieuSapXep("moiNhat");
     setShowFeed(true);
   }
@@ -91,6 +97,7 @@ function App() {
   // Bấm "✏️ Đăng bài" ở menu trái: về bảng tin rồi đưa con trỏ vào ô nhập
   function moKhungDangBai() {
     setManHinh({ loai: "bangTin" });
+    setHienKhungDangBai(true); // khung đang ẩn thì mở ra
     // setTimeout: đợi React vẽ xong màn hình bảng tin (có khung đăng bài) rồi mới focus
     setTimeout(() => {
       oNhapDangBai.current?.focus();
@@ -153,7 +160,14 @@ function App() {
   function xuLyBamHashtag(hashtag) {
     xuLyDoiTuKhoa(hashtag); // đổi từ khóa + về bảng tin + hiện bảng tin
     setBoLoc("tatCa"); // bỏ bộ lọc để không bị sót bài
+    setChuDeDangChon(TAT_CA_CHU_DE);
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Bài tập nâng cao Buổi 7: đưa tất cả bộ lọc về mặc định
+  function xoaBoLoc() {
+    setChuDeDangChon(TAT_CA_CHU_DE);
+    setBoLoc("tatCa");
   }
 
   // Gom các props mà mọi PostCard đều cần vào 1 object, rồi truyền bằng {...hanhDongBaiViet}
@@ -200,7 +214,20 @@ function App() {
                 </button>
               </div>
               <p className="feed-description">Chia sẻ, học tập và cùng xây dựng dự án Letters Social Mini! 🎄</p>
-              <KhungDangBai khiDangBai={xuLyDangBai} thamChieuONhap={oNhapDangBai} />
+
+              {/* Buổi 7 - Bài 2: ? : chọn chữ trên nút, && quyết định có vẽ KhungDangBai không */}
+              <button
+                type="button"
+                className="nut-mo-khung-dang-bai"
+                aria-expanded={hienKhungDangBai}
+                onClick={() => setHienKhungDangBai(dangHien => !dangHien)}
+              >
+                {hienKhungDangBai ? "✕ Đóng biểu mẫu" : "✏️ Tạo bài viết"}
+              </button>
+              {hienKhungDangBai && (
+                <KhungDangBai khiDangBai={xuLyDangBai} thamChieuONhap={oNhapDangBai} />
+              )}
+
               {showFeed && (
                 <NewsFeed
                   posts={baiVietHienThi}
@@ -211,6 +238,9 @@ function App() {
                   khiDoiKieuSapXep={setKieuSapXep}
                   boLoc={boLoc}
                   khiDoiBoLoc={setBoLoc}
+                  chuDeDangChon={chuDeDangChon}
+                  khiDoiChuDe={setChuDeDangChon}
+                  khiXoaBoLoc={xoaBoLoc}
                   {...hanhDongBaiViet}
                 />
               )}

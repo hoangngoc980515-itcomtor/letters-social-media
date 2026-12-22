@@ -1007,16 +1007,18 @@ mark {
   border-radius: 3px;
   padding: 0 1px;
 }
-.khong-tim-thay {
+/* Bảng tin trống (Buổi 7 - Bài 1) */
+.empty-feed {
   display: grid;
   justify-items: center;
   gap: 12px;
-  padding: 30px 16px;
-  background: #fffdfd;
-  border: 2px dashed var(--vien);
-  border-radius: 17px;
-  color: var(--chu-phu);
+  padding: 22px;
+  background: #eef7ff;
+  border: 2px dashed #b9d9f2;
+  border-radius: 10px;
+  color: #15527b;
   font-weight: bold;
+  text-align: center;
 }
 
 /* Khi bấm link #feed-area, chừa chỗ cho thanh công cụ dính */
@@ -1504,7 +1506,7 @@ mark {
   border-color: #2e2e38;
 }
 [data-giao-dien="toi"] .post-card,
-[data-giao-dien="toi"] .khong-tim-thay,
+[data-giao-dien="toi"] .empty-feed,
 [data-giao-dien="toi"] .question-item,
 [data-giao-dien="toi"] .footer {
   background: var(--nen-the);
@@ -1777,4 +1779,160 @@ mark {
 }
 [data-giao-dien="toi"] .hashtag-card h2 {
   color: #ff8a8a;
+}
+
+/* =============================================================
+   BUỔI 7: ẨN/HIỆN KHUNG ĐĂNG BÀI, XEM THÊM, CHỦ ĐỀ, GÓP Ý
+   ============================================================= */
+/* Nút "✏️ Tạo bài viết" / "✕ Đóng biểu mẫu" */
+.nut-mo-khung-dang-bai {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 2px dashed var(--vien);
+  border-radius: 14px;
+  background: var(--nen-the);
+  color: var(--chu-nhan);
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+}
+.nut-mo-khung-dang-bai:hover {
+  border-color: var(--red);
+}
+.nut-mo-khung-dang-bai[aria-expanded="true"] {
+  border-style: solid;
+  color: var(--red);
+}
+
+/* Chọn chủ đề khi đăng bài */
+.o-chu-de-dang-bai {
+  padding: 6px 8px;
+  border: 2px solid var(--vien);
+  border-radius: 10px;
+  background: var(--nen-o);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Dòng báo lỗi / thành công của form */
+.loi-form {
+  color: #c41d25;
+  font-size: 13px;
+  font-weight: bold;
+}
+.thanh-cong-form {
+  color: #1f7a35;
+  font-size: 13px;
+  font-weight: bold;
+}
+.noi-dung-dang-bai textarea[aria-invalid="true"] {
+  border-color: #c41d25;
+}
+
+/* Thanh lọc theo chủ đề */
+.thanh-chu-de {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--chu-nhan);
+}
+.nut-xoa-bo-loc {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #fde8e8;
+  color: #b3261e;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nut-xoa-bo-loc:hover {
+  background: #fbd0d0;
+}
+
+/* Nhãn chủ đề trên bài viết */
+.nhan-chu-de {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #e8f3ea;
+  color: #1f6b33;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+/* Nút Xem thêm / Thu gọn */
+.nut-xem-them {
+  margin: 4px 0 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  color: #1d6fb8;
+  font-weight: bold;
+  cursor: pointer;
+}
+.nut-xem-them:hover {
+  text-decoration: underline;
+}
+
+/* Ô góp ý ở chân trang */
+.form-gop-y {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin: 0 auto 12px;
+  text-align: left;
+  font-size: 14px;
+}
+.form-gop-y label {
+  font-weight: bold;
+}
+.hang-gop-y {
+  display: flex;
+  gap: 8px;
+}
+.hang-gop-y input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 2px solid var(--vien);
+  border-radius: 12px;
+  background: var(--nen-the);
+  color: inherit;
+  font: inherit;
+}
+.hang-gop-y input:focus {
+  outline: none;
+  border-color: var(--red);
+}
+.hang-gop-y input[aria-invalid="true"] {
+  border-color: #c41d25;
+}
+
+/* Giao diện tối */
+[data-giao-dien="toi"] .empty-feed {
+  color: #a9d4f5;
+}
+[data-giao-dien="toi"] .nhan-chu-de {
+  background: #24402b;
+  color: #9fe0b0;
+}
+[data-giao-dien="toi"] .nut-xoa-bo-loc {
+  background: #4a2427;
+  color: #ffb4b4;
+}
+[data-giao-dien="toi"] .nut-xem-them {
+  color: #7cc0ff;
+}
+[data-giao-dien="toi"] .loi-form {
+  color: #ff8a8a;
+}
+[data-giao-dien="toi"] .thanh-cong-form {
+  color: #8fe0a2;
 }

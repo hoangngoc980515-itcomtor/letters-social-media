@@ -1,12 +1,12 @@
 import { useEffect } from "react";
-import PostCard from "./PostCard";
-import { CAC_BO_LOC, CAC_KIEU_SAP_XEP } from "../tienIch/xuLyBaiViet";
+import DanhSachBaiViet from "./DanhSachBaiViet";
+import { CAC_BO_LOC, CAC_KIEU_SAP_XEP, CAC_CHU_DE, TAT_CA_CHU_DE } from "../tienIch/xuLyBaiViet";
 
 // =============================================================
-// COMPONENT: NewsFeed - danh sách bài viết trên bảng tin
+// COMPONENT: NewsFeed - bảng tin: thanh lọc + bộ đếm + danh sách bài viết
 // `...hanhDongBaiViet` (rest props) gom tất cả các props còn lại
-// (onLike, onBinhLuan, onSua, onXoa, onMoTrangCaNhan, bayGio)
-// rồi chuyển tiếp nguyên vẹn xuống từng PostCard.
+// (onLike, onBinhLuan, onSua, onXoa, onMoTrangCaNhan, onBamHashtag, bayGio)
+// rồi chuyển tiếp nguyên vẹn xuống DanhSachBaiViet -> từng PostCard.
 // =============================================================
 function NewsFeed({
   posts,
@@ -17,6 +17,9 @@ function NewsFeed({
   khiDoiKieuSapXep,
   boLoc,
   khiDoiBoLoc,
+  chuDeDangChon,
+  khiDoiChuDe,
+  khiXoaBoLoc,
   ...hanhDongBaiViet
 }) {
   useEffect(() => {
@@ -25,6 +28,8 @@ function NewsFeed({
   }, []);
 
   const dangTimKiem = tuKhoa.trim() !== "";
+  // Có ít nhất 1 bộ lọc đang bật không? (dữ liệu dẫn xuất từ props)
+  const dangBatBoLoc = chuDeDangChon !== TAT_CA_CHU_DE || boLoc !== "tatCa";
 
   return (
     <section className="feed">
@@ -58,32 +63,44 @@ function NewsFeed({
         </select>
       </div>
 
-      {/* Đang tìm kiếm thì hiện "Tìm thấy x / y", không thì hiện tổng số */}
+      {/* Buổi 7 - Bài 4: lọc theo chủ đề (select là controlled input) */}
+      <div className="thanh-chu-de">
+        <label htmlFor="loc-chu-de">🏷️ Chủ đề:</label>
+        <select
+          id="loc-chu-de"
+          className="o-sap-xep"
+          value={chuDeDangChon}
+          onChange={(suKien) => khiDoiChuDe(suKien.target.value)}
+        >
+          <option>{TAT_CA_CHU_DE}</option>
+          {CAC_CHU_DE.map((chuDe) => (
+            <option key={chuDe}>{chuDe}</option>
+          ))}
+        </select>
+
+        {/* Bài tập nâng cao: nút Xóa bộ lọc CHỈ HIỆN khi có bộ lọc đang bật (&&) */}
+        {dangBatBoLoc && (
+          <button type="button" className="nut-xoa-bo-loc" onClick={khiXoaBoLoc}>
+            ✕ Xóa bộ lọc
+          </button>
+        )}
+      </div>
+
+      {/* Đang tìm kiếm thì hiện "Tìm thấy x / y", không thì "Đang hiển thị x / y" */}
       <h3 className="feed-count">
         {dangTimKiem
           ? `🔍 Tìm thấy ${posts.length} / ${tongSoBaiViet} bài viết cho "${tuKhoa.trim()}"`
-          : `${posts.length} bài viết`}
+          : `Đang hiển thị ${posts.length} / ${tongSoBaiViet} bài viết`}
       </h3>
 
-      {/* Không có bài viết nào -> hiện thông báo */}
-      {posts.length === 0 && (
-        <div className="khong-tim-thay">
-          <p>
-            {dangTimKiem
-              ? "😢 Không tìm thấy bài viết nào phù hợp."
-              : "📭 Chưa có bài viết nào trong mục này."}
-          </p>
-          {dangTimKiem && (
-            <button className="toggle-button" onClick={khiXoaTuKhoa}>
-              ✕ Xóa tìm kiếm
-            </button>
-          )}
-        </div>
-      )}
-
-      {posts.map(post => (
-        <PostCard key={post.id} post={post} tuKhoa={tuKhoa} {...hanhDongBaiViet} />
-      ))}
+      {/* Buổi 7 - Bài 1: danh sách trống thì DanhSachBaiViet tự hiện thông báo (if trước return) */}
+      <DanhSachBaiViet
+        posts={posts}
+        tongSoBaiViet={tongSoBaiViet}
+        tuKhoa={tuKhoa}
+        khiXoaTuKhoa={khiXoaTuKhoa}
+        {...hanhDongBaiViet}
+      />
     </section>
   );
 }

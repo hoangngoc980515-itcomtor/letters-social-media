@@ -9,6 +9,10 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 - 🔍 **Tìm kiếm** theo tên, `@username` hoặc nội dung, không cần gõ dấu ("ngoc" vẫn ra "Ngọc"), có gợi ý người dùng và tô sáng chữ tìm thấy
 - 📌 **Header dính** trên cùng: điều hướng, thông báo, menu tài khoản
 - ✏️ **Đăng bài viết** (bấm nút hoặc Ctrl + Enter), bài mới hiện ở đầu bảng tin
+- 🙈 **Ẩn/hiện khung đăng bài** (nút "✏️ Tạo bài viết" / "✕ Đóng biểu mẫu"), báo lỗi khi đăng bài trống
+- 📖 **Xem thêm / Thu gọn** cho bài viết dài hơn 120 ký tự
+- 🏷️ **Chủ đề bài viết** (Học tập / Công nghệ / Chia sẻ): chọn khi đăng, lọc trên bảng tin, nút **Xóa bộ lọc** và bộ đếm "Đang hiển thị X / Y"
+- 💌 **Góp ý ở chân trang** có kiểm tra dữ liệu (validation)
 - #️⃣ **Hashtag**: gõ `#chủđề` trong bài, bấm vào hashtag để xem các bài cùng chủ đề; ô **🔥 Hashtag nổi bật** xếp hạng 5 hashtag có nhiều bài nhất
 - 👍 **Thích / bỏ thích** (bấm lần nữa để bỏ thích)
 - 💬 **Bình luận** dưới mỗi bài viết
@@ -38,7 +42,8 @@ src/
 │   ├── ThanhTimKiem.jsx     Ô tìm kiếm + gợi ý người dùng
 │   ├── ToSangTuKhoa.jsx     Tô vàng chữ khớp từ khóa
 │   ├── KhungDangBai.jsx     Khung viết bài mới
-│   ├── NewsFeed.jsx         Bảng tin + thanh lọc / sắp xếp
+│   ├── NewsFeed.jsx         Bảng tin + thanh lọc / sắp xếp / chủ đề
+│   ├── DanhSachBaiViet.jsx  Danh sách bài (bảng tin trống thì báo)
 │   ├── PostCard.jsx         Một bài viết (thích, bình luận, sửa, xóa)
 │   ├── NoiDungBaiViet.jsx   Nội dung bài, biến hashtag thành nút bấm
 │   ├── KhungBinhLuan.jsx    Danh sách + ô nhập bình luận
@@ -46,7 +51,8 @@ src/
 │   ├── TrangThanhVien.jsx   Trang danh sách thành viên
 │   ├── TrangCaNhan.jsx      Trang cá nhân 1 người
 │   ├── ThanhDieuHuongDuoi.jsx  Menu dưới cùng trên điện thoại
-│   └── LeftSidebar.jsx, RightSidebar.jsx, Footer.jsx
+│   ├── Footer.jsx           Chân trang + ô góp ý
+│   └── LeftSidebar.jsx, RightSidebar.jsx
 ├── data/
 │   ├── posts.js             Dữ liệu bài viết mẫu
 │   ├── thanhVien.js         Danh sách thành viên của lớp

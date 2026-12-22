@@ -6,6 +6,9 @@ import MenuTuyChon from "./MenuTuyChon";
 import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 import { thoiGianTuongDoi, thoiGianDayDu } from "../tienIch/thoiGian";
 
+// Bài dài hơn số ký tự này thì rút gọn, có nút "Xem thêm" (Buổi 7 - Bài 3)
+const SO_KY_TU_RUT_GON = 120;
+
 // =============================================================
 // COMPONENT: PostCard - hiển thị 1 bài viết
 // Nhận dữ liệu qua props `post` và các hàm callback (onLike, onBinhLuan,
@@ -16,6 +19,7 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
   const [dangSua, setDangSua] = useState(false); // đang ở chế độ sửa không
   const [noiDungDangSua, setNoiDungDangSua] = useState(""); // chữ trong ô sửa
   const [dangMoBinhLuan, setDangMoBinhLuan] = useState(false); // đang mở bình luận không
+  const [moRong, setMoRong] = useState(false); // bài dài: đang xem đầy đủ không
 
   // ----- Dữ liệu dẫn xuất -----
   const laBaiCuaToi = post.username === nguoiDungHienTai.tenDangNhap;
@@ -24,6 +28,15 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
   // Tìm bằng "@username" thì chỉ tô sáng username, không tô tên và nội dung
   const timTheoTenDangNhap = tuKhoa.trim().startsWith("@");
   const tuKhoaChoTenVaNoiDung = timTheoTenDangNhap ? "" : tuKhoa;
+
+  // Xem thêm / Thu gọn: bài dài mới rút gọn. Đang tìm kiếm thì luôn hiện đủ,
+  // để chữ khớp từ khóa (hoặc hashtag ở cuối bài) không bị giấu mất.
+  const laBaiDai = post.content.length > SO_KY_TU_RUT_GON;
+  const dangTimKiem = tuKhoa.trim() !== "";
+  const hienDayDu = moRong || !laBaiDai || dangTimKiem;
+  const noiDungHienThi = hienDayDu
+    ? post.content
+    : post.content.slice(0, SO_KY_TU_RUT_GON) + "...";
 
   // ----- Các hàm xử lý sự kiện -----
   function batDauSua() {
@@ -105,6 +118,14 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
               Công khai
             </span>
 
+            {/* Chủ đề: bài nào có chủ đề mới hiện (&&) */}
+            {post.chuDe && (
+              <>
+                <span>•</span>
+                <span className="nhan-chu-de">{post.chuDe}</span>
+              </>
+            )}
+
             {post.daChinhSua && (
               <>
                 <span>•</span>
@@ -138,11 +159,19 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
             </div>
           </form>
         ) : (
-          <NoiDungBaiViet
-            noiDung={post.content}
-            tuKhoa={tuKhoaChoTenVaNoiDung}
-            khiBamHashtag={onBamHashtag}
-          />
+          <>
+            <NoiDungBaiViet
+              noiDung={noiDungHienThi}
+              tuKhoa={tuKhoaChoTenVaNoiDung}
+              khiBamHashtag={onBamHashtag}
+            />
+            {/* Chỉ bài dài mới có nút (&&), chữ trên nút đổi theo state moRong (? :) */}
+            {laBaiDai && !dangTimKiem && (
+              <button type="button" className="nut-xem-them" onClick={() => setMoRong((cu) => !cu)}>
+                {moRong ? "Thu gọn" : "Xem thêm"}
+              </button>
+            )}
+          </>
         )}
 
         {/* Thao tác bài viết */}

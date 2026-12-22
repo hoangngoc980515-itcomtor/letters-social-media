@@ -42,3 +42,14 @@ export function locTheoBoLoc(danhSachBaiViet, boLoc, tenDangNhapCuaToi) {
   }
   return danhSachBaiViet;
 }
+
+// ----- CHỦ ĐỀ BÀI VIẾT (Buổi 7) -----
+export const TAT_CA_CHU_DE = "Tất cả";
+export const CAC_CHU_DE = ["Học tập", "Công nghệ", "Chia sẻ"];
+
+// Lọc theo chủ đề: chọn "Tất cả" thì giữ hết, không thì chỉ giữ bài đúng chủ đề
+export function locTheoChuDe(danhSachBaiViet, chuDeDangChon) {
+  return danhSachBaiViet.filter(
+    (baiViet) => chuDeDangChon === TAT_CA_CHU_DE || baiViet.chuDe === chuDeDangChon
+  );
+}

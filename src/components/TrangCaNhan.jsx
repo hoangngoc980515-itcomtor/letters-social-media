@@ -15,7 +15,7 @@ function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayL
 
   if (!thongTin) {
     return (
-      <div className="khong-tim-thay">
+      <div className="empty-feed">
         <p>😢 Không tìm thấy người dùng @{tenDangNhap}.</p>
         <button className="toggle-button" onClick={khiQuayLai}>
           ← Quay lại bảng tin
@@ -73,7 +73,7 @@ function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayL
 
       <div className="feed">
         {baiVietCuaNguoiNay.length === 0 && (
-          <div className="khong-tim-thay">
+          <div className="empty-feed">
             <p>📭 Chưa có bài viết nào.</p>
           </div>
         )}

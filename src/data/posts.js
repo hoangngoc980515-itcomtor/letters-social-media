@@ -5,6 +5,7 @@ import { truocDay } from "../tienIch/thoiGian";
 //  - thoiGianDang: mốc thời gian đăng bài (để hiện "5 phút trước")
 //  - daThich: người dùng hiện tại đã bấm Thích chưa (true/false)
 //  - binhLuan: danh sách bình luận của bài
+//  - chuDe: "Học tập" | "Công nghệ" | "Chia sẻ" (Buổi 7: lọc theo chủ đề)
 export const initialPosts = [
   {
     id: 1,
@@ -12,6 +13,7 @@ export const initialPosts = [
     username: "minhanh",
     thoiGianDang: truocDay({ ngay: 2, gio: 3 }),
     content: "Hôm nay bắt đầu học React! #react #hocreact",
+    chuDe: "Học tập",
     likes: 4,
     daThich: false,
     avatar: "avatar-1.png",
@@ -32,6 +34,7 @@ export const initialPosts = [
     username: "quocbao",
     thoiGianDang: truocDay({ ngay: 1, gio: 5 }),
     content: "Mình vừa tạo Component đầu tiên. #react #component",
+    chuDe: "Công nghệ",
     likes: 7,
     daThich: false,
     avatar: "avatar-2.png",
@@ -60,6 +63,7 @@ export const initialPosts = [
     username: "hoainam",
     thoiGianDang: truocDay({ gio: 9 }),
     content: "Props giúp tái sử dụng giao diện. #props",
+    chuDe: "Học tập",
     likes: 2,
     daThich: false,
     avatar: "avatar-3.png",
@@ -71,6 +75,7 @@ export const initialPosts = [
     username: "thuha",
     thoiGianDang: truocDay({ gio: 6 }),
     content: "State thay đổi, giao diện cập nhật. #state #react",
+    chuDe: "Học tập",
     likes: 9,
     daThich: false,
     avatar: "avatar-4.png",
@@ -90,7 +95,9 @@ export const initialPosts = [
     author: "Võ Gia Huy",
     username: "giahuy",
     thoiGianDang: truocDay({ gio: 3 }),
-    content: "Cùng xây dựng Letters Social Mini! #lettersocial",
+    content:
+      "Cùng xây dựng Letters Social Mini! Mỗi buổi học mình lại thêm một chức năng mới: đăng bài, thích, bình luận, tìm kiếm, hashtag, lọc theo chủ đề... Ai có ý tưởng hay thì bình luận bên dưới nhé! #lettersocial",
+    chuDe: "Công nghệ",
     likes: 3,
     daThich: false,
     avatar: "avatar-5.png",
@@ -104,6 +111,7 @@ export const initialPosts = [
     username: "hoangngoc",
     thoiGianDang: truocDay({ gio: 1, phut: 20 }),
     content: "Mình đã hiểu Props, Callback và Lifting State Up trong React! #props #liftingstateup",
+    chuDe: "Học tập",
     likes: 0,
     daThich: false,
     avatar: "avatar-4.png",
@@ -118,6 +126,7 @@ export const initialPosts = [
     thoiGianDang: truocDay({ phut: 15 }),
     content:
       "Hoàn thành bài thực hành Buổi 5. Chúc cả lớp một mùa Giáng Sinh vui vẻ! 🎄 #giangsinh",
+    chuDe: "Chia sẻ",
     likes: 0,
     daThich: false,
     avatar: "avatar-5.png",
