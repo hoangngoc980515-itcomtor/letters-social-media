@@ -14,6 +14,7 @@ import { danhSachThanhVien } from "./data/thanhVien";
 import { locBaiViet, layDanhSachNguoiDung } from "./tienIch/xuLyChuoi";
 import { sapXepBaiViet, locTheoBoLoc, locTheoChuDe, TAT_CA_CHU_DE } from "./tienIch/xuLyBaiViet";
 import { demHashtag } from "./tienIch/hashtag";
+import { doiBinhLuan } from "./tienIch/binhLuan";
 import { useLuuTru } from "./tienIch/useLuuTru";
 import { useDongHo } from "./tienIch/useDongHo";
 
@@ -22,6 +23,8 @@ function App() {
   // posts và cheDoToi được LƯU VÀO localStorage (F5 không mất)
   const [posts, setPosts] = useLuuTru("letters-social:bai-viet", initialPosts);
   const [cheDoToi, setCheDoToi] = useLuuTru("letters-social:che-do-toi", false);
+  // Danh sách tên đăng nhập mình đang theo dõi, ví dụ ["minhanh", "quocbao"]
+  const [dangTheoDoi, setDangTheoDoi] = useLuuTru("letters-social:dang-theo-doi", []);
 
   const [showFeed, setShowFeed] = useState(true);
   // State lưu từ khóa tìm kiếm - đặt ở App (component cha) để cả
@@ -46,7 +49,7 @@ function App() {
   const danhSachNguoiDung = layDanhSachNguoiDung(danhSachThanhVien, posts);
   const baiVietSauTimKiem = locBaiViet(posts, tuKhoaTimKiem);
   const baiVietSauChuDe = locTheoChuDe(baiVietSauTimKiem, chuDeDangChon);
-  const baiVietSauLoc = locTheoBoLoc(baiVietSauChuDe, boLoc, nguoiDungHienTai.tenDangNhap);
+  const baiVietSauLoc = locTheoBoLoc(baiVietSauChuDe, boLoc, nguoiDungHienTai.tenDangNhap, dangTheoDoi);
   const baiVietHienThi = sapXepBaiViet(baiVietSauLoc, kieuSapXep);
   const hashtagNoiBat = demHashtag(posts); // top 5 hashtag, đếm từ tất cả bài viết
 
@@ -65,13 +68,51 @@ function App() {
   function handleLike(id) {
     setPosts(prev => prev.map(post =>
       post.id === id
-        ? { ...post, daThich: !post.daThich, likes: post.daThich ? post.likes - 1 : post.likes + 1 }
+        ? {
+            ...post,
+            daThich: !post.daThich,
+            likes: post.daThich ? post.likes - 1 : post.likes + 1,
+            camXuc: post.daThich ? null : "thich", // bấm nút Thích thường = cảm xúc 👍
+          }
         : post
     ));
   }
 
+  // Chọn 1 cảm xúc trên thanh cảm xúc (👍 ❤️ 😆 😮 😢 😡)
+  function xuLyCamXuc(id, loai) {
+    setPosts(prev => prev.map(post => {
+      if (post.id !== id) return post;
+      // 1. Chọn lại đúng cảm xúc đang có -> bỏ cảm xúc (giống bỏ thích)
+      if (post.daThich && post.camXuc === loai) {
+        return { ...post, daThich: false, camXuc: null, likes: post.likes - 1 };
+      }
+      // 2. Đã có cảm xúc khác -> chỉ ĐỔI loại, tổng số không đổi
+      if (post.daThich) {
+        return { ...post, camXuc: loai };
+      }
+      // 3. Chưa có cảm xúc -> thêm mới, tổng số +1
+      return { ...post, daThich: true, camXuc: loai, likes: post.likes + 1 };
+    }));
+  }
+
+  // Lưu / bỏ lưu bài viết
+  function xuLyLuuBai(id) {
+    setPosts(prev => prev.map(post =>
+      post.id === id ? { ...post, daLuu: !post.daLuu } : post
+    ));
+  }
+
+  // Theo dõi / bỏ theo dõi 1 thành viên
+  function xuLyTheoDoi(tenDangNhap) {
+    setDangTheoDoi(prev =>
+      prev.includes(tenDangNhap)
+        ? prev.filter(ten => ten !== tenDangNhap) // đang theo dõi -> bỏ ra khỏi mảng
+        : [...prev, tenDangNhap] // chưa theo dõi -> thêm vào mảng MỚI
+    );
+  }
+
   // Đăng bài mới: tạo object bài viết rồi thêm vào ĐẦU danh sách
-  function xuLyDangBai(noiDung, chuDe) {
+  function xuLyDangBai(noiDung, chuDe, anh) {
     const baiVietMoi = {
       id: Date.now(), // dùng thời điểm hiện tại làm id (không trùng)
       author: nguoiDungHienTai.ten,
@@ -80,6 +121,7 @@ function App() {
       thoiGianDang: Date.now(),
       content: noiDung,
       chuDe,
+      anh, // chuỗi ảnh, hoặc null nếu không chọn ảnh
       likes: 0,
       daThich: false,
       binhLuan: [],
@@ -105,7 +147,8 @@ function App() {
     }, 0);
   }
 
-  function xuLyBinhLuan(idBaiViet, noiDung) {
+  // Thêm bình luận. idBinhLuanCha = null: bình luận mới; có id: là câu TRẢ LỜI bình luận đó
+  function xuLyBinhLuan(idBaiViet, noiDung, idBinhLuanCha = null) {
     const binhLuanMoi = {
       id: Date.now(),
       tacGia: nguoiDungHienTai.ten,
@@ -113,10 +156,38 @@ function App() {
       anhDaiDien: nguoiDungHienTai.anhDaiDien,
       noiDung,
       thoiGian: Date.now(),
+      luotThich: 0,
+      daThich: false,
+      traLoi: [],
     };
+    setPosts(prev => prev.map(post => {
+      if (post.id !== idBaiViet) return post;
+      if (idBinhLuanCha === null) {
+        return { ...post, binhLuan: [...post.binhLuan, binhLuanMoi] }; // tạo mảng bình luận MỚI
+      }
+      // Trả lời: tìm bình luận cha, tạo mảng traLoi MỚI có thêm câu trả lời
+      return {
+        ...post,
+        binhLuan: doiBinhLuan(post.binhLuan, idBinhLuanCha, (cha) => ({
+          ...cha,
+          traLoi: [...(cha.traLoi ?? []), binhLuanMoi],
+        })),
+      };
+    }));
+  }
+
+  // Thích / bỏ thích 1 bình luận (kể cả câu trả lời)
+  function xuLyThichBinhLuan(idBaiViet, idBinhLuan) {
     setPosts(prev => prev.map(post =>
       post.id === idBaiViet
-        ? { ...post, binhLuan: [...post.binhLuan, binhLuanMoi] } // tạo mảng bình luận MỚI
+        ? {
+            ...post,
+            binhLuan: doiBinhLuan(post.binhLuan, idBinhLuan, (bl) => ({
+              ...bl,
+              daThich: !bl.daThich,
+              luotThich: (bl.luotThich ?? 0) + (bl.daThich ? -1 : 1),
+            })),
+          }
         : post
     ));
   }
@@ -164,6 +235,16 @@ function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Menu "🔖 Đã lưu": về bảng tin và lọc các bài đã lưu
+  function moBaiDaLuu() {
+    setManHinh({ loai: "bangTin" });
+    setShowFeed(true);
+    setTuKhoaTimKiem("");
+    setChuDeDangChon(TAT_CA_CHU_DE);
+    setBoLoc("daLuu");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   // Bài tập nâng cao Buổi 7: đưa tất cả bộ lọc về mặc định
   function xoaBoLoc() {
     setChuDeDangChon(TAT_CA_CHU_DE);
@@ -173,7 +254,10 @@ function App() {
   // Gom các props mà mọi PostCard đều cần vào 1 object, rồi truyền bằng {...hanhDongBaiViet}
   const hanhDongBaiViet = {
     onLike: handleLike,
+    onCamXuc: xuLyCamXuc,
+    onLuuBai: xuLyLuuBai,
     onBinhLuan: xuLyBinhLuan,
+    onThichBinhLuan: xuLyThichBinhLuan,
     onSua: xuLySuaBaiViet,
     onXoa: xuLyXoaBaiViet,
     onMoTrangCaNhan: moTrangCaNhan,
@@ -202,6 +286,8 @@ function App() {
           manHinh={manHinh}
           khiChuyenManHinh={chuyenManHinh}
           khiMoKhungDangBai={moKhungDangBai}
+          boLoc={boLoc}
+          khiMoBaiDaLuu={moBaiDaLuu}
         />
         <main className="feed-panel" id="feed-area">
           {/* Hiện màn hình tương ứng với state manHinh (conditional rendering) */}
@@ -248,7 +334,12 @@ function App() {
           )}
 
           {manHinh.loai === "thanhVien" && (
-            <TrangThanhVien danhSachNguoiDung={danhSachNguoiDung} khiMoTrangCaNhan={moTrangCaNhan} />
+            <TrangThanhVien
+              danhSachNguoiDung={danhSachNguoiDung}
+              khiMoTrangCaNhan={moTrangCaNhan}
+              dangTheoDoi={dangTheoDoi}
+              khiTheoDoi={xuLyTheoDoi}
+            />
           )}
 
           {manHinh.loai === "caNhan" && (
@@ -257,6 +348,8 @@ function App() {
               danhSachBaiViet={posts}
               danhSachNguoiDung={danhSachNguoiDung}
               khiQuayLai={() => chuyenManHinh({ loai: "bangTin" })}
+              dangTheoDoi={dangTheoDoi}
+              khiTheoDoi={xuLyTheoDoi}
               {...hanhDongBaiViet}
             />
           )}

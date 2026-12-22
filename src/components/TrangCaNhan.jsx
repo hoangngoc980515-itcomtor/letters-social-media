@@ -1,13 +1,23 @@
 import PostCard from "./PostCard";
 import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 import { sapXepBaiViet } from "../tienIch/xuLyBaiViet";
+import { demBinhLuan } from "../tienIch/binhLuan";
+import NutTheoDoi from "./NutTheoDoi";
 
 // =============================================================
 // COMPONENT: TrangCaNhan - trang của 1 người dùng
 // Hiện thông tin + thống kê + toàn bộ bài viết của người đó.
 // Tái sử dụng (reuse) lại component PostCard đã có.
 // =============================================================
-function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayLai, ...hanhDongBaiViet }) {
+function TrangCaNhan({
+  tenDangNhap,
+  danhSachBaiViet,
+  danhSachNguoiDung,
+  khiQuayLai,
+  dangTheoDoi,
+  khiTheoDoi,
+  ...hanhDongBaiViet
+}) {
   const laTrangCuaToi = tenDangNhap === nguoiDungHienTai.tenDangNhap;
 
   // Tìm thông tin thành viên (kể cả người chưa có bài viết nào)
@@ -30,7 +40,7 @@ function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayL
     "moiNhat"
   );
   const tongBinhLuan = baiVietCuaNguoiNay.reduce(
-    (tong, baiViet) => tong + baiViet.binhLuan.length,
+    (tong, baiViet) => tong + demBinhLuan(baiViet),
     0
   );
 
@@ -53,6 +63,11 @@ function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayL
         <p className="post-username">@{thongTin.tenDangNhap}</p>
         <p className="gioi-thieu">{thongTin.gioiThieu}</p>
 
+        {/* Trang người khác: có nút Theo dõi. Trang của mình: không có */}
+        {!laTrangCuaToi && (
+          <NutTheoDoi dangTheoDoi={dangTheoDoi.includes(tenDangNhap)} khiBam={() => khiTheoDoi(tenDangNhap)} />
+        )}
+
         <div className="thong-ke-ca-nhan">
           <div>
             <strong>{baiVietCuaNguoiNay.length}</strong>
@@ -66,6 +81,12 @@ function TrangCaNhan({ tenDangNhap, danhSachBaiViet, danhSachNguoiDung, khiQuayL
             <strong>{tongBinhLuan}</strong>
             <span>Bình luận</span>
           </div>
+          {laTrangCuaToi && (
+            <div>
+              <strong>{dangTheoDoi.length}</strong>
+              <span>Đang theo dõi</span>
+            </div>
+          )}
         </div>
       </div>
 

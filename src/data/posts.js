@@ -6,6 +6,11 @@ import { truocDay } from "../tienIch/thoiGian";
 //  - daThich: người dùng hiện tại đã bấm Thích chưa (true/false)
 //  - binhLuan: danh sách bình luận của bài
 //  - chuDe: "Học tập" | "Công nghệ" | "Chia sẻ" (Buổi 7: lọc theo chủ đề)
+//  - Các trường KHÔNG bắt buộc (không có thì coi như false / không có):
+//      camXuc: cảm xúc mình đã chọn ("thich", "yeuThich", "haha"...)
+//      daLuu : mình đã lưu bài này chưa
+//      anh   : tên ảnh trong public/images, hoặc chuỗi ảnh người dùng tải lên
+//  - Mỗi bình luận có thể có: luotThich, daThich, traLoi (mảng câu trả lời)
 export const initialPosts = [
   {
     id: 1,
@@ -25,6 +30,21 @@ export const initialPosts = [
         anhDaiDien: "avatar-2.png",
         noiDung: "Cố lên nha, React vui lắm! 💪",
         thoiGian: truocDay({ ngay: 2, gio: 2 }),
+        luotThich: 2,
+        daThich: false,
+        traLoi: [
+          {
+            id: 102,
+            tacGia: "Nguyễn Minh Anh",
+            tenDangNhap: "minhanh",
+            anhDaiDien: "avatar-1.png",
+            noiDung: "@quocbao Cảm ơn Bảo nha! 🥰",
+            thoiGian: truocDay({ ngay: 2, gio: 1 }),
+            luotThich: 1,
+            daThich: false,
+            traLoi: [],
+          },
+        ],
       },
     ],
   },
@@ -126,6 +146,7 @@ export const initialPosts = [
     thoiGianDang: truocDay({ phut: 15 }),
     content:
       "Hoàn thành bài thực hành Buổi 5. Chúc cả lớp một mùa Giáng Sinh vui vẻ! 🎄 #giangsinh",
+    anh: "christmas-header.jpg",
     chuDe: "Chia sẻ",
     likes: 0,
     daThich: false,

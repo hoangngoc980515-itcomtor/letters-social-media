@@ -3,27 +3,47 @@ import ToSangTuKhoa from "./ToSangTuKhoa";
 import NoiDungBaiViet from "./NoiDungBaiViet";
 import KhungBinhLuan from "./KhungBinhLuan";
 import MenuTuyChon from "./MenuTuyChon";
+import NutCamXuc from "./NutCamXuc";
+import XemAnhLon from "./XemAnhLon";
 import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 import { thoiGianTuongDoi, thoiGianDayDu } from "../tienIch/thoiGian";
+import { layCamXuc, moTaCamXuc } from "../tienIch/camXuc";
+import { demBinhLuan } from "../tienIch/binhLuan";
+import { layDuongDanAnh } from "../tienIch/anh";
 
 // Bài dài hơn số ký tự này thì rút gọn, có nút "Xem thêm" (Buổi 7 - Bài 3)
 const SO_KY_TU_RUT_GON = 120;
 
 // =============================================================
 // COMPONENT: PostCard - hiển thị 1 bài viết
-// Nhận dữ liệu qua props `post` và các hàm callback (onLike, onBinhLuan,
-// onSua, onXoa, onMoTrangCaNhan) để báo hành động của người dùng lên App.
+// Nhận dữ liệu qua props `post` và các hàm callback (onLike, onCamXuc, onLuuBai,
+// onBinhLuan, onThichBinhLuan, onSua, onXoa, onMoTrangCaNhan, onBamHashtag)
+// để báo hành động của người dùng lên App.
 // =============================================================
-function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa, onMoTrangCaNhan, onBamHashtag }) {
+function PostCard({
+  post,
+  tuKhoa = "",
+  bayGio,
+  onLike,
+  onCamXuc,
+  onLuuBai,
+  onBinhLuan,
+  onThichBinhLuan,
+  onSua,
+  onXoa,
+  onMoTrangCaNhan,
+  onBamHashtag,
+}) {
   // ----- State cục bộ: chỉ thẻ bài viết này cần, nên để ngay tại đây -----
   const [dangSua, setDangSua] = useState(false); // đang ở chế độ sửa không
   const [noiDungDangSua, setNoiDungDangSua] = useState(""); // chữ trong ô sửa
   const [dangMoBinhLuan, setDangMoBinhLuan] = useState(false); // đang mở bình luận không
   const [moRong, setMoRong] = useState(false); // bài dài: đang xem đầy đủ không
+  const [xemAnhLon, setXemAnhLon] = useState(false); // đang phóng to ảnh không
 
   // ----- Dữ liệu dẫn xuất -----
   const laBaiCuaToi = post.username === nguoiDungHienTai.tenDangNhap;
-  const soBinhLuan = post.binhLuan.length;
+  const soBinhLuan = demBinhLuan(post); // tính cả câu trả lời
 
   // Tìm bằng "@username" thì chỉ tô sáng username, không tô tên và nội dung
   const timTheoTenDangNhap = tuKhoa.trim().startsWith("@");
@@ -47,7 +67,7 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
   function luuChinhSua(suKien) {
     suKien.preventDefault();
     const noiDungMoi = noiDungDangSua.trim();
-    if (noiDungMoi === "") return;
+    if (noiDungMoi === "" && !post.anh) return; // bài có ảnh thì được để trống chữ
     onSua(post.id, noiDungMoi); // báo lên App để cập nhật state posts
     setDangSua(false);
   }
@@ -153,7 +173,7 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
               <button type="button" className="nut-phu" onClick={() => setDangSua(false)}>
                 Hủy
               </button>
-              <button type="submit" className="toggle-button" disabled={noiDungDangSua.trim() === ""}>
+              <button type="submit" className="toggle-button" disabled={noiDungDangSua.trim() === "" && !post.anh}>
                 💾 Lưu
               </button>
             </div>
@@ -174,10 +194,18 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
           </>
         )}
 
+        {/* Ảnh kèm bài viết: có ảnh mới hiện (&&), bấm vào để phóng to */}
+        {post.anh && (
+          <button type="button" className="nut-anh-bai-viet" onClick={() => setXemAnhLon(true)}>
+            <img src={layDuongDanAnh(post.anh)} alt="Ảnh trong bài viết" loading="lazy" />
+          </button>
+        )}
+        {xemAnhLon && <XemAnhLon duongDan={layDuongDanAnh(post.anh)} khiDong={() => setXemAnhLon(false)} />}
+
         {/* Thao tác bài viết */}
         <div className="post-actions">
           <span className="like-count">
-            ❤️ {post.likes} lượt thích · 💬 {soBinhLuan} bình luận
+            {post.daThich ? layCamXuc(post.camXuc).bieuTuong : "❤️"} {moTaCamXuc(post)} · 💬 {soBinhLuan} bình luận
           </span>
 
           <div className="nhom-nut-tuong-tac">
@@ -190,15 +218,24 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
               💬 Bình luận
             </button>
 
-            {/* Nút Thích dạng bật/tắt: đã thích thì đổi chữ và đổi màu */}
+            {/* Lưu bài viết: bật / tắt, App giữ dữ liệu */}
             <button
               type="button"
-              className={post.daThich ? "like-button da-thich" : "like-button"}
-              onClick={() => onLike(post.id)}
-              aria-pressed={post.daThich}
+              className={post.daLuu ? "nut-phu nut-luu da-luu" : "nut-phu nut-luu"}
+              aria-pressed={!!post.daLuu}
+              onClick={() => onLuuBai(post.id)}
+              title={post.daLuu ? "Bỏ lưu bài viết" : "Lưu bài viết"}
             >
-              {post.daThich ? "❤️ Đã thích" : "👍 Thích"}
+              {post.daLuu ? "🔖 Đã lưu" : "🔖 Lưu"}
             </button>
+
+            {/* Nút Thích có thanh cảm xúc: bấm = thích/bỏ thích, rê chuột = chọn cảm xúc */}
+            <NutCamXuc
+              daThich={post.daThich}
+              camXuc={post.camXuc}
+              khiBamThich={() => onLike(post.id)}
+              khiChonCamXuc={(loai) => onCamXuc(post.id, loai)}
+            />
           </div>
         </div>
 
@@ -206,7 +243,8 @@ function PostCard({ post, tuKhoa = "", bayGio, onLike, onBinhLuan, onSua, onXoa,
           <KhungBinhLuan
             danhSachBinhLuan={post.binhLuan}
             bayGio={bayGio}
-            khiGuiBinhLuan={(noiDung) => onBinhLuan(post.id, noiDung)}
+            khiGuiBinhLuan={(noiDung, idCha) => onBinhLuan(post.id, noiDung, idCha)}
+            khiThichBinhLuan={(idBinhLuan) => onThichBinhLuan(post.id, idBinhLuan)}
             khiMoTrangCaNhan={onMoTrangCaNhan}
           />
         )}

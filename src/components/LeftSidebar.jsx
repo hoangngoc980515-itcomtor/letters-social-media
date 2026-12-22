@@ -1,7 +1,8 @@
 import classAvatar from "../assets/class-avatar.png";
 import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 
-function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai }) {
+function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai, boLoc, khiMoBaiDaLuu }) {
+    const dangXemBaiDaLuu = manHinh.loai === "bangTin" && boLoc === "daLuu";
     const laTrangCuaToi =
         manHinh.loai === "caNhan" && manHinh.tenDangNhap === nguoiDungHienTai.tenDangNhap;
 
@@ -32,7 +33,7 @@ function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai }) {
             <nav className="side-menu" aria-label="Menu">
 
                 <button
-                    className={lopMenu(manHinh.loai === "bangTin")}
+                    className={lopMenu(manHinh.loai === "bangTin" && !dangXemBaiDaLuu)}
                     onClick={() => khiChuyenManHinh({ loai: "bangTin" })}
                 >
                     🏠 Bảng tin
@@ -50,6 +51,13 @@ function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai }) {
                     onClick={() => khiChuyenManHinh({ loai: "thanhVien" })}
                 >
                     👥 Thành viên
+                </button>
+
+                <button
+                    className={lopMenu(dangXemBaiDaLuu)}
+                    onClick={khiMoBaiDaLuu}
+                >
+                    🔖 Đã lưu
                 </button>
 
                 <button

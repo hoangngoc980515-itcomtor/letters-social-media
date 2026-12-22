@@ -1,26 +1,28 @@
 import { useState } from "react";
-import { thoiGianTuongDoi, thoiGianDayDu } from "../tienIch/thoiGian";
+import BinhLuan from "./BinhLuan";
+import ONhapBinhLuan from "./ONhapBinhLuan";
 
 // =============================================================
 // COMPONENT: KhungBinhLuan
 // Hiện danh sách bình luận của 1 bài viết + ô nhập bình luận mới.
-// Component này KHÔNG tự sửa dữ liệu bài viết: khi gửi bình luận,
-// nó gọi hàm `khiGuiBinhLuan` (callback) để báo lên App sửa state.
+// Component này KHÔNG tự sửa dữ liệu bài viết: khi gửi / thích bình luận,
+// nó gọi callback (khiGuiBinhLuan, khiThichBinhLuan) để báo lên App sửa state.
 // =============================================================
-function KhungBinhLuan({ danhSachBinhLuan, bayGio, khiGuiBinhLuan, khiMoTrangCaNhan }) {
-  // State cục bộ: chữ đang gõ trong ô bình luận (chỉ component này cần)
-  const [noiDungMoi, setNoiDungMoi] = useState("");
+function KhungBinhLuan({ danhSachBinhLuan, bayGio, khiGuiBinhLuan, khiThichBinhLuan, khiMoTrangCaNhan }) {
+  // Đang trả lời bình luận nào? null = không trả lời ai.
+  // Ví dụ: { idCha: 101, tenDangNhap: "quocbao" }
+  const [dangTraLoi, setDangTraLoi] = useState(null);
 
-  const coTheGui = noiDungMoi.trim() !== "";
-
-  function xuLyGui(suKien) {
-    suKien.preventDefault(); // chặn form tải lại trang
-    if (!coTheGui) return;
-    khiGuiBinhLuan(noiDungMoi.trim());
-    setNoiDungMoi(""); // gửi xong thì xóa trắng ô nhập
+  // Bấm "Trả lời" ở 1 bình luận (có thể là bình luận gốc hoặc 1 câu trả lời).
+  // Chỉ cho lồng 1 tầng: trả lời một câu trả lời thì vẫn gắn vào bình luận GỐC.
+  function batDauTraLoi(binhLuan, idBinhLuanGoc) {
+    setDangTraLoi({ idCha: idBinhLuanGoc, tenDangNhap: binhLuan.tenDangNhap });
   }
 
-  const duongDanAnh = (tenAnh) => `${import.meta.env.BASE_URL}images/${tenAnh}`;
+  function guiTraLoi(noiDung) {
+    khiGuiBinhLuan(noiDung, dangTraLoi.idCha); // báo lên App: có id cha -> là câu trả lời
+    setDangTraLoi(null); // gửi xong thì đóng ô trả lời
+  }
 
   return (
     <div className="khung-binh-luan">
@@ -30,38 +32,30 @@ function KhungBinhLuan({ danhSachBinhLuan, bayGio, khiGuiBinhLuan, khiMoTrangCaN
 
       <ul className="danh-sach-binh-luan">
         {danhSachBinhLuan.map((binhLuan) => (
-          <li className="binh-luan" key={binhLuan.id}>
-            <img src={duongDanAnh(binhLuan.anhDaiDien)} alt="" />
-            <div className="bong-binh-luan">
-              <button
-                type="button"
-                className="nut-ten"
-                onClick={() => khiMoTrangCaNhan(binhLuan.tenDangNhap)}
-              >
-                {binhLuan.tacGia}
-              </button>
-              <p>{binhLuan.noiDung}</p>
-              <small title={thoiGianDayDu(binhLuan.thoiGian)}>
-                {thoiGianTuongDoi(binhLuan.thoiGian, bayGio)}
-              </small>
-            </div>
-          </li>
+          <BinhLuan
+            key={binhLuan.id}
+            binhLuan={binhLuan}
+            bayGio={bayGio}
+            khiThich={khiThichBinhLuan}
+            khiBamTraLoi={(blDuocBam) => batDauTraLoi(blDuocBam, binhLuan.id)}
+            khiMoTrangCaNhan={khiMoTrangCaNhan}
+          >
+            {/* Đang trả lời ĐÚNG bình luận này thì hiện ô nhập ngay bên dưới */}
+            {dangTraLoi?.idCha === binhLuan.id && (
+              <ONhapBinhLuan
+                key={dangTraLoi.tenDangNhap} // đổi người được trả lời -> tạo ô mới với chữ @ mới
+                chuBanDau={`@${dangTraLoi.tenDangNhap} `}
+                goiY="Viết câu trả lời..."
+                tuDongTroVao
+                khiGui={guiTraLoi}
+              />
+            )}
+          </BinhLuan>
         ))}
       </ul>
 
-      <form className="o-nhap-binh-luan" onSubmit={xuLyGui}>
-        <input
-          type="text"
-          value={noiDungMoi}
-          onChange={(suKien) => setNoiDungMoi(suKien.target.value)}
-          placeholder="Viết bình luận..."
-          aria-label="Viết bình luận"
-          maxLength={300}
-        />
-        <button type="submit" disabled={!coTheGui}>
-          Gửi
-        </button>
-      </form>
+      {/* Ô viết bình luận mới (không có id cha) */}
+      <ONhapBinhLuan khiGui={(noiDung) => khiGuiBinhLuan(noiDung, null)} />
     </div>
   );
 }

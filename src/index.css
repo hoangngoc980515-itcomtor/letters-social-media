@@ -1936,3 +1936,296 @@ mark {
 [data-giao-dien="toi"] .thanh-cong-form {
   color: #8fe0a2;
 }
+
+/* =============================================================
+   MẠNG XÃ HỘI: CẢM XÚC, ẢNH, LƯU BÀI, THEO DÕI, TRẢ LỜI BÌNH LUẬN
+   ============================================================= */
+/* --- Thanh cảm xúc nổi lên trên nút Thích --- */
+.vung-cam-xuc {
+  position: relative;
+}
+.thanh-cam-xuc {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--nen-the);
+  box-shadow: 0 6px 20px #0000002e;
+  animation: hien-thanh-cam-xuc 0.18s ease-out;
+}
+@keyframes hien-thanh-cam-xuc {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+.cam-xuc {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: none;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.cam-xuc:hover,
+.cam-xuc:focus-visible {
+  transform: scale(1.35) translateY(-4px);
+}
+.cam-xuc.dang-chon {
+  background: var(--nen-o);
+}
+/* Màu nút theo cảm xúc đã chọn */
+.like-button.da-thich[data-cam-xuc="thich"] {
+  color: #1d6fb8;
+  box-shadow: inset 0 0 0 2px #1d6fb8;
+}
+.like-button.da-thich[data-cam-xuc="haha"],
+.like-button.da-thich[data-cam-xuc="wow"],
+.like-button.da-thich[data-cam-xuc="buon"] {
+  color: #b7791f;
+  box-shadow: inset 0 0 0 2px #e0a030;
+}
+.like-button.da-thich[data-cam-xuc="phanNo"] {
+  color: #d9480f;
+  box-shadow: inset 0 0 0 2px #e8590c;
+}
+
+/* --- Nút Lưu --- */
+.nut-luu.da-luu {
+  background: #fff4d6;
+  color: #9a6700;
+}
+
+/* --- Ảnh trong bài viết --- */
+.nut-anh-bai-viet {
+  display: block;
+  width: 100%;
+  margin: 4px 0 10px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--vien);
+  border-radius: 14px;
+  background: var(--nen-o);
+  cursor: zoom-in;
+}
+.nut-anh-bai-viet img {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.nut-anh-bai-viet:hover img {
+  transform: scale(1.02);
+}
+
+/* Lớp phủ xem ảnh lớn */
+.lop-phu-anh {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #000000d9;
+  cursor: zoom-out;
+  animation: hien-lop-phu 0.2s ease-out;
+}
+@keyframes hien-lop-phu {
+  from {
+    opacity: 0;
+  }
+}
+.lop-phu-anh img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px #0008;
+  cursor: default;
+}
+.nut-dong-anh {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff26;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+.nut-dong-anh:hover {
+  background: #ffffff40;
+}
+
+/* Chọn ảnh + xem trước khi đăng */
+.nut-chon-anh {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--nen-o);
+  color: var(--chu-nhan);
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nut-chon-anh:hover {
+  background: var(--nen-hover);
+}
+.xem-truoc-anh {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.xem-truoc-anh img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 12px;
+  border: 1px solid var(--vien);
+}
+.nut-bo-anh {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #000000a6;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* --- Nút Theo dõi --- */
+.nut-theo-doi {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #1d6fb8;
+  color: #fff;
+  font-weight: bold;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.nut-theo-doi:hover {
+  filter: brightness(1.1);
+}
+.nut-theo-doi.dang-theo-doi {
+  background: var(--nen-o);
+  color: var(--chu-nhan);
+}
+.the-ca-nhan .nut-theo-doi {
+  margin-top: 10px;
+}
+/* Trên trang Thành viên: nút nằm đè ở đáy thẻ */
+.o-thanh-vien {
+  position: relative;
+}
+.o-thanh-vien .the-thanh-vien {
+  padding-bottom: 54px;
+}
+.o-thanh-vien .nut-theo-doi {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+}
+
+/* --- Bình luận: thích + trả lời --- */
+.cot-binh-luan {
+  min-width: 0;
+  flex: 1;
+}
+.bong-binh-luan {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+}
+.huy-hieu-thich {
+  position: absolute;
+  right: -6px;
+  bottom: -10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--nen-the);
+  box-shadow: 0 1px 4px #0003;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--chu-nhan);
+}
+.thao-tac-binh-luan {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 0 10px;
+  font-size: 12px;
+}
+.thao-tac-binh-luan small {
+  color: var(--chu-phu);
+}
+.nut-chu {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--chu-phu);
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.nut-chu:hover {
+  text-decoration: underline;
+}
+.nut-chu.da-thich {
+  color: #c41d25;
+}
+.danh-sach-tra-loi {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0 0 0 4px;
+  display: grid;
+  gap: 8px;
+  border-left: 2px solid var(--vien);
+}
+.danh-sach-tra-loi .binh-luan {
+  padding-left: 10px;
+}
+.binh-luan.la-tra-loi img {
+  width: 26px;
+  height: 26px;
+}
+.cot-binh-luan .o-nhap-binh-luan {
+  margin-top: 8px;
+}
+
+/* Giao diện tối */
+[data-giao-dien="toi"] .thanh-cam-xuc {
+  box-shadow: 0 6px 20px #000a;
+}
+[data-giao-dien="toi"] .nut-luu.da-luu {
+  background: #4a3b12;
+  color: #ffd66b;
+}
+[data-giao-dien="toi"] .like-button.da-thich[data-cam-xuc="thich"] {
+  color: #7cc0ff;
+}
+[data-giao-dien="toi"] .nut-chu.da-thich {
+  color: #ff8a8a;
+}
+
+@media (max-width: 700px) {
+  .cam-xuc {
+    width: 36px;
+    height: 36px;
+    font-size: 23px;
+  }
+  .nut-chon-anh {
+    padding: 6px 8px;
+  }
+}

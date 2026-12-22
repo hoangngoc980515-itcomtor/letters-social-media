@@ -13,6 +13,11 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 - 📖 **Xem thêm / Thu gọn** cho bài viết dài hơn 120 ký tự
 - 🏷️ **Chủ đề bài viết** (Học tập / Công nghệ / Chia sẻ): chọn khi đăng, lọc trên bảng tin, nút **Xóa bộ lọc** và bộ đếm "Đang hiển thị X / Y"
 - 💌 **Góp ý ở chân trang** có kiểm tra dữ liệu (validation)
+- 😆 **Bày tỏ cảm xúc** giống Facebook: rê chuột (hoặc nhấn giữ trên điện thoại) vào nút Thích để chọn 👍 ❤️ 😆 😮 😢 😡
+- 🖼️ **Đăng ảnh** kèm bài viết (tự thu nhỏ ảnh), bấm ảnh để phóng to
+- 🔖 **Lưu bài viết** và xem lại ở mục "Đã lưu"
+- 👥 **Theo dõi** thành viên, lọc bảng tin "Đang theo dõi"
+- 💬 **Trả lời** và **thích** bình luận
 - #️⃣ **Hashtag**: gõ `#chủđề` trong bài, bấm vào hashtag để xem các bài cùng chủ đề; ô **🔥 Hashtag nổi bật** xếp hạng 5 hashtag có nhiều bài nhất
 - 👍 **Thích / bỏ thích** (bấm lần nữa để bỏ thích)
 - 💬 **Bình luận** dưới mỗi bài viết
@@ -46,7 +51,12 @@ src/
 │   ├── DanhSachBaiViet.jsx  Danh sách bài (bảng tin trống thì báo)
 │   ├── PostCard.jsx         Một bài viết (thích, bình luận, sửa, xóa)
 │   ├── NoiDungBaiViet.jsx   Nội dung bài, biến hashtag thành nút bấm
-│   ├── KhungBinhLuan.jsx    Danh sách + ô nhập bình luận
+│   ├── KhungBinhLuan.jsx    Danh sách bình luận + ô trả lời
+│   ├── BinhLuan.jsx         1 bình luận + các câu trả lời
+│   ├── ONhapBinhLuan.jsx    Ô nhập bình luận (dùng chung)
+│   ├── NutCamXuc.jsx        Nút Thích + thanh cảm xúc
+│   ├── XemAnhLon.jsx        Phóng to ảnh
+│   ├── NutTheoDoi.jsx       Nút Theo dõi
 │   ├── MenuTuyChon.jsx      Menu "⋯" (Sửa / Xóa)
 │   ├── TrangThanhVien.jsx   Trang danh sách thành viên
 │   ├── TrangCaNhan.jsx      Trang cá nhân 1 người
@@ -61,6 +71,9 @@ src/
     ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng
     ├── xuLyBaiViet.js       Sắp xếp và lọc bảng tin
     ├── hashtag.js           Tìm và đếm hashtag
+    ├── camXuc.js            Danh sách cảm xúc
+    ├── binhLuan.js          Sửa / đếm bình luận lồng nhau
+    ├── anh.js               Thu nhỏ ảnh tải lên
     ├── thoiGian.js          "5 phút trước"...
     ├── useLuuTru.js         Hook lưu state vào localStorage
     ├── useDongHo.js         Hook đồng hồ tự cập nhật mỗi phút
