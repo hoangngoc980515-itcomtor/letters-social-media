@@ -13,7 +13,8 @@ const SO_KY_TU_TOI_DA = 500;
 // - `thamChieuONhap` là ref do App truyền xuống, để khi bấm "✏️ Đăng bài"
 //   ở menu trái thì App đưa được con trỏ chuột vào ô nhập này
 // =============================================================
-function KhungDangBai({ khiDangBai, thamChieuONhap }) {
+// - Buổi 8: `dangGui` (true khi App đang POST lên API) để khóa nút Đăng bài
+function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false }) {
   const [noiDung, setNoiDung] = useState("");
   const [chuDe, setChuDe] = useState(CAC_CHU_DE[0]); // mặc định "Học tập"
   const [loi, setLoi] = useState(""); // câu báo lỗi validation ("" = không có lỗi)
@@ -28,17 +29,23 @@ function KhungDangBai({ khiDangBai, thamChieuONhap }) {
   const coTheDang = noiDungGon !== "" || anh !== null; // có chữ HOẶC có ảnh là đăng được
   const sapHetKyTu = SO_KY_TU_TOI_DA - noiDung.length <= 50;
 
-  function xuLyDang(suKien) {
+  // Buổi 8: hàm submit là async vì phải CHỜ App gửi bài lên API xong
+  async function xuLyDang(suKien) {
     suKien.preventDefault(); // chặn form tải lại trang
+    if (dangGui) return; // đang gửi thì không cho bấm thêm lần nữa (tránh gửi trùng)
     // Validation: form rỗng thì báo lỗi, KHÔNG đăng
     if (!coTheDang) {
       setLoi("⚠️ Vui lòng nhập nội dung hoặc chọn ảnh.");
       return;
     }
-    khiDangBai(noiDungGon, chuDe, anh); // báo lên App
-    setNoiDung(""); // đăng xong thì xóa trắng ô nhập
-    setAnh(null);
     setLoi("");
+    const thanhCong = await khiDangBai(noiDungGon, chuDe, anh); // báo lên App, chờ kết quả true/false
+    // Bài tập nâng cao B: CHỈ xóa trắng form khi gửi thành công.
+    // Gửi lỗi -> giữ nguyên chữ và ảnh để người dùng bấm thử lại.
+    if (thanhCong) {
+      setNoiDung("");
+      setAnh(null);
+    }
   }
 
   // Người dùng chọn xong 1 tệp ảnh
@@ -142,8 +149,8 @@ function KhungDangBai({ khiDangBai, thamChieuONhap }) {
             ))}
           </select>
           <span className="goi-y-phim">Gõ #chủđề để gắn hashtag · Ctrl + Enter để đăng</span>
-          <button type="submit" className="toggle-button">
-            📤 Đăng bài
+          <button type="submit" className="toggle-button" disabled={dangGui}>
+            {dangGui ? "⏳ Đang gửi..." : "📤 Đăng bài"}
           </button>
         </div>
       </div>

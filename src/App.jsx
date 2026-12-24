@@ -17,6 +17,7 @@ import { demHashtag } from "./tienIch/hashtag";
 import { doiBinhLuan } from "./tienIch/binhLuan";
 import { useLuuTru } from "./tienIch/useLuuTru";
 import { useDongHo } from "./tienIch/useDongHo";
+import { getPosts, sendPost, ghepBaiApi, laBaiTuApi } from "./services/postService";
 
 function App() {
   // ================= 1. STATE =================
@@ -35,6 +36,12 @@ function App() {
   // Buổi 7: ẩn/hiện khung đăng bài và lọc theo chủ đề
   const [hienKhungDangBai, setHienKhungDangBai] = useState(false);
   const [chuDeDangChon, setChuDeDangChon] = useState(TAT_CA_CHU_DE);
+  // Buổi 8: trạng thái gọi API (Loading / Error)
+  const [dangTaiApi, setDangTaiApi] = useState(true); // đang GET lần đầu
+  const [loiTaiApi, setLoiTaiApi] = useState(""); // "" = không có lỗi
+  const [dangTaiLai, setDangTaiLai] = useState(false); // nâng cao A: Loading riêng của nút Tải lại
+  const [dangGuiBai, setDangGuiBai] = useState(false); // đang POST
+  const [loiGuiBai, setLoiGuiBai] = useState("");
   // Màn hình đang xem: { loai: "bangTin" } | { loai: "thanhVien" } | { loai: "caNhan", tenDangNhap }
   const [manHinh, setManHinh] = useState({ loai: "bangTin" });
 
@@ -52,11 +59,34 @@ function App() {
   const baiVietSauLoc = locTheoBoLoc(baiVietSauChuDe, boLoc, nguoiDungHienTai.tenDangNhap, dangTheoDoi);
   const baiVietHienThi = sapXepBaiViet(baiVietSauLoc, kieuSapXep);
   const hashtagNoiBat = demHashtag(posts); // top 5 hashtag, đếm từ tất cả bài viết
+  // Buổi 8 - nâng cao C: đếm bài lấy từ API và bài cục bộ
+  const soBaiApi = posts.filter(laBaiTuApi).length;
+  const soBaiCucBo = posts.length - soBaiApi;
 
   // ================= 3. EFFECT (đồng bộ với bên ngoài React) =================
   useEffect(() => {
     document.title = `Letters Social - ${posts.length} bài viết`;
   }, [posts.length]);
+
+  // Buổi 8: GET bài viết từ API 1 lần khi App vừa hiện lên
+  useEffect(() => {
+    const boHuy = new AbortController(); // dùng để hủy request nếu App bị gỡ
+    async function taiBaiViet() {
+      try {
+        setDangTaiApi(true);
+        setLoiTaiApi("");
+        const baiApi = await getPosts(boHuy.signal);
+        // KHÔNG setPosts(baiApi): sẽ mất bài mẫu. Ghép thêm vào danh sách cũ, bỏ bài trùng id
+        setPosts(cu => ghepBaiApi(cu, baiApi));
+      } catch (loi) {
+        if (loi.name !== "AbortError") setLoiTaiApi(loi.message); // bị hủy chủ động thì không báo lỗi
+      } finally {
+        if (!boHuy.signal.aborted) setDangTaiApi(false);
+      }
+    }
+    taiBaiViet();
+    return () => boHuy.abort(); // cleanup: App bị gỡ (hoặc StrictMode chạy thử) -> hủy request
+  }, [setPosts]); // setPosts không bao giờ đổi -> effect chỉ chạy 1 lần
 
   // Gắn thuộc tính data-giao-dien lên thẻ <html> để CSS đổi màu sáng / tối
   useEffect(() => {
@@ -111,8 +141,34 @@ function App() {
     );
   }
 
-  // Đăng bài mới: tạo object bài viết rồi thêm vào ĐẦU danh sách
-  function xuLyDangBai(noiDung, chuDe, anh) {
+  // Bài tập nâng cao A: bấm nút "Tải lại từ API" (sự kiện của người dùng -> gọi trong hàm, không dùng useEffect)
+  async function taiLaiTuApi() {
+    try {
+      setDangTaiLai(true);
+      setLoiTaiApi("");
+      const baiApi = await getPosts();
+      setPosts(cu => ghepBaiApi(cu, baiApi)); // bài đã có id thì bỏ qua -> không bị trùng
+    } catch (loi) {
+      setLoiTaiApi(loi.message);
+    } finally {
+      setDangTaiLai(false);
+    }
+  }
+
+  // Đăng bài mới (Buổi 8: gửi POST lên API trước, thành công mới thêm vào bảng tin)
+  // Trả về true/false để KhungDangBai biết có nên xóa trắng form không (nâng cao B)
+  async function xuLyDangBai(noiDung, chuDe, anh) {
+    try {
+      setDangGuiBai(true);
+      setLoiGuiBai("");
+      await sendPost({ content: noiDung, chuDe }); // chờ server trả lời; lỗi thì nhảy xuống catch
+    } catch (loi) {
+      setLoiGuiBai(`${loi.message}. Nội dung vẫn còn trong form, bấm Đăng bài để thử lại.`);
+      return false; // báo cho form: KHÔNG xóa nội dung
+    } finally {
+      setDangGuiBai(false);
+    }
+
     const baiVietMoi = {
       id: Date.now(), // dùng thời điểm hiện tại làm id (không trùng)
       author: nguoiDungHienTai.ten,
@@ -134,6 +190,8 @@ function App() {
     setChuDeDangChon(TAT_CA_CHU_DE);
     setKieuSapXep("moiNhat");
     setShowFeed(true);
+    setHienKhungDangBai(false); // gửi thành công thì đóng biểu mẫu
+    return true; // báo cho form: được xóa nội dung
   }
 
   // Bấm "✏️ Đăng bài" ở menu trái: về bảng tin rồi đưa con trỏ vào ô nhập
@@ -311,7 +369,35 @@ function App() {
                 {hienKhungDangBai ? "✕ Đóng biểu mẫu" : "✏️ Tạo bài viết"}
               </button>
               {hienKhungDangBai && (
-                <KhungDangBai khiDangBai={xuLyDangBai} thamChieuONhap={oNhapDangBai} />
+                <>
+                  {/* Buổi 8: đang gửi / gửi lỗi -> conditional rendering bằng && */}
+                  {dangGuiBai && <p className="trang-thai-api" role="status">⏳ Đang gửi bài viết lên API...</p>}
+                  {loiGuiBai && <p className="trang-thai-api loi" role="alert">⚠️ {loiGuiBai}</p>}
+                  <KhungDangBai khiDangBai={xuLyDangBai} thamChieuONhap={oNhapDangBai} dangGui={dangGuiBai} />
+                </>
+              )}
+
+              {/* Buổi 8: trạng thái tải bài viết từ API */}
+              <div className="thanh-api">
+                {dangTaiApi ? (
+                  <p className="trang-thai-api" role="status">⏳ Đang tải bài viết từ API...</p>
+                ) : (
+                  // Nâng cao C: số bài API / cục bộ; chưa có bài API thì ghi khác (? :)
+                  <p className="dem-nguon-bai">
+                    🌐 {soBaiApi > 0 ? `${soBaiApi} bài từ API` : "Chưa có bài từ API"} · 💾 {soBaiCucBo} bài cục bộ
+                  </p>
+                )}
+                <button
+                  type="button"
+                  className="nut-phu nut-tai-lai-api"
+                  onClick={taiLaiTuApi}
+                  disabled={dangTaiApi || dangTaiLai}
+                >
+                  {dangTaiLai ? "⏳ Đang tải lại..." : "🔄 Tải lại từ API"}
+                </button>
+              </div>
+              {loiTaiApi && (
+                <p className="trang-thai-api loi" role="alert">⚠️ {loiTaiApi}. Đang dùng dữ liệu mẫu.</p>
               )}
 
               {showFeed && (

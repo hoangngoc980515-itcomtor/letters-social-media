@@ -2229,3 +2229,56 @@ mark {
     padding: 6px 8px;
   }
 }
+
+/* =============================================================
+   BUỔI 8: KẾT NỐI REST API (trạng thái tải / gửi, đếm nguồn bài)
+   ============================================================= */
+.thanh-api {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 4px;
+  padding: 8px 12px;
+  border: 1px dashed var(--vien);
+  border-radius: 14px;
+  background: var(--nen-the);
+}
+.thanh-api .trang-thai-api,
+.dem-nguon-bai {
+  margin: 0;
+}
+.dem-nguon-bai {
+  color: var(--chu-nhan);
+  font-size: 14px;
+  font-weight: bold;
+}
+.trang-thai-api {
+  margin: 8px 0;
+  color: #1d5fa8;
+  font-size: 14px;
+  font-weight: bold;
+}
+.trang-thai-api.loi {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fdeaea;
+  color: #c41d25;
+}
+.nut-tai-lai-api {
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.nut-tai-lai-api:disabled,
+.khung-dang-bai button[type="submit"]:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+[data-giao-dien="toi"] .trang-thai-api {
+  color: #8cc4ff;
+}
+[data-giao-dien="toi"] .trang-thai-api.loi {
+  background: #3a2226;
+  color: #ff8a8a;
+}

@@ -12,6 +12,7 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 - 🙈 **Ẩn/hiện khung đăng bài** (nút "✏️ Tạo bài viết" / "✕ Đóng biểu mẫu"), báo lỗi khi đăng bài trống
 - 📖 **Xem thêm / Thu gọn** cho bài viết dài hơn 120 ký tự
 - 🏷️ **Chủ đề bài viết** (Học tập / Công nghệ / Chia sẻ): chọn khi đăng, lọc trên bảng tin, nút **Xóa bộ lọc** và bộ đếm "Đang hiển thị X / Y"
+- 🌐 **Kết nối REST API** (JSONPlaceholder): tải thêm bài viết bằng GET, đăng bài gửi JSON bằng POST, có trạng thái Đang tải / Lỗi, nút **Tải lại từ API** (không thêm trùng bài) và bộ đếm bài API / bài cục bộ
 - 💌 **Góp ý ở chân trang** có kiểm tra dữ liệu (validation)
 - 😆 **Bày tỏ cảm xúc** giống Facebook: rê chuột (hoặc nhấn giữ trên điện thoại) vào nút Thích để chọn 👍 ❤️ 😆 😮 😢 😡
 - 🖼️ **Đăng ảnh** kèm bài viết (tự thu nhỏ ảnh), bấm ảnh để phóng to
@@ -63,6 +64,8 @@ src/
 │   ├── ThanhDieuHuongDuoi.jsx  Menu dưới cùng trên điện thoại
 │   ├── Footer.jsx           Chân trang + ô góp ý
 │   └── LeftSidebar.jsx, RightSidebar.jsx
+├── services/
+│   └── postService.js       Gọi API: getPosts (GET), sendPost (POST JSON)
 ├── data/
 │   ├── posts.js             Dữ liệu bài viết mẫu
 │   ├── thanhVien.js         Danh sách thành viên của lớp
