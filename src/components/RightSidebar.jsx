@@ -79,11 +79,11 @@ function RightSidebar({
         <h2>📅 Sự kiện sắp tới</h2>
 
         <div className="event-content">
-          <span className="event-icon">🎄</span>
+          <span className="event-icon">🎆</span>
 
           <div>
-            <strong>Giáng Sinh 2026</strong>
-            <p>Thứ Sáu, 25/12/2026</p>
+            <strong>Đón năm mới 2027</strong>
+            <p>Thứ Sáu, 01/01/2027</p>
           </div>
         </div>
       </section>
