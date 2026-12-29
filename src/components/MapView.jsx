@@ -3,7 +3,7 @@ import * as mapboxgl from "mapbox-gl/esm";
 import "mapbox-gl/dist/mapbox-gl.css";
 import MapboxGeocoder from "@mapbox/mapbox-gl-geocoder";
 import "@mapbox/mapbox-gl-geocoder/dist/mapbox-gl-geocoder.css";
-import { MAPBOX_TOKEN, CO_TOKEN_MAPBOX, TRUNG_TAM_HCM } from "../services/banDoService";
+import { MAPBOX_TOKEN, CO_TOKEN_MAPBOX, TRUNG_TAM_HCM, VUNG_TPHCM } from "../services/banDoService";
 
 // =============================================================
 // COMPONENT: MapView - bản đồ Mapbox (Buổi 9 - Chương 6, mục 2.2)
@@ -83,6 +83,7 @@ function MapView({
         language: "vi",
         countries: "vn",
         proximity: { longitude: TRUNG_TAM_HCM[0], latitude: TRUNG_TAM_HCM[1] }, // ưu tiên gần TP.HCM
+        bbox: VUNG_TPHCM, // chỉ tìm trong TP.HCM
         placeholder: "Tìm địa điểm, vd: Chợ Bến Thành",
       });
       map.addControl(geocoder, "top-left");

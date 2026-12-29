@@ -14,6 +14,10 @@ export const CO_TOKEN_MAPBOX = MAPBOX_TOKEN.startsWith("pk.");
 // Trung tâm TP.HCM. Mapbox luôn dùng thứ tự [longitude, latitude] = [kinh độ, vĩ độ]
 export const TRUNG_TAM_HCM = [106.7009, 10.7769];
 
+// Khung chữ nhật bao TP.HCM [Tây, Nam, Đông, Bắc] để ô tìm kiếm chỉ tìm trong thành phố
+// (không có khung này, gõ "Chợ Bến Thành" Mapbox lại ra "Phố Bến Láng, Hải Phòng")
+export const VUNG_TPHCM = [106.35, 10.35, 107.05, 11.2];
+
 // Đổi tọa độ thành tên địa điểm (reverse geocoding) bằng fetch, giống Buổi 8.
 // Dùng khi người dùng BẤM vào bản đồ (lúc đó chỉ có tọa độ, chưa có tên).
 export async function layTenDiaDiem(lng, lat) {

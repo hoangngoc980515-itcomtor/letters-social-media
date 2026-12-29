@@ -37,7 +37,7 @@ Tài liệu này giải thích **bằng lời văn dễ hiểu** toàn bộ nh�
 | **Buổi 7: if / && / ? :** | [Phần 7](#phần-7-buổi-7-conditional-rendering): [DanhSachBaiViet.jsx:11-13](src/components/DanhSachBaiViet.jsx#L11-L13), [App.jsx:448-462](src/App.jsx#L448-L462), [PostCard.jsx:193-197](src/components/PostCard.jsx#L193-L197) |
 | **Cảm xúc, ảnh, lưu bài, theo dõi, trả lời bình luận** | [Phần 8](#phần-8-chức-năng-mạng-xã-hội-cảm-xúc-ảnh-lưu-bài-theo-dõi-trả-lời-bình-luận) |
 | **Buổi 8: GET / POST API, Loading / Error** | [Phần 9](#phần-9-buổi-8-react-kết-nối-rest-api-chương-6-mục-21): [postService.js](src/services/postService.js#L1), [App.jsx:110-127](src/App.jsx#L110-L127) (GET), [App.jsx:187-225](src/App.jsx#L187-L225) (POST) |
-| **Buổi 9: Mapbox (useRef + useEffect + cleanup)** | [Phần 10](#phần-10-buổi-9-bản-đồ-mapbox-tài-khoản-thống-kê-chương-6-mục-22): [MapView.jsx:33](src/components/MapView.jsx#L33) (useRef), [MapView.jsx:50-103](src/components/MapView.jsx#L50-L103) (tạo bản đồ, cleanup `map.remove()`) |
+| **Buổi 9: Mapbox (useRef + useEffect + cleanup)** | [Phần 10](#phần-10-buổi-9-bản-đồ-mapbox-tài-khoản-thống-kê-chương-6-mục-22): [MapView.jsx:33](src/components/MapView.jsx#L33) (useRef), [MapView.jsx:50-104](src/components/MapView.jsx#L50-L104) (tạo bản đồ, cleanup `map.remove()`) |
 | Buổi 9: bấm bản đồ → tọa độ → callback → state | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) → [App.jsx:547](src/App.jsx#L547) → [useChonViTri.js:16-32](src/tienIch/useChonViTri.js#L16-L32) → [Footer.jsx:67-76](src/components/Footer.jsx#L67-L76) |
 | Buổi 9: token, `.env.local` | [banDoService.js:9-12](src/services/banDoService.js#L9-L12), [.env.example](.env.example#L1) |
 | Đăng nhập tài khoản, dữ liệu riêng từng người | [App.jsx:32](src/App.jsx#L32), [App.jsx:347-352](src/App.jsx#L347-L352), [taiKhoan.js:10-19](src/tienIch/taiKhoan.js#L10-L19) |
@@ -1331,19 +1331,19 @@ Phạm vi đúng như thầy dặn: **không** đổi API, **không** Database, 
 | `import * as mapboxgl from 'mapbox-gl/esm'` + CSS | giữ nguyên | [MapView.jsx:2-5](src/components/MapView.jsx#L2-L5) |
 | `const HCM = [106.7009, 10.7769]` | `TRUNG_TAM_HCM` | [banDoService.js:15](src/services/banDoService.js#L15) |
 | `useRef` container, `new mapboxgl.Map({...})` | `containerRef`, `mapRef` | [MapView.jsx:33-34](src/components/MapView.jsx#L33-L34), [MapView.jsx:54-60](src/components/MapView.jsx#L54-L60) |
-| cleanup `map.remove()` | giữ nguyên | [MapView.jsx:97-102](src/components/MapView.jsx#L97-L102) |
+| cleanup `map.remove()` | giữ nguyên | [MapView.jsx:98-103](src/components/MapView.jsx#L98-L103) |
 | `new mapboxgl.Marker({ color: "#e63946" })` | giữ nguyên | [MapView.jsx:65](src/components/MapView.jsx#L65) |
 | `map.on("click", e => { const { lng, lat } = e.lngLat; marker.setLngLat([lng, lat]) ... })` | giữ nguyên | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) |
 | `<MapView onLocationChange={setSelectedLocation} />` | **giữ nguyên tên** `setSelectedLocation` | [App.jsx:57](src/App.jsx#L57), [App.jsx:547](src/App.jsx#L547) → [Footer.jsx:59](src/components/Footer.jsx#L59) |
-| Geocoder tìm "Chợ Bến Thành" | `MapboxGeocoder`, ưu tiên gần TP.HCM | [MapView.jsx:78-94](src/components/MapView.jsx#L78-L94) |
+| Geocoder tìm "Chợ Bến Thành" | `MapboxGeocoder`, ưu tiên gần TP.HCM | [MapView.jsx:78-95](src/components/MapView.jsx#L78-L95) |
 
 | Nhiệm vụ | Đã làm | Ở đâu |
 |---|---|---|
 | 1. Hiển thị bản đồ | Bản đồ streets-v12, tâm TP.HCM, zoom 11, có nút + / − | [MapView.jsx:50-62](src/components/MapView.jsx#L50-L62) |
 | 2. Hiện / Ẩn bản đồ | Nút ở footer, `hienBanDo && <MapView/>` | [Footer.jsx:49-51](src/components/Footer.jsx#L49-L51), [Footer.jsx:55](src/components/Footer.jsx#L55), state [App.jsx:56](src/App.jsx#L56) |
 | 3. Chọn vị trí | Bấm vào bản đồ → Marker đỏ chạy tới | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) |
-| 4. Hiển thị tọa độ | `📍 Tọa độ chọn: [106.7210, 10.7907] · tên chỗ đó` | [Footer.jsx:67-76](src/components/Footer.jsx#L67-L76), [banDoService.js:30-32](src/services/banDoService.js#L30-L32) |
-| 5. Tìm kiếm địa điểm | Ô tìm kiếm Geocoder trên bản đồ | [MapView.jsx:78-94](src/components/MapView.jsx#L78-L94) |
+| 4. Hiển thị tọa độ | `📍 Tọa độ chọn: [106.7210, 10.7907] · tên chỗ đó` | [Footer.jsx:67-76](src/components/Footer.jsx#L67-L76), [banDoService.js:34-36](src/services/banDoService.js#L34-L36) |
+| 5. Tìm kiếm địa điểm | Ô tìm kiếm Geocoder trên bản đồ | [MapView.jsx:78-95](src/components/MapView.jsx#L78-L95) |
 | Nâng cao: gắn vị trí vào bài đăng | Nút "📍 Vị trí" trong khung đăng bài, bài hiện "📍 tại ..." | [KhungDangBai.jsx:137-143](src/components/KhungDangBai.jsx#L137-L143), [App.jsx:208](src/App.jsx#L208), [PostCard.jsx:201-216](src/components/PostCard.jsx#L201-L216) |
 
 | Yêu cầu thêm của lớp | Đã làm | Ở đâu |
@@ -1358,26 +1358,26 @@ Phạm vi đúng như thầy dặn: **không** đổi API, **không** Database, 
 
 Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự vẽ bản đồ (bằng WebGL) vào **một thẻ `<div>` có sẵn**. React thì chỉ quản lý giao diện qua JSX. Vì vậy phải "bắc cầu":
 
-1. **`useRef` lấy thẻ `<div>`:** `containerRef` ([MapView.jsx:33](src/components/MapView.jsx#L33)) được gắn vào `<div ref={containerRef}>` ([MapView.jsx:149](src/components/MapView.jsx#L149)). Sau khi React vẽ xong, `containerRef.current` chính là thẻ `<div>` thật trên trang.
-2. **`useEffect` tạo bản đồ SAU khi `<div>` đã có:** [MapView.jsx:50-103](src/components/MapView.jsx#L50-L103). Nếu tạo bản đồ ngay trong thân hàm component thì lúc đó `<div>` chưa tồn tại, và mỗi lần render lại tạo thêm 1 bản đồ mới.
+1. **`useRef` lấy thẻ `<div>`:** `containerRef` ([MapView.jsx:33](src/components/MapView.jsx#L33)) được gắn vào `<div ref={containerRef}>` ([MapView.jsx:150](src/components/MapView.jsx#L150)). Sau khi React vẽ xong, `containerRef.current` chính là thẻ `<div>` thật trên trang.
+2. **`useEffect` tạo bản đồ SAU khi `<div>` đã có:** [MapView.jsx:50-104](src/components/MapView.jsx#L50-L104). Nếu tạo bản đồ ngay trong thân hàm component thì lúc đó `<div>` chưa tồn tại, và mỗi lần render lại tạo thêm 1 bản đồ mới.
 3. **Giữ đối tượng bản đồ trong `useRef`, không phải `useState`:** `mapRef`, `markerRef` ([MapView.jsx:34-35](src/components/MapView.jsx#L34-L35)). Đổi `ref.current` **không** làm component render lại, và đối tượng Map không phải thứ cần hiện ra bằng JSX.
-4. **Cleanup `map.remove()`:** [MapView.jsx:97-102](src/components/MapView.jsx#L97-L102). Khi bấm "Ẩn bản đồ", `MapView` bị gỡ (unmount). Không gỡ bản đồ thì WebGL, sự kiện, bộ nhớ vẫn còn → càng bật tắt càng nặng (rò rỉ bộ nhớ).
+4. **Cleanup `map.remove()`:** [MapView.jsx:98-103](src/components/MapView.jsx#L98-L103). Khi bấm "Ẩn bản đồ", `MapView` bị gỡ (unmount). Không gỡ bản đồ thì WebGL, sự kiện, bộ nhớ vẫn còn → càng bật tắt càng nặng (rò rỉ bộ nhớ).
 
 **Vòng đời (lifecycle) khi bấm Hiện / Ẩn ở footer:**
 - Bấm "🗺️ Hiện bản đồ" → `hienBanDo = true` → `{hienBanDo && <MapView/>}` ([Footer.jsx:55](src/components/Footer.jsx#L55)) → MapView **mount** → effect chạy → `new mapboxgl.Map(...)`.
 - Bấm "✕ Ẩn bản đồ" → `hienBanDo = false` → MapView **unmount** → cleanup chạy → `map.remove()`.
 - Hiện lại → tạo **bản đồ mới**. Vị trí đã chọn không mất vì nó nằm ở state của `App` ([App.jsx:57](src/App.jsx#L57)), không nằm trong MapView.
 
-**Mảng phụ thuộc `[chiXem, coTimKiem]`** ([MapView.jsx:103](src/components/MapView.jsx#L103)): bản đồ chỉ tạo lại khi đổi chế độ (chỉ xem / có tìm kiếm), không tạo lại mỗi lần cha render.
+**Mảng phụ thuộc `[chiXem, coTimKiem]`** ([MapView.jsx:104](src/components/MapView.jsx#L104)): bản đồ chỉ tạo lại khi đổi chế độ (chỉ xem / có tìm kiếm), không tạo lại mỗi lần cha render.
 
 **Vì sao có `goiLaiRef`?** ([MapView.jsx:44-47](src/components/MapView.jsx#L44-L47)) Sự kiện `click` chỉ đăng ký **1 lần** lúc tạo bản đồ. Nếu dùng thẳng `onLocationChange` thì sự kiện nhớ mãi hàm của lần render đầu (hàm "cũ"). Lưu hàm mới nhất vào ref thì lúc bấm luôn gọi đúng hàm hiện tại, mà không phải xóa bản đồ đi tạo lại.
 
 **3 effect trong MapView, mỗi cái 1 việc:**
 | Effect | Việc | Chạy lại khi |
 |---|---|---|
-| [MapView.jsx:50-103](src/components/MapView.jsx#L50-L103) | Tạo bản đồ, Marker đỏ, sự kiện click, Geocoder; cleanup `map.remove()` | `chiXem`, `coTimKiem` đổi |
-| [MapView.jsx:107-117](src/components/MapView.jsx#L107-L117) | Đưa Marker đỏ tới `viTri` (cha đổi vị trí, hoặc xóa vị trí thì gỡ Marker) | `viTri` đổi |
-| [MapView.jsx:122-134](src/components/MapView.jsx#L122-L134) | Vẽ các ghim nhà / bài viết, có popup | dữ liệu `cacDiem` đổi (so bằng chuỗi JSON ở [MapView.jsx:121](src/components/MapView.jsx#L121)) |
+| [MapView.jsx:50-104](src/components/MapView.jsx#L50-L104) | Tạo bản đồ, Marker đỏ, sự kiện click, Geocoder; cleanup `map.remove()` | `chiXem`, `coTimKiem` đổi |
+| [MapView.jsx:108-118](src/components/MapView.jsx#L108-L118) | Đưa Marker đỏ tới `viTri` (cha đổi vị trí, hoặc xóa vị trí thì gỡ Marker) | `viTri` đổi |
+| [MapView.jsx:123-135](src/components/MapView.jsx#L123-L135) | Vẽ các ghim nhà / bài viết, có popup | dữ liệu `cacDiem` đổi (so bằng chuỗi JSON ở [MapView.jsx:122](src/components/MapView.jsx#L122)) |
 
 ### 10.3. Luồng chọn vị trí (đúng sơ đồ trong slide)
 
@@ -1387,12 +1387,12 @@ Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự 
 2. **Get Coords:** `const { lng, lat } = event.lngLat;` ([MapView.jsx:71](src/components/MapView.jsx#L71)).
 3. **Move Marker:** `marker.setLngLat([lng, lat]).addTo(map)` ([MapView.jsx:72](src/components/MapView.jsx#L72)).
 4. **Callback:** `goiLaiRef.current?.({ ten: null, lng, lat })` ([MapView.jsx:73](src/components/MapView.jsx#L73)) = gọi `onLocationChange` của cha. Ở footer, cha truyền `onLocationChange={khiDoiViTri}` ([Footer.jsx:59](src/components/Footer.jsx#L59)) và `khiDoiViTri` chính là `setSelectedLocation` của App ([App.jsx:547](src/App.jsx#L547)).
-5. **React State:** `setSelectedLocation` là hàm `chonViTri` của custom hook `useChonViTri` ([useChonViTri.js:16-32](src/tienIch/useChonViTri.js#L16-L32)): `setViTri` ngay để hiện tọa độ, rồi gọi `layTenDiaDiem` (fetch, giống Buổi 8) để lấy **tên** chỗ đó ([banDoService.js:19-27](src/services/banDoService.js#L19-L27)).
+5. **React State:** `setSelectedLocation` là hàm `chonViTri` của custom hook `useChonViTri` ([useChonViTri.js:16-32](src/tienIch/useChonViTri.js#L16-L32)): `setViTri` ngay để hiện tọa độ, rồi gọi `layTenDiaDiem` (fetch, giống Buổi 8) để lấy **tên** chỗ đó ([banDoService.js:23-31](src/services/banDoService.js#L23-L31)).
 6. **Update UI:** state đổi → App render lại → Footer hiện `📍 Tọa độ chọn: [lng, lat] · tên` ([Footer.jsx:67-76](src/components/Footer.jsx#L67-L76)).
 
 > **Lưu ý thứ tự `[lng, lat]`:** Mapbox luôn dùng **[kinh độ, vĩ độ]**, ngược với Google Maps (vĩ độ trước). TP.HCM là `[106.7009, 10.7769]`: 106 là kinh độ, 10 là vĩ độ.
 
-**Tìm kiếm (Geocoder)** đi gần giống: gõ "Chợ Bến Thành" → chọn kết quả → sự kiện `result` ([MapView.jsx:89-93](src/components/MapView.jsx#L89-L93)) lấy `event.result.center` (cũng là `[lng, lat]`), dời Marker, rồi gọi callback **kèm tên** `place_name`, nên `useChonViTri` không cần fetch tên nữa ([useChonViTri.js:18](src/tienIch/useChonViTri.js#L18)).
+**Tìm kiếm (Geocoder)** đi gần giống: gõ "Chợ Bến Thành" → chọn kết quả → sự kiện `result` ([MapView.jsx:90-94](src/components/MapView.jsx#L90-L94)) lấy `event.result.center` (cũng là `[lng, lat]`), dời Marker, rồi gọi callback **kèm tên** `place_name`, nên `useChonViTri` không cần fetch tên nữa ([useChonViTri.js:18](src/tienIch/useChonViTri.js#L18)).
 
 **Vì sao `useChonViTri` có đoạn so sánh tọa độ** ([useChonViTri.js:27-31](src/tienIch/useChonViTri.js#L27-L31))? Fetch tên mất một lúc. Nếu trong lúc chờ người dùng bấm sang chỗ khác, tên trả về **muộn** của chỗ cũ không được ghi đè lên chỗ mới.
 
@@ -1405,7 +1405,7 @@ Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự 
 - **Không dùng secret token (`sk.`) ở Front-end.** Code chỉ chấp nhận token bắt đầu bằng `pk.` ([banDoService.js:12](src/services/banDoService.js#L12)).
 - **Không đưa `.env.local` lên GitHub:** `.gitignore` đã có dòng `*.local` ([.gitignore:13](.gitignore#L13)).
 - Nhưng public token **vẫn nằm trong file JS** chạy ở trình duyệt (ai mở DevTools cũng thấy). Vì vậy trên trang Mapbox phải **giới hạn URL** (chỉ cho tên miền của mình dùng) và **theo dõi mức sử dụng**.
-- **Chưa có token** thì `MapView` không tạo bản đồ mà hiện khung hướng dẫn (conditional rendering, [MapView.jsx:137-147](src/components/MapView.jsx#L137-L147)), app vẫn chạy bình thường.
+- **Chưa có token** thì `MapView` không tạo bản đồ mà hiện khung hướng dẫn (conditional rendering, [MapView.jsx:138-148](src/components/MapView.jsx#L138-L148)), app vẫn chạy bình thường.
 
 ### 10.5. Gắn vị trí vào bài đăng (nâng cao)
 
@@ -1460,7 +1460,7 @@ Toàn bộ là **dữ liệu dẫn xuất** tính từ `posts`, không có state
 - Người dùng tự đổi nhà thì lưu vào state `nhaDaDoi` ([App.jsx:36](src/App.jsx#L36)), **ghi đè** lên nhà có sẵn khi tạo danh sách người dùng: `nha: nhaDaDoi[ten] ?? thanhVien.nha` ([xuLyChuoi.js:59](src/tienIch/xuLyChuoi.js#L59)). File dữ liệu gốc không bị sửa.
 - Trang cá nhân hiện thẻ "🏠 Nhà của ..." với bản đồ chỉ xem ([TrangCaNhan.jsx:118-151](src/components/TrangCaNhan.jsx#L118-L151)). Trang **của mình** mới có nút "✏️ Đổi vị trí nhà" (`laTrangCuaToi && ...`, [TrangCaNhan.jsx:123-127](src/components/TrangCaNhan.jsx#L123-L127)).
 - Đang đổi: bản đồ có tìm kiếm, chọn xong bấm "💾 Lưu vị trí nhà" → `khiDoiNha` báo lên App ([TrangCaNhan.jsx:37-41](src/components/TrangCaNhan.jsx#L37-L41) → [App.jsx:379-381](src/App.jsx#L379-L381)). Nút Lưu khóa khi chưa có tên chỗ mới ([TrangCaNhan.jsx:142](src/components/TrangCaNhan.jsx#L142)).
-- Nhà của mọi người thành **ghim xanh lá** trên bản đồ footer ([App.jsx:84-92](src/App.jsx#L84-L92)), bấm ghim hiện popup "🏠 Nhà của ...". Popup dùng `setText` (không phải `setHTML`) để chữ người dùng nhập không thể chèn mã HTML ([MapView.jsx:129](src/components/MapView.jsx#L129)).
+- Nhà của mọi người thành **ghim xanh lá** trên bản đồ footer ([App.jsx:84-92](src/App.jsx#L84-L92)), bấm ghim hiện popup "🏠 Nhà của ...". Popup dùng `setText` (không phải `setHTML`) để chữ người dùng nhập không thể chèn mã HTML ([MapView.jsx:130](src/components/MapView.jsx#L130)).
 
 ### 10.9. Câu hỏi vấn đáp Buổi 9
 
@@ -1501,10 +1501,11 @@ Không. Nó tính lại từ `posts` mỗi lần render ([BangThongKe.jsx:18](sr
 | Marker màu xanh | [MapView.jsx:65](src/components/MapView.jsx#L65) | `new mapboxgl.Marker({ color: "#2563eb" })` |
 | Marker kéo thả được | [MapView.jsx:65](src/components/MapView.jsx#L65) | `new mapboxgl.Marker({ color: "#e63946", draggable: true })`, rồi thêm `marker.on("dragend", () => { const { lng, lat } = marker.getLngLat(); goiLaiRef.current?.({ ten: null, lng, lat }); });` |
 | Bỏ nút + / − | xóa [MapView.jsx:62](src/components/MapView.jsx#L62) | |
-| Hiện tọa độ 6 chữ số | [banDoService.js:31](src/services/banDoService.js#L31) | `toFixed(6)` |
+| Hiện tọa độ 6 chữ số | [banDoService.js:35](src/services/banDoService.js#L35) | `toFixed(6)` |
 | Bản đồ footer hiện sẵn khi mở trang | [App.jsx:56](src/App.jsx#L56) | `useState(true)` |
 | Bỏ tìm kiếm ở footer | [Footer.jsx:62](src/components/Footer.jsx#L62) | xóa dòng `coTimKiem` |
 | Tìm kiếm không giới hạn Việt Nam | [MapView.jsx:84](src/components/MapView.jsx#L84) | xóa dòng `countries: "vn",` |
+| Tìm kiếm cả nước, không chỉ TP.HCM | [MapView.jsx:86](src/components/MapView.jsx#L86) | xóa dòng `bbox: VUNG_TPHCM,` (khi đó gõ "Chợ Bến Thành" có thể ra nhầm ở Hải Phòng, vì dữ liệu Mapbox ở Việt Nam còn thiếu) |
 | Không lấy tên địa điểm khi bấm (chỉ tọa độ) | [useChonViTri.js:18](src/tienIch/useChonViTri.js#L18) | `return;` (bỏ `if (viTriMoi.ten)`) |
 | Top 5 thay vì top 3 | [thongKe.js:8](src/tienIch/thongKe.js#L8) | `soLuong = 5` |
 | Thêm bảng "😆 Haha nhiều nhất" | [BangThongKe.jsx:7](src/components/BangThongKe.jsx#L7) | thêm dòng `{ loai: "haha", tieuDe: "😆 Nhiều lượt Haha nhất", bieuTuong: "😆" },` |
