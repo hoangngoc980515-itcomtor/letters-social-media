@@ -13,6 +13,11 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 - 📖 **Xem thêm / Thu gọn** cho bài viết dài hơn 120 ký tự
 - 🏷️ **Chủ đề bài viết** (Học tập / Công nghệ / Chia sẻ): chọn khi đăng, lọc trên bảng tin, nút **Xóa bộ lọc** và bộ đếm "Đang hiển thị X / Y"
 - 🌐 **Kết nối REST API** (JSONPlaceholder): tải thêm bài viết bằng GET, đăng bài gửi JSON bằng POST, có trạng thái Đang tải / Lỗi, nút **Tải lại từ API** (không thêm trùng bài) và bộ đếm bài API / bài cục bộ
+- 🗺️ **Bản đồ Mapbox ở chân trang** (Buổi 9): hiện / ẩn bản đồ, bấm để chọn vị trí, hiện tọa độ `[kinh độ, vĩ độ]` và tên địa điểm, tìm kiếm địa điểm (vd "Chợ Bến Thành"), ghim nhà các thành viên và các bài viết có vị trí
+- 📍 **Ghim vị trí khi đăng bài** (vd đi chơi Noel: đăng ảnh kèm nơi đến), bấm "📍 tại ..." để xem bản đồ nhỏ
+- 🔐 **Đăng nhập tài khoản** của từng thành viên (giả lập, không mật khẩu) để vào trang cá nhân và đăng bài; lượt thích, bài đã lưu, người theo dõi tính **riêng cho từng tài khoản**
+- 🏠 **Ghim nhà** trên trang cá nhân, đổi được vị trí nhà
+- 📊 **Thống kê** ở cột trái: top bài nhiều 👍 / ❤️ nhất (bấm để tới bài), số bài và cảm xúc theo chủ đề (bấm để lọc)
 - 💌 **Góp ý ở chân trang** có kiểm tra dữ liệu (validation)
 - 😆 **Bày tỏ cảm xúc** giống Facebook: rê chuột (hoặc nhấn giữ trên điện thoại) vào nút Thích để chọn 👍 ❤️ 😆 😮 😢 😡
 - 🖼️ **Đăng ảnh** kèm bài viết (tự thu nhỏ ảnh), bấm ảnh để phóng to
@@ -38,6 +43,8 @@ npm run dev      # chạy thử ở máy, mở link hiện ra trong terminal
 npm run build    # đóng gói vào thư mục docs/ để đưa lên GitHub Pages
 ```
 
+**Bản đồ Mapbox:** chép `.env.example` thành `.env.local` rồi điền **public token** (bắt đầu bằng `pk.`) lấy ở https://account.mapbox.com/. File `.env.local` không được đưa lên GitHub (đã có trong `.gitignore`). Chưa có token thì app vẫn chạy, chỗ bản đồ hiện hướng dẫn. Lưu ý: token vẫn nằm trong mã JS chạy ở trình duyệt, nên cần **giới hạn URL** cho token trên trang Mapbox.
+
 ## Cấu trúc thư mục
 
 ```
@@ -62,19 +69,26 @@ src/
 │   ├── TrangThanhVien.jsx   Trang danh sách thành viên
 │   ├── TrangCaNhan.jsx      Trang cá nhân 1 người
 │   ├── ThanhDieuHuongDuoi.jsx  Menu dưới cùng trên điện thoại
-│   ├── Footer.jsx           Chân trang + ô góp ý
+│   ├── Footer.jsx           Chân trang: bản đồ Mapbox + ô góp ý
+│   ├── MapView.jsx          Bản đồ Mapbox (useRef + useEffect + cleanup)
+│   ├── BangThongKe.jsx      Thống kê 👍 / ❤️ / chủ đề (cột trái)
+│   ├── DanhSachTaiKhoan.jsx Đăng nhập tài khoản (cột phải)
 │   └── LeftSidebar.jsx, RightSidebar.jsx
 ├── services/
-│   └── postService.js       Gọi API: getPosts (GET), sendPost (POST JSON)
+│   ├── postService.js       Gọi API: getPosts (GET), sendPost (POST JSON)
+│   └── banDoService.js      Token Mapbox, lấy tên địa điểm từ tọa độ
 ├── data/
 │   ├── posts.js             Dữ liệu bài viết mẫu
 │   ├── thanhVien.js         Danh sách thành viên của lớp
-│   └── nguoiDungHienTai.js  Người dùng đang đăng nhập
+│   └── nguoiDungHienTai.js  Tài khoản mặc định, tìm người đang đăng nhập
 └── tienIch/                 Hàm tiện ích và custom hook tự viết
     ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng
     ├── xuLyBaiViet.js       Sắp xếp và lọc bảng tin
     ├── hashtag.js           Tìm và đếm hashtag
-    ├── camXuc.js            Danh sách cảm xúc
+    ├── camXuc.js            Danh sách cảm xúc, đổi cảm xúc theo tài khoản
+    ├── taiKhoan.js          Tính daThich / daLuu cho tài khoản đang đăng nhập
+    ├── thongKe.js           Top bài theo cảm xúc, thống kê chủ đề
+    ├── useChonViTri.js      Hook chọn vị trí + tự lấy tên địa điểm
     ├── binhLuan.js          Sửa / đếm bình luận lồng nhau
     ├── anh.js               Thu nhỏ ảnh tải lên
     ├── thoiGian.js          "5 phút trước"...

@@ -1,4 +1,5 @@
 import merryChristmas from "../assets/merry-christmas.png";
+import DanhSachTaiKhoan from "./DanhSachTaiKhoan";
 
 // Danh sách câu hỏi ôn tập
 const reviewQuestions = [
@@ -16,7 +17,7 @@ const reviewQuestions = [
     answer:
       "Vì State trong React cần được cập nhật theo nguyên tắc bất biến. Cần tạo mảng mới và Object mới thông qua setPosts để React nhận biết sự thay đổi.",
     file: "App.jsx",
-    example: "{ ...post, daThich: !post.daThich, likes: post.daThich ? post.likes - 1 : post.likes + 1 }",
+    example: "{ ...baiViet, likes: likes + 1, demCamXuc: {...}, camXucCua: {...} } (doiCamXuc trong camXuc.js)",
   },
   {
     id: 3,
@@ -48,7 +49,15 @@ const reviewQuestions = [
 //  - hashtagNoiBat: danh sách hashtag nhiều bài nhất, vd [{ hashtag: "#react", soBai: 3 }]
 //  - tuKhoaTimKiem: để tô đậm hashtag đang được chọn
 //  - khiBamHashtag: callback, bấm vào 1 hashtag thì báo lên App
-function RightSidebar({ hashtagNoiBat, tuKhoaTimKiem, khiBamHashtag }) {
+//  - Buổi 9: danhSachNguoiDung, tenDangNhapHienTai, khiDangNhap cho panel 🔐 Tài khoản
+function RightSidebar({
+  hashtagNoiBat,
+  tuKhoaTimKiem,
+  khiBamHashtag,
+  danhSachNguoiDung,
+  tenDangNhapHienTai,
+  khiDangNhap,
+}) {
   return (
     <aside className="right-sidebar">
       {/* Banner Giáng Sinh */}
@@ -56,6 +65,13 @@ function RightSidebar({ hashtagNoiBat, tuKhoaTimKiem, khiBamHashtag }) {
         className="christmas-banner"
         src={merryChristmas}
         alt="Merry Christmas"
+      />
+
+      {/* Buổi 9: đăng nhập vào tài khoản của từng thành viên */}
+      <DanhSachTaiKhoan
+        danhSachNguoiDung={danhSachNguoiDung}
+        tenDangNhapHienTai={tenDangNhapHienTai}
+        khiDangNhap={khiDangNhap}
       />
 
       {/* Sự kiện sắp tới */}

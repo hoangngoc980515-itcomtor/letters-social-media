@@ -22,7 +22,7 @@ export function laBaiTuApi(baiViet) {
 }
 
 // ÁNH XẠ: API trả về { id, userId, title, body },
-// còn PostCard cần { id, author, username, avatar, content, chuDe, likes, daThich, binhLuan... }
+// còn PostCard cần { id, author, username, avatar, content, chuDe, likes, binhLuan... }
 // -> đổi tên trường cho khớp, nên PostCard KHÔNG phải sửa gì.
 function anhXaBaiViet(item) {
   return {
@@ -35,7 +35,9 @@ function anhXaBaiViet(item) {
     content: item.body,
     chuDe: "Công nghệ",
     likes: 0,
-    daThich: false,
+    demCamXuc: {}, // Buổi 9: cảm xúc theo từng tài khoản
+    camXucCua: {},
+    nguoiLuu: [],
     binhLuan: [],
   };
 }

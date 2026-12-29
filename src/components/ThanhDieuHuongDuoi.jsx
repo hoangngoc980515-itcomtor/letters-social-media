@@ -1,13 +1,11 @@
-import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
-
 // =============================================================
 // COMPONENT: ThanhDieuHuongDuoi
 // Thanh menu nằm dưới cùng màn hình, CHỈ HIỆN TRÊN ĐIỆN THOẠI
 // (CSS @media ẩn nó trên máy tính). Thay cho 2 sidebar bị ẩn.
 // =============================================================
-function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, cheDoToi, khiDoiGiaoDien }) {
+function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, cheDoToi, khiDoiGiaoDien, tenDangNhapHienTai }) {
   const laTrangCuaToi =
-    manHinh.loai === "caNhan" && manHinh.tenDangNhap === nguoiDungHienTai.tenDangNhap;
+    manHinh.loai === "caNhan" && manHinh.tenDangNhap === tenDangNhapHienTai;
 
   // Danh sách nút -> dùng map() để tạo ra các nút giống nhau
   const cacNut = [
@@ -17,7 +15,7 @@ function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, cheDoToi, khiDoiGiaoDie
       nhan: "Cá nhân",
       bieuTuong: "👤",
       dangChon: laTrangCuaToi,
-      manHinhMoi: { loai: "caNhan", tenDangNhap: nguoiDungHienTai.tenDangNhap },
+      manHinhMoi: { loai: "caNhan", tenDangNhap: tenDangNhapHienTai },
     },
   ];
 

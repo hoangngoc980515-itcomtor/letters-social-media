@@ -1,10 +1,22 @@
 import classAvatar from "../assets/class-avatar.png";
-import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
+import BangThongKe from "./BangThongKe";
 
-function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai, boLoc, khiMoBaiDaLuu }) {
+// Buổi 9: nhận thêm tenDangNhapHienTai (người đang đăng nhập) và dữ liệu cho BangThongKe
+function LeftSidebar({
+    manHinh,
+    khiChuyenManHinh,
+    khiMoKhungDangBai,
+    boLoc,
+    khiMoBaiDaLuu,
+    tenDangNhapHienTai,
+    danhSachBaiViet,
+    chuDeDangChon,
+    khiXemBaiViet,
+    khiChonChuDe,
+}) {
     const dangXemBaiDaLuu = manHinh.loai === "bangTin" && boLoc === "daLuu";
     const laTrangCuaToi =
-        manHinh.loai === "caNhan" && manHinh.tenDangNhap === nguoiDungHienTai.tenDangNhap;
+        manHinh.loai === "caNhan" && manHinh.tenDangNhap === tenDangNhapHienTai;
 
     // Trả về class "active" cho mục đang được chọn
     const lopMenu = (dangChon) => (dangChon ? "menu-item active" : "menu-item");
@@ -63,7 +75,7 @@ function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai, boLoc, khiM
                 <button
                     className={lopMenu(laTrangCuaToi)}
                     onClick={() =>
-                        khiChuyenManHinh({ loai: "caNhan", tenDangNhap: nguoiDungHienTai.tenDangNhap })
+                        khiChuyenManHinh({ loai: "caNhan", tenDangNhap: tenDangNhapHienTai })
                     }
                 >
                     👤 Trang của tôi
@@ -77,6 +89,14 @@ function LeftSidebar({ manHinh, khiChuyenManHinh, khiMoKhungDangBai, boLoc, khiM
                 </a>
 
             </nav>
+
+            {/* Buổi 9: thống kê bài nhiều 👍 / ❤️ nhất và theo chủ đề */}
+            <BangThongKe
+                danhSachBaiViet={danhSachBaiViet}
+                chuDeDangChon={chuDeDangChon}
+                khiXemBaiViet={khiXemBaiViet}
+                khiChonChuDe={khiChonChuDe}
+            />
 
         </aside>
     );

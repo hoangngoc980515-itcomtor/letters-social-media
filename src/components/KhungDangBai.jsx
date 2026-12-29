@@ -1,5 +1,7 @@
 import { useRef, useState } from "react";
-import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
+import MapView from "./MapView";
+import { useChonViTri } from "../tienIch/useChonViTri";
+import { hienToaDo } from "../services/banDoService";
 import { CAC_CHU_DE } from "../tienIch/xuLyBaiViet";
 import { thuNhoAnh } from "../tienIch/anh";
 
@@ -8,18 +10,23 @@ const SO_KY_TU_TOI_DA = 500;
 // =============================================================
 // COMPONENT: KhungDangBai - ô viết bài mới ở đầu bảng tin
 // - Chữ đang gõ là state cục bộ `noiDung` (chỉ khung này cần biết)
-// - Bấm "Đăng bài" -> gọi callback `khiDangBai(noiDung, chuDe, anh)` báo lên App,
+// - Bấm "Đăng bài" -> gọi callback `khiDangBai(noiDung, chuDe, anh, viTri)` báo lên App,
 //   App mới là nơi thêm bài viết vào state `posts`
 // - `thamChieuONhap` là ref do App truyền xuống, để khi bấm "✏️ Đăng bài"
 //   ở menu trái thì App đưa được con trỏ chuột vào ô nhập này
 // =============================================================
 // - Buổi 8: `dangGui` (true khi App đang POST lên API) để khóa nút Đăng bài
-function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false }) {
+// - Buổi 9: `nguoiDungHienTai` (người đang đăng nhập) do App truyền xuống,
+//   và nút "📍 Vị trí" mở bản đồ để GHIM VỊ TRÍ vào bài (bài nâng cao)
+function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false, nguoiDungHienTai }) {
   const [noiDung, setNoiDung] = useState("");
   const [chuDe, setChuDe] = useState(CAC_CHU_DE[0]); // mặc định "Học tập"
   const [loi, setLoi] = useState(""); // câu báo lỗi validation ("" = không có lỗi)
   const [anh, setAnh] = useState(null); // ảnh đã chọn (chuỗi data URL), null = chưa chọn
   const [dangXuLyAnh, setDangXuLyAnh] = useState(false); // đang thu nhỏ ảnh
+  // Buổi 9: vị trí ghim kèm bài { ten, lng, lat } và có đang mở bản đồ chọn vị trí không
+  const [viTri, chonViTri, xoaViTri] = useChonViTri();
+  const [moBanDo, setMoBanDo] = useState(false);
 
   // Ref trỏ tới <input type="file"> bị ẩn, để nút "🖼️ Ảnh" bấm hộ nó
   const oChonTep = useRef(null);
@@ -39,12 +46,14 @@ function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false }) {
       return;
     }
     setLoi("");
-    const thanhCong = await khiDangBai(noiDungGon, chuDe, anh); // báo lên App, chờ kết quả true/false
+    const thanhCong = await khiDangBai(noiDungGon, chuDe, anh, viTri); // báo lên App, chờ kết quả true/false
     // Bài tập nâng cao B: CHỈ xóa trắng form khi gửi thành công.
     // Gửi lỗi -> giữ nguyên chữ và ảnh để người dùng bấm thử lại.
     if (thanhCong) {
       setNoiDung("");
       setAnh(null);
+      xoaViTri();
+      setMoBanDo(false);
     }
   }
 
@@ -114,6 +123,25 @@ function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false }) {
           </div>
         )}
 
+        {/* Buổi 9: đã chọn vị trí thì hiện nhãn "📍 tên địa điểm" có nút ✕ để bỏ */}
+        {viTri && (
+          <p className="nhan-vi-tri-dang-bai">
+            📍 <strong>{viTri.ten ?? "Đang tìm tên địa điểm..."}</strong>
+            <small>{hienToaDo(viTri)}</small>
+            <button type="button" aria-label="Bỏ vị trí" onClick={xoaViTri}>
+              ✕
+            </button>
+          </p>
+        )}
+
+        {/* Bản đồ chọn vị trí: chỉ vẽ khi đang mở (&&). Đóng lại thì MapView bị gỡ -> cleanup map.remove() */}
+        {moBanDo && (
+          <div className="khung-chon-vi-tri">
+            <p className="goi-y-ban-do">Bấm vào bản đồ hoặc gõ tên địa điểm để ghim vị trí cho bài viết.</p>
+            <MapView coTimKiem viTri={viTri} onLocationChange={chonViTri} chieuCao={260} zoom={12} />
+          </div>
+        )}
+
         {/* Có lỗi thì mới hiện dòng báo lỗi (&&) */}
         {loi && <p className="loi-form" role="alert">{loi}</p>}
 
@@ -136,6 +164,15 @@ function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false }) {
             disabled={dangXuLyAnh}
           >
             {dangXuLyAnh ? "⏳ Đang xử lý..." : "🖼️ Ảnh"}
+          </button>
+
+          <button
+            type="button"
+            className={moBanDo || viTri ? "nut-chon-anh dang-bat" : "nut-chon-anh"}
+            onClick={() => setMoBanDo((dangMo) => !dangMo)}
+            aria-expanded={moBanDo}
+          >
+            {moBanDo ? "🗺️ Đóng bản đồ" : "📍 Vị trí"}
           </button>
 
           <select

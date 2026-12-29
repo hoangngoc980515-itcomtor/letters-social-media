@@ -5,9 +5,9 @@ import KhungBinhLuan from "./KhungBinhLuan";
 import MenuTuyChon from "./MenuTuyChon";
 import NutCamXuc from "./NutCamXuc";
 import XemAnhLon from "./XemAnhLon";
-import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
+import MapView from "./MapView";
 import { thoiGianTuongDoi, thoiGianDayDu } from "../tienIch/thoiGian";
-import { layCamXuc, moTaCamXuc } from "../tienIch/camXuc";
+import { moTaCamXuc, bieuTuongNhieuNhat } from "../tienIch/camXuc";
 import { demBinhLuan } from "../tienIch/binhLuan";
 import { layDuongDanAnh } from "../tienIch/anh";
 
@@ -19,6 +19,8 @@ const SO_KY_TU_RUT_GON = 120;
 // Nhận dữ liệu qua props `post` và các hàm callback (onLike, onCamXuc, onLuuBai,
 // onBinhLuan, onThichBinhLuan, onSua, onXoa, onMoTrangCaNhan, onBamHashtag)
 // để báo hành động của người dùng lên App.
+// Buổi 9: nhận thêm tenDangNhapHienTai (để biết bài nào là "của tôi")
+// và hiện vị trí ghim (post.viTri) kèm bản đồ nhỏ.
 // =============================================================
 function PostCard({
   post,
@@ -33,6 +35,7 @@ function PostCard({
   onXoa,
   onMoTrangCaNhan,
   onBamHashtag,
+  tenDangNhapHienTai,
 }) {
   // ----- State cục bộ: chỉ thẻ bài viết này cần, nên để ngay tại đây -----
   const [dangSua, setDangSua] = useState(false); // đang ở chế độ sửa không
@@ -40,9 +43,10 @@ function PostCard({
   const [dangMoBinhLuan, setDangMoBinhLuan] = useState(false); // đang mở bình luận không
   const [moRong, setMoRong] = useState(false); // bài dài: đang xem đầy đủ không
   const [xemAnhLon, setXemAnhLon] = useState(false); // đang phóng to ảnh không
+  const [xemBanDo, setXemBanDo] = useState(false); // Buổi 9: đang mở bản đồ vị trí không
 
   // ----- Dữ liệu dẫn xuất -----
-  const laBaiCuaToi = post.username === nguoiDungHienTai.tenDangNhap;
+  const laBaiCuaToi = post.username === tenDangNhapHienTai;
   const soBinhLuan = demBinhLuan(post); // tính cả câu trả lời
 
   // Tìm bằng "@username" thì chỉ tô sáng username, không tô tên và nội dung
@@ -79,7 +83,7 @@ function PostCard({
   }
 
   return (
-    <article className="post-card">
+    <article className="post-card" id={`bai-viet-${post.id}`}>
       {/* Ảnh đại diện: bấm vào để xem trang cá nhân */}
       <button
         type="button"
@@ -194,6 +198,23 @@ function PostCard({
           </>
         )}
 
+        {/* Buổi 9: bài có ghim vị trí thì hiện "📍 tại ...", bấm để mở / đóng bản đồ nhỏ */}
+        {post.viTri && (
+          <button
+            type="button"
+            className="nut-vi-tri-bai"
+            onClick={() => setXemBanDo((dangMo) => !dangMo)}
+            aria-expanded={xemBanDo}
+          >
+            📍 tại <strong>{post.viTri.ten}</strong> {xemBanDo ? "▴" : "▾"}
+          </button>
+        )}
+        {post.viTri && xemBanDo && (
+          <div className="ban-do-bai-viet">
+            <MapView chiXem viTri={post.viTri} zoom={14} chieuCao={220} />
+          </div>
+        )}
+
         {/* Ảnh kèm bài viết: có ảnh mới hiện (&&), bấm vào để phóng to */}
         {post.anh && (
           <button type="button" className="nut-anh-bai-viet" onClick={() => setXemAnhLon(true)}>
@@ -205,7 +226,8 @@ function PostCard({
         {/* Thao tác bài viết */}
         <div className="post-actions">
           <span className="like-count">
-            {post.daThich ? layCamXuc(post.camXuc).bieuTuong : "❤️"} {moTaCamXuc(post)} · 💬 {soBinhLuan} bình luận
+            {/* Buổi 9: hiện tối đa 3 loại cảm xúc nhiều nhất của bài, vd "❤️👍😮" */}
+            {bieuTuongNhieuNhat(post) || "🤍"} {moTaCamXuc(post)} · 💬 {soBinhLuan} bình luận
           </span>
 
           <div className="nhom-nut-tuong-tac">

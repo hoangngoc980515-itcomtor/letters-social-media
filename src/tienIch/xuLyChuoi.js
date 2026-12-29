@@ -47,14 +47,16 @@ export function locBaiViet(danhSachBaiViet, tuKhoa) {
 // - Thông tin thành viên lấy từ danhSachThanhVien (cố định, không phụ thuộc bài viết)
 // - Thống kê thì tính từ bài viết
 // => Thành viên chưa có bài nào (hoặc đã xóa hết bài) VẪN có trong danh sách, với 0 bài viết.
-export function layDanhSachNguoiDung(danhSachThanhVien, danhSachBaiViet) {
+// Buổi 9: nhaDaDoi = vị trí nhà người dùng đã tự đổi, ghi đè lên vị trí có sẵn trong thanhVien.js
+export function layDanhSachNguoiDung(danhSachThanhVien, danhSachBaiViet, nhaDaDoi = {}) {
   return danhSachThanhVien.map((thanhVien) => {
     const baiVietCuaNguoiNay = danhSachBaiViet.filter(
       (baiViet) => baiViet.username === thanhVien.tenDangNhap
     );
 
     return {
-      ...thanhVien, // chép thông tin: ten, tenDangNhap, anhDaiDien, gioiThieu
+      ...thanhVien, // chép thông tin: ten, tenDangNhap, anhDaiDien, gioiThieu, nha
+      nha: nhaDaDoi[thanhVien.tenDangNhap] ?? thanhVien.nha,
       soBaiViet: baiVietCuaNguoiNay.length,
       tongLuotThich: baiVietCuaNguoiNay.reduce((tong, baiViet) => tong + baiViet.likes, 0),
     };

@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import ThanhTimKiem from "./ThanhTimKiem";
 import { useBamRaNgoai } from "../tienIch/useBamRaNgoai";
-import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 import { sapXepBaiViet } from "../tienIch/xuLyBaiViet";
 import { thoiGianTuongDoi } from "../tienIch/thoiGian";
 
@@ -27,6 +26,8 @@ function DauTrang({
   khiDoiGiaoDien,
   khiKhoiPhucDuLieu,
   bayGio,
+  nguoiDungHienTai, // Buổi 9: người đang đăng nhập (App truyền xuống)
+  khiDoiTaiKhoan, // Buổi 9: mở trang Thành viên để chọn tài khoản khác
 }) {
   // Menu nào đang mở: null (không mở) | "thongBao" | "taiKhoan"
   // -> Dùng 1 state thay vì 2 biến true/false để đảm bảo chỉ mở 1 menu một lúc
@@ -176,8 +177,8 @@ function DauTrang({
                   <button className="muc-menu" onClick={() => chonMuc(khiKhoiPhucDuLieu)}>
                     🔄 Khôi phục dữ liệu mẫu
                   </button>
-                  <button className="muc-menu" disabled title="Chưa triển khai">
-                    🚪 Đăng xuất
+                  <button className="muc-menu" onClick={() => chonMuc(khiDoiTaiKhoan)}>
+                    🔐 Đổi tài khoản
                   </button>
                 </div>
               )}

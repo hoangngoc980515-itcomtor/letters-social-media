@@ -1,4 +1,3 @@
-import { nguoiDungHienTai } from "../data/nguoiDungHienTai";
 import NutTheoDoi from "./NutTheoDoi";
 
 // =============================================================
@@ -6,7 +5,15 @@ import NutTheoDoi from "./NutTheoDoi";
 // Danh sách thành viên lấy từ data/thanhVien.js, được App gắn thêm
 // thống kê (số bài, lượt thích) rồi truyền xuống qua props.
 // =============================================================
-function TrangThanhVien({ danhSachNguoiDung, khiMoTrangCaNhan, dangTheoDoi, khiTheoDoi }) {
+// Buổi 9: có thêm nút "🔑 Đăng nhập" để đổi tài khoản (tiện trên điện thoại, vì sidebar phải bị ẩn)
+function TrangThanhVien({
+  danhSachNguoiDung,
+  khiMoTrangCaNhan,
+  dangTheoDoi,
+  khiTheoDoi,
+  tenDangNhapHienTai,
+  khiDangNhap,
+}) {
   // Sắp xếp theo tên tiếng Việt (sao chép mảng trước khi sort)
   const danhSachDaSapXep = [...danhSachNguoiDung].sort((a, b) =>
     a.ten.localeCompare(b.ten, "vi")
@@ -37,18 +44,27 @@ function TrangThanhVien({ danhSachNguoiDung, khiMoTrangCaNhan, dangTheoDoi, khiT
               <span className="thong-ke-nho">
                 ✍️ {nguoiDung.soBaiViet} bài · ❤️ {nguoiDung.tongLuotThich}
               </span>
-              {nguoiDung.tenDangNhap === nguoiDungHienTai.tenDangNhap && (
+              {nguoiDung.tenDangNhap === tenDangNhapHienTai && (
                 <span className="nhan-cua-ban">Bạn</span>
               )}
             </button>
 
             {/* Không tự theo dõi chính mình. Nút nằm NGOÀI thẻ button ở trên
                 (HTML không cho đặt button trong button) */}
-            {nguoiDung.tenDangNhap !== nguoiDungHienTai.tenDangNhap && (
-              <NutTheoDoi
-                dangTheoDoi={dangTheoDoi.includes(nguoiDung.tenDangNhap)}
-                khiBam={() => khiTheoDoi(nguoiDung.tenDangNhap)}
-              />
+            {nguoiDung.tenDangNhap !== tenDangNhapHienTai && (
+              <div className="nhom-nut-thanh-vien">
+                <NutTheoDoi
+                  dangTheoDoi={dangTheoDoi.includes(nguoiDung.tenDangNhap)}
+                  khiBam={() => khiTheoDoi(nguoiDung.tenDangNhap)}
+                />
+                <button
+                  type="button"
+                  className="nut-phu nut-dang-nhap-tv"
+                  onClick={() => khiDangNhap(nguoiDung.tenDangNhap)}
+                >
+                  🔑 Đăng nhập
+                </button>
+              </div>
             )}
           </li>
         ))}
