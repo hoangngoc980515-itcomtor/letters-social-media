@@ -2587,23 +2587,30 @@ mark {
 }
 
 /* --- Trang Thành viên: nút Theo dõi + Đăng nhập nằm chung 1 hàng ở đáy thẻ --- */
+/* Thẻ phải đủ rộng cho 2 nút (trước đây tối thiểu 170px nên nút tràn ra ngoài) */
+.luoi-thanh-vien {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
 .o-thanh-vien .nhom-nut-thanh-vien {
   position: absolute;
-  left: 50%;
+  left: 10px;
+  right: 10px;
   bottom: 14px;
   display: flex;
+  justify-content: center;
   gap: 6px;
-  transform: translateX(-50%);
 }
-.o-thanh-vien .nhom-nut-thanh-vien .nut-theo-doi {
-  position: static;
-  transform: none;
-}
+.o-thanh-vien .nhom-nut-thanh-vien .nut-theo-doi,
 .nut-dang-nhap-tv {
-  padding: 7px 12px;
+  position: static;
+  min-width: 0; /* cho phép co lại, chữ dài thì hiện "..." chứ không tràn khỏi thẻ */
+  padding: 7px 11px;
+  overflow: hidden;
+  transform: none;
   border-radius: 999px;
   font-size: 13px;
   white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* --- Footer: bản đồ --- */
