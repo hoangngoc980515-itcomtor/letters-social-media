@@ -42,6 +42,14 @@ function LeftSidebar({
 
             </section>
 
+            {/* Buổi 9: thống kê bài nhiều 👍 / ❤️ nhất và theo chủ đề (đặt TRÊN menu) */}
+            <BangThongKe
+                danhSachBaiViet={danhSachBaiViet}
+                chuDeDangChon={chuDeDangChon}
+                khiXemBaiViet={khiXemBaiViet}
+                khiChonChuDe={khiChonChuDe}
+            />
+
             <nav className="side-menu" aria-label="Menu">
 
                 <button
@@ -89,14 +97,6 @@ function LeftSidebar({
                 </a>
 
             </nav>
-
-            {/* Buổi 9: thống kê bài nhiều 👍 / ❤️ nhất và theo chủ đề */}
-            <BangThongKe
-                danhSachBaiViet={danhSachBaiViet}
-                chuDeDangChon={chuDeDangChon}
-                khiXemBaiViet={khiXemBaiViet}
-                khiChonChuDe={khiChonChuDe}
-            />
 
         </aside>
     );

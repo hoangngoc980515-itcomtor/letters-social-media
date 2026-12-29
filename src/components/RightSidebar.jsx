@@ -50,7 +50,15 @@ const reviewQuestions = [
 //  - tuKhoaTimKiem: để tô đậm hashtag đang được chọn
 //  - khiBamHashtag: callback, bấm vào 1 hashtag thì báo lên App
 //  - Buổi 9: danhSachNguoiDung, tenDangNhapHienTai, khiDangNhap cho panel 🔐 Tài khoản
+//  - giaoDien: giao diện đang dùng, giao diện Tết thì đổi banner
+// Sự kiện sắp tới: dữ liệu ở mảng, vẽ bằng map()
+const CAC_SU_KIEN = [
+  { id: "nam-moi", bieuTuong: "🎆", ten: "Đón năm mới 2027", ngay: "Thứ Sáu, 01/01/2027" },
+  { id: "tet", bieuTuong: "🧧", ten: "Tết Nguyên Đán Đinh Mùi", ngay: "Thứ Bảy, 06/02/2027 (mùng 1 Tết)" },
+];
+
 function RightSidebar({
+  giaoDien,
   hashtagNoiBat,
   tuKhoaTimKiem,
   khiBamHashtag,
@@ -60,12 +68,19 @@ function RightSidebar({
 }) {
   return (
     <aside className="right-sidebar">
-      {/* Banner Giáng Sinh */}
-      <img
-        className="christmas-banner"
-        src={merryChristmas}
-        alt="Merry Christmas"
-      />
+      {/* Banner: giao diện Tết thì hiện thiệp chúc Tết, còn lại hiện ảnh Merry Christmas (? :) */}
+      {giaoDien.ma === "tet" ? (
+        <div className="banner-tet" role="img" aria-label="Chúc mừng năm mới Đinh Mùi 2027">
+          <span className="den-long trai" aria-hidden="true">🏮</span>
+          <span className="den-long phai" aria-hidden="true">🏮</span>
+          <p className="chu-xuan" aria-hidden="true">🌼 Xuân 🌸</p>
+          <strong>Chúc Mừng Năm Mới</strong>
+          <p className="nam-moi">Đinh Mùi 2027 🐐</p>
+          <p className="cau-chuc">An Khang · Thịnh Vượng · Vạn Sự Như Ý</p>
+        </div>
+      ) : (
+        <img className="christmas-banner" src={merryChristmas} alt="Merry Christmas" />
+      )}
 
       {/* Buổi 9: đăng nhập vào tài khoản của từng thành viên */}
       <DanhSachTaiKhoan
@@ -78,14 +93,15 @@ function RightSidebar({
       <section className="panel event-card" id="christmas-events">
         <h2>📅 Sự kiện sắp tới</h2>
 
-        <div className="event-content">
-          <span className="event-icon">🎆</span>
-
-          <div>
-            <strong>Đón năm mới 2027</strong>
-            <p>Thứ Sáu, 01/01/2027</p>
+        {CAC_SU_KIEN.map((suKien) => (
+          <div key={suKien.id} className="event-content">
+            <span className="event-icon">{suKien.bieuTuong}</span>
+            <div>
+              <strong>{suKien.ten}</strong>
+              <p>{suKien.ngay}</p>
+            </div>
           </div>
-        </div>
+        ))}
       </section>
 
       {/* Hashtag nổi bật */}

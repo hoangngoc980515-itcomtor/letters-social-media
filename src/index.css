@@ -2689,3 +2689,244 @@ mark {
 [data-giao-dien="toi"] .footer .khu-ban-do h2 {
   color: #ff9b9b;
 }
+
+/* =============================================================
+   GIAO DIỆN TẾT ĐINH MÙI 2027 (data-giao-dien="tet")
+   Màu đỏ - vàng, hoa mai / hoa đào rơi, banner thiệp chúc Tết.
+   Chỉ cần đổi giá trị các biến màu + vài chỗ dùng ảnh Giáng Sinh.
+   ============================================================= */
+:root[data-giao-dien="tet"] {
+  --red: #b91c1c;
+  --green: #b45309; /* các nút / nhãn "xanh lá" chuyển sang vàng cam cho hợp Tết */
+  --shadow: 0 3px 12px #9a34121f;
+  --nen-the: #fffaf0;
+  --nen-o: #fdeccb;
+  --nen-hover: #fde4b8;
+  --vien: #f3d39b;
+  --chu-nhan: #6b2412;
+  --chu-phu: #9a6a4a;
+  background-color: #fff4dc;
+}
+[data-giao-dien="tet"] body {
+  /* bỏ ảnh tuyết, thay bằng nền vàng nhạt có các chấm đỏ - vàng như giấy hoa */
+  background: radial-gradient(circle at 12% 18%, #ffd16655 0 6px, transparent 7px) 0 0 / 120px 120px,
+    radial-gradient(circle at 70% 60%, #f8717140 0 5px, transparent 6px) 0 0 / 150px 150px,
+    linear-gradient(180deg, #fff7e6, #ffe9c2) fixed;
+}
+[data-giao-dien="tet"] .header {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 120%, #f59e0b55, transparent 60%),
+    linear-gradient(135deg, #8f0e0e, #c81d1d 45%, #a50f15);
+  border-bottom: 4px solid #f5b301;
+}
+/* Đèn lồng và hoa trang trí 2 bên header */
+[data-giao-dien="tet"] .header::before,
+[data-giao-dien="tet"] .header::after {
+  position: absolute;
+  top: 6px;
+  font-size: clamp(26px, 4vw, 48px);
+  letter-spacing: 8px;
+  filter: drop-shadow(0 3px 4px #4a000080);
+  pointer-events: none;
+}
+[data-giao-dien="tet"] .header::before {
+  content: "🏮🌸";
+  left: 2%;
+}
+[data-giao-dien="tet"] .header::after {
+  content: "🌼🏮";
+  right: 2%;
+}
+[data-giao-dien="tet"] .brand h1 {
+  color: #ffd76a;
+  text-shadow: 0 2px 0 #7a0a0a, 0 0 14px #ffb70399;
+}
+[data-giao-dien="tet"] .brand p {
+  color: #fff3cf;
+}
+[data-giao-dien="tet"] .holiday-badge {
+  border-color: #ffd76a;
+  background: #7f0d0d66;
+  color: #ffe9a8;
+}
+[data-giao-dien="tet"] .thanh-cong-cu {
+  background: #fff8eaeb;
+}
+[data-giao-dien="tet"] .panel,
+[data-giao-dien="tet"] .feed-panel {
+  border-color: #fbe3b0;
+  background: #fffaf0f0;
+}
+[data-giao-dien="tet"] .menu-item {
+  background: #fff6e4d9;
+}
+[data-giao-dien="tet"] .menu-item.active,
+[data-giao-dien="tet"] .nut-dieu-huong.dang-chon {
+  background: linear-gradient(135deg, #b91c1c, #dc2626);
+  color: #fff7d6;
+}
+[data-giao-dien="tet"] .toggle-button {
+  background: linear-gradient(#e0a420, #b26b08);
+}
+[data-giao-dien="tet"] .footer {
+  background: #fff3d9d9;
+  color: #8a1c12;
+}
+/* Hoa rơi: cánh hoa không cần viền trắng như bông tuyết */
+[data-giao-dien="tet"] .snow-layer span {
+  opacity: 0.85;
+  text-shadow: none;
+}
+[data-giao-dien="tet"] .card-snowflake {
+  color: inherit;
+  font-size: 20px;
+}
+[data-giao-dien="tet"] .event-content {
+  background: #fde7c4;
+}
+
+/* --- Banner thiệp chúc Tết (thay ảnh Merry Christmas ở cột phải) --- */
+.banner-tet {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 26px 14px 20px;
+  overflow: hidden;
+  border: 3px solid #f5b301;
+  border-radius: 17px;
+  background: radial-gradient(circle at 50% 0%, #f59e0b66, transparent 55%),
+    linear-gradient(160deg, #a50f15, #d42020 55%, #8f0e0e);
+  box-shadow: var(--shadow);
+  color: #ffe9a8;
+  text-align: center;
+}
+.banner-tet strong {
+  color: #ffd76a;
+  font-family: Georgia, serif;
+  font-size: clamp(20px, 2vw, 27px);
+  text-shadow: 0 2px 0 #6d0909;
+}
+.banner-tet .chu-xuan {
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.banner-tet .nam-moi {
+  font-size: 17px;
+  font-weight: bold;
+}
+.banner-tet .cau-chuc {
+  font-size: 12px;
+  opacity: 0.95;
+}
+.den-long {
+  position: absolute;
+  top: -4px;
+  font-size: 30px;
+  animation: den-long-dung-dua 2.6s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+.den-long.trai {
+  left: 10px;
+}
+.den-long.phai {
+  right: 10px;
+  animation-delay: -1.3s;
+}
+@keyframes den-long-dung-dua {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+
+/* --- Menu chọn giao diện trong menu tài khoản --- */
+.tieu-de-menu {
+  margin: 6px 10px 2px;
+  color: var(--chu-phu);
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.muc-menu.dang-chon {
+  background: var(--nen-o);
+  font-weight: bold;
+}
+/* Nhiều sự kiện trong ô "Sự kiện sắp tới": chừa khoảng cách giữa các dòng */
+.event-content + .event-content {
+  margin-top: 8px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .den-long {
+    animation: none;
+  }
+}
+
+/* =============================================================
+   CHÂN TRANG 2 CỘT: bản đồ bên trái, góp ý bên phải
+   ============================================================= */
+.luoi-chan-trang {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  align-items: start;
+  gap: 18px;
+  max-width: 1150px;
+  margin: 0 auto 14px;
+  text-align: left;
+}
+.the-chan-trang {
+  padding: 16px;
+  border: 1px solid var(--vien);
+  border-radius: 18px;
+  background: var(--nen-the);
+  box-shadow: var(--shadow);
+}
+.luoi-chan-trang .khu-ban-do {
+  width: auto;
+  margin: 0;
+}
+.luoi-chan-trang .form-gop-y {
+  max-width: none;
+  margin: 0;
+  gap: 10px;
+}
+.form-gop-y label {
+  color: var(--red);
+  font-size: 19px;
+}
+.mo-ta-gop-y,
+.goi-y-mo-ban-do {
+  color: var(--chu-phu);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.goi-y-mo-ban-do {
+  padding: 22px 14px;
+  border: 2px dashed var(--vien);
+  border-radius: 14px;
+  background: var(--nen-o);
+  text-align: center;
+}
+/* Cột góp ý hẹp: ô nhập ở trên, nút Gửi bên dưới cho dễ bấm */
+.luoi-chan-trang .hang-gop-y {
+  flex-direction: column;
+}
+.luoi-chan-trang .hang-gop-y .toggle-button {
+  align-self: flex-end;
+}
+@media (max-width: 800px) {
+  .luoi-chan-trang {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .luoi-chan-trang .hang-gop-y {
+    flex-direction: row;
+  }
+}
+[data-giao-dien="tet"] .the-chan-trang {
+  background: #fffaf0f2;
+}

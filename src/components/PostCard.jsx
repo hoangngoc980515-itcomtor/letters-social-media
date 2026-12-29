@@ -36,6 +36,7 @@ function PostCard({
   onMoTrangCaNhan,
   onBamHashtag,
   tenDangNhapHienTai,
+  kyHieuTrangTri = "❄", // trang trí góc bài: ❄ (Giáng Sinh) hoặc 🌸 (Tết)
 }) {
   // ----- State cục bộ: chỉ thẻ bài viết này cần, nên để ngay tại đây -----
   const [dangSua, setDangSua] = useState(false); // đang ở chế độ sửa không
@@ -272,10 +273,10 @@ function PostCard({
         )}
       </div>
 
-      {/* Trang trí bông tuyết (ẩn ở bài của mình để chừa chỗ cho nút "⋯") */}
+      {/* Trang trí góc bài theo giao diện (ẩn ở bài của mình để chừa chỗ cho nút "⋯") */}
       {!laBaiCuaToi && (
         <span className="card-snowflake" aria-hidden="true">
-          ❄
+          {kyHieuTrangTri}
         </span>
       )}
     </article>

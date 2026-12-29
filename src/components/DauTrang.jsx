@@ -3,6 +3,7 @@ import ThanhTimKiem from "./ThanhTimKiem";
 import { useBamRaNgoai } from "../tienIch/useBamRaNgoai";
 import { sapXepBaiViet } from "../tienIch/xuLyBaiViet";
 import { thoiGianTuongDoi } from "../tienIch/thoiGian";
+import { CAC_GIAO_DIEN, giaoDienKeTiep } from "../data/giaoDien";
 
 // Số thông báo hiển thị = 3 bài viết mới nhất
 const SO_THONG_BAO = 3;
@@ -10,9 +11,9 @@ const SO_THONG_BAO = 3;
 // =============================================================
 // COMPONENT: DauTrang (Header)
 // Gồm 2 phần:
-//  1. Banner Giáng Sinh (cuộn đi bình thường)
+//  1. Banner (Giáng Sinh hoặc Tết, cuộn đi bình thường)
 //  2. Thanh công cụ DÍNH trên cùng: điều hướng, tìm kiếm,
-//     đổi giao diện sáng/tối, thông báo, menu tài khoản
+//     đổi giao diện (Giáng Sinh / Tết / Tối), thông báo, menu tài khoản
 // =============================================================
 function DauTrang({
   tuKhoaTimKiem,
@@ -22,8 +23,8 @@ function DauTrang({
   manHinh,
   khiChuyenManHinh,
   khiMoTrangCaNhan,
-  cheDoToi,
-  khiDoiGiaoDien,
+  giaoDien, // thông tin giao diện đang dùng { ma, ten, bieuTuong, nhanDauTrang... }
+  khiChonGiaoDien, // callback: chọn giao diện theo mã "noel" / "tet" / "toi"
   khiKhoiPhucDuLieu,
   bayGio,
   nguoiDungHienTai, // Buổi 9: người đang đăng nhập (App truyền xuống)
@@ -68,7 +69,7 @@ function DauTrang({
               <p>Bảng tin lớp Ứng dụng Web</p>
             </div>
           </div>
-          <span className="holiday-badge">🎄 Giáng Sinh 2026</span>
+          <span className="holiday-badge">{giaoDien.nhanDauTrang}</span>
         </div>
       </header>
 
@@ -100,14 +101,14 @@ function DauTrang({
           />
 
           <div className="cum-ben-phai" ref={khungMenu}>
-            {/* --- Nút đổi giao diện sáng / tối --- */}
+            {/* --- Nút đổi nhanh giao diện: Giáng Sinh -> Tết -> Tối -> ... --- */}
             <button
               className="nut-tron"
-              onClick={khiDoiGiaoDien}
-              aria-label={cheDoToi ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}
-              title={cheDoToi ? "Giao diện sáng" : "Giao diện tối"}
+              onClick={() => khiChonGiaoDien(giaoDienKeTiep(giaoDien.ma).ma)}
+              aria-label={`Giao diện ${giaoDien.ten}, bấm để đổi sang ${giaoDienKeTiep(giaoDien.ma).ten}`}
+              title={`Giao diện ${giaoDien.ten} (bấm để đổi sang ${giaoDienKeTiep(giaoDien.ma).ten})`}
             >
-              {cheDoToi ? "☀️" : "🌙"}
+              {giaoDien.bieuTuong}
             </button>
 
             {/* --- Nút thông báo --- */}
@@ -171,9 +172,18 @@ function DauTrang({
                   >
                     👤 Trang cá nhân
                   </button>
-                  <button className="muc-menu" onClick={() => chonMuc(khiDoiGiaoDien)}>
-                    {cheDoToi ? "☀️ Giao diện sáng" : "🌙 Giao diện tối"}
-                  </button>
+                  {/* Chọn 1 trong các giao diện, cái đang dùng có dấu ✓ */}
+                  <p className="tieu-de-menu">Giao diện</p>
+                  {CAC_GIAO_DIEN.map((muc) => (
+                    <button
+                      key={muc.ma}
+                      className={muc.ma === giaoDien.ma ? "muc-menu dang-chon" : "muc-menu"}
+                      aria-pressed={muc.ma === giaoDien.ma}
+                      onClick={() => chonMuc(() => khiChonGiaoDien(muc.ma))}
+                    >
+                      {muc.bieuTuong} {muc.ten} {muc.ma === giaoDien.ma && "✓"}
+                    </button>
+                  ))}
                   <button className="muc-menu" onClick={() => chonMuc(khiKhoiPhucDuLieu)}>
                     🔄 Khôi phục dữ liệu mẫu
                   </button>

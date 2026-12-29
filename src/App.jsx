@@ -21,13 +21,15 @@ import { getPosts, sendPost, ghepBaiApi, laBaiTuApi } from "./services/postServi
 import { doiCamXuc } from "./tienIch/camXuc";
 import { xemTheoTaiKhoan, batTatTrongMang } from "./tienIch/taiKhoan";
 import { useChonViTri } from "./tienIch/useChonViTri";
+import { layGiaoDien, GIAO_DIEN_MAC_DINH } from "./data/giaoDien";
 
 function App() {
   // ================= 1. STATE =================
-  // posts và cheDoToi được LƯU VÀO localStorage (F5 không mất)
+  // posts và giaoDien được LƯU VÀO localStorage (F5 không mất)
   // Buổi 9 đổi cấu trúc bài viết (cảm xúc theo từng tài khoản) nên dùng khóa lưu mới "-v2"
   const [posts, setPosts] = useLuuTru("letters-social:bai-viet-v2", initialPosts);
-  const [cheDoToi, setCheDoToi] = useLuuTru("letters-social:che-do-toi", false);
+  // Giao diện: "noel" (Giáng Sinh), "tet" (Tết), "toi" (Tối). Trước đây chỉ có bật / tắt chế độ tối.
+  const [giaoDien, setGiaoDien] = useLuuTru("letters-social:giao-dien", GIAO_DIEN_MAC_DINH);
   // Buổi 9: tài khoản đang đăng nhập (chỉ lưu tên đăng nhập, thông tin đầy đủ là dữ liệu dẫn xuất)
   const [tenDangNhapHienTai, setTenDangNhapHienTai] = useLuuTru("letters-social:tai-khoan", TEN_DANG_NHAP_MAC_DINH);
   // Mỗi tài khoản theo dõi những ai, vd { hoangngoc: ["minhanh"], quocbao: [] }
@@ -68,6 +70,7 @@ function App() {
   // Buổi 9: người đang đăng nhập + những gì "của riêng" tài khoản này
   const nguoiDungHienTai = timNguoiDung(danhSachNguoiDung, tenDangNhapHienTai);
   const toi = nguoiDungHienTai.tenDangNhap; // viết tắt cho gọn
+  const thongTinGiaoDien = layGiaoDien(giaoDien); // { ma, ten, bieuTuong, nhanDauTrang, kyHieuRoi, ... }
   const dangTheoDoi = theoDoiCua[toi] ?? [];
   // Tính daThich / camXuc / daLuu theo tài khoản đang đăng nhập (xem tienIch/taiKhoan.js)
   const baiVietTheoTaiKhoan = posts.map((post) => xemTheoTaiKhoan(post, toi));
@@ -126,10 +129,10 @@ function App() {
     return () => boHuy.abort(); // cleanup: App bị gỡ (hoặc StrictMode chạy thử) -> hủy request
   }, [setPosts]); // setPosts không bao giờ đổi -> effect chỉ chạy 1 lần
 
-  // Gắn thuộc tính data-giao-dien lên thẻ <html> để CSS đổi màu sáng / tối
+  // Gắn thuộc tính data-giao-dien lên thẻ <html> để CSS đổi màu theo giao diện (Giáng Sinh / Tết / Tối)
   useEffect(() => {
-    document.documentElement.dataset.giaoDien = cheDoToi ? "toi" : "sang";
-  }, [cheDoToi]);
+    document.documentElement.dataset.giaoDien = thongTinGiaoDien.ma; // CSS đổi màu theo data-giao-dien
+  }, [thongTinGiaoDien.ma]);
 
   // ================= 4. HÀM XỬ LÝ SỰ KIỆN =================
   // Thích dạng bật / tắt: đang thích thì bỏ thích (-1), chưa thích thì thích (+1)
@@ -224,9 +227,18 @@ function App() {
     return true; // báo cho form: được xóa nội dung
   }
 
-  // Bấm "✏️ Đăng bài" ở menu trái: về bảng tin rồi đưa con trỏ vào ô nhập
+  // Đưa bảng tin về trạng thái "hiện tất cả bài" (dùng chung cho nhiều nút điều hướng)
+  function datLaiBoLocBangTin() {
+    setBoLoc("tatCa");
+    setChuDeDangChon(TAT_CA_CHU_DE);
+    setTuKhoaTimKiem("");
+    setShowFeed(true);
+  }
+
+  // Bấm "✏️ Đăng bài" ở menu trái: về bảng tin (bỏ lọc "Đã lưu"...) rồi đưa con trỏ vào ô nhập
   function moKhungDangBai() {
     setManHinh({ loai: "bangTin" });
+    datLaiBoLocBangTin();
     setHienKhungDangBai(true); // khung đang ẩn thì mở ra
     // setTimeout: đợi React vẽ xong màn hình bảng tin (có khung đăng bài) rồi mới focus
     setTimeout(() => {
@@ -301,6 +313,11 @@ function App() {
 
   function chuyenManHinh(manHinhMoi) {
     setManHinh(manHinhMoi);
+    // Bấm "🏠 Bảng tin" (menu trái, header, thanh dưới, nút quay lại) = xem LẠI TẤT CẢ bài:
+    // bỏ bộ lọc "Đã lưu"/"Bài của tôi"..., bỏ chủ đề, bỏ từ khóa và hiện bảng tin nếu đang ẩn
+    if (manHinhMoi.loai === "bangTin") {
+      datLaiBoLocBangTin();
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -371,6 +388,7 @@ function App() {
   function chonChuDeTuThongKe(chuDe) {
     setManHinh({ loai: "bangTin" });
     setShowFeed(true);
+    setBoLoc("tatCa"); // đang ở "Đã lưu" thì bỏ, để thấy đủ bài của chủ đề
     setChuDeDangChon(chuDe);
     document.getElementById("feed-area")?.scrollIntoView({ behavior: "smooth" });
   }
@@ -392,6 +410,7 @@ function App() {
     onMoTrangCaNhan: moTrangCaNhan,
     onBamHashtag: xuLyBamHashtag,
     bayGio,
+    kyHieuTrangTri: thongTinGiaoDien.kyHieuThe, // trang trí góc bài viết: ❄ (Giáng Sinh) hoặc 🌸 (Tết)
     tenDangNhapHienTai: toi, // Buổi 9: PostCard cần để biết bài nào là "của tôi"
   };
 
@@ -406,8 +425,8 @@ function App() {
         manHinh={manHinh}
         khiChuyenManHinh={chuyenManHinh}
         khiMoTrangCaNhan={moTrangCaNhan}
-        cheDoToi={cheDoToi}
-        khiDoiGiaoDien={() => setCheDoToi(cu => !cu)}
+        giaoDien={thongTinGiaoDien}
+        khiChonGiaoDien={setGiaoDien}
         khiKhoiPhucDuLieu={khoiPhucDuLieuMau}
         bayGio={bayGio}
         nguoiDungHienTai={nguoiDungHienTai}
@@ -531,6 +550,7 @@ function App() {
           )}
         </main>
         <RightSidebar
+          giaoDien={thongTinGiaoDien}
           hashtagNoiBat={hashtagNoiBat}
           tuKhoaTimKiem={tuKhoaTimKiem}
           khiBamHashtag={xuLyBamHashtag}
@@ -541,6 +561,7 @@ function App() {
       </div>
       {/* Buổi 9: Footer có bản đồ Mapbox. onLocationChange của MapView = setSelectedLocation ở App */}
       <Footer
+        loiChuc={thongTinGiaoDien.loiChuc}
         hienBanDo={hienBanDo}
         khiBatTatBanDo={() => setHienBanDo(dangHien => !dangHien)}
         viTriDaChon={viTriDaChon}
@@ -550,13 +571,15 @@ function App() {
       <ThanhDieuHuongDuoi
         manHinh={manHinh}
         khiChuyenManHinh={chuyenManHinh}
-        cheDoToi={cheDoToi}
-        khiDoiGiaoDien={() => setCheDoToi(cu => !cu)}
+        giaoDien={thongTinGiaoDien}
+        khiChonGiaoDien={setGiaoDien}
         tenDangNhapHienTai={toi}
       />
       <div className="snow-layer" aria-hidden="true">
         {Array.from({ length: 18 }, (_, index) => (
-          <span key={index} style={{ left: `${(index * 37) % 100}%`, animationDelay: `${-(index * 1.7)}s`, animationDuration: `${10 + index % 7}s`, fontSize: `${12 + (index % 4) * 4}px` }}>❄</span>
+          <span key={index} style={{ left: `${(index * 37) % 100}%`, animationDelay: `${-(index * 1.7)}s`, animationDuration: `${10 + index % 7}s`, fontSize: `${12 + (index % 4) * 4}px` }}>
+            {thongTinGiaoDien.kyHieuRoi[index % thongTinGiaoDien.kyHieuRoi.length]}
+          </span>
         ))}
       </div>
     </>

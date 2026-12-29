@@ -32,7 +32,7 @@ Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + 
 - 👥 **Trang Thành viên** (có lời giới thiệu, xóa hết bài vẫn là thành viên) và 👤 **Trang cá nhân** của từng người
 - 🗂️ **Lọc** (Tất cả / Đã thích / Bài của tôi) và **sắp xếp** (Mới nhất / Nhiều lượt thích / Nhiều bình luận)
 - 💾 **Lưu dữ liệu** vào localStorage: F5 không mất lượt thích, bình luận
-- 🌙 **Giao diện sáng / tối**
+- 🎨 **Giao diện theo chủ đề: Giáng Sinh 🎄 / Tết Đinh Mùi 2027 🧧 / Tối 🌙**
 - 📱 **Responsive**: trên điện thoại ẩn 2 cột bên, có thanh menu dưới cùng
 
 ## Chạy dự án
@@ -80,7 +80,8 @@ src/
 ├── data/
 │   ├── posts.js             Dữ liệu bài viết mẫu
 │   ├── thanhVien.js         Danh sách thành viên của lớp
-│   └── nguoiDungHienTai.js  Tài khoản mặc định, tìm người đang đăng nhập
+│   ├── nguoiDungHienTai.js  Tài khoản mặc định, tìm người đang đăng nhập
+│   └── giaoDien.js          Danh sách chủ đề giao diện (Giáng Sinh, Tết, Tối)
 └── tienIch/                 Hàm tiện ích và custom hook tự viết
     ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng
     ├── xuLyBaiViet.js       Sắp xếp và lọc bảng tin

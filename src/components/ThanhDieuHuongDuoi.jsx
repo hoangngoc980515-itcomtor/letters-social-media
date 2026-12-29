@@ -1,9 +1,11 @@
+import { giaoDienKeTiep } from "../data/giaoDien";
+
 // =============================================================
 // COMPONENT: ThanhDieuHuongDuoi
 // Thanh menu nằm dưới cùng màn hình, CHỈ HIỆN TRÊN ĐIỆN THOẠI
 // (CSS @media ẩn nó trên máy tính). Thay cho 2 sidebar bị ẩn.
 // =============================================================
-function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, cheDoToi, khiDoiGiaoDien, tenDangNhapHienTai }) {
+function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, giaoDien, khiChonGiaoDien, tenDangNhapHienTai }) {
   const laTrangCuaToi =
     manHinh.loai === "caNhan" && manHinh.tenDangNhap === tenDangNhapHienTai;
 
@@ -34,9 +36,14 @@ function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, cheDoToi, khiDoiGiaoDie
         </button>
       ))}
 
-      <button type="button" onClick={khiDoiGiaoDien}>
-        <span aria-hidden="true">{cheDoToi ? "☀️" : "🌙"}</span>
-        {cheDoToi ? "Sáng" : "Tối"}
+      {/* Bấm để đổi sang giao diện kế tiếp: Giáng Sinh -> Tết -> Tối -> ... */}
+      <button
+        type="button"
+        onClick={() => khiChonGiaoDien(giaoDienKeTiep(giaoDien.ma).ma)}
+        title={`Đổi sang giao diện ${giaoDienKeTiep(giaoDien.ma).ten}`}
+      >
+        <span aria-hidden="true">{giaoDien.bieuTuong}</span>
+        {giaoDien.ten}
       </button>
     </nav>
   );

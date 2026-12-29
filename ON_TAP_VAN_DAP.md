@@ -2,7 +2,7 @@
 
 Tài liệu này giải thích **bằng lời văn dễ hiểu** toàn bộ những gì dự án đang dùng: cái nào là hàm của React, cái nào là hàm tự viết, và các khái niệm Props, State, Lifting State Up...
 
-📍 Mỗi chỗ nhắc tới code đều có link **tên file:số dòng**, ví dụ [App.jsx:29](src/App.jsx#L29). Bấm vào là nhảy thẳng tới dòng đó: trong VS Code (khi xem trước Markdown, bấm vào link) và trên GitHub.
+📍 Mỗi chỗ nhắc tới code đều có link **tên file:số dòng**, ví dụ [App.jsx:30](src/App.jsx#L30). Bấm vào là nhảy thẳng tới dòng đó: trong VS Code (khi xem trước Markdown, bấm vào link) và trên GitHub.
 
 > ⚠️ Số dòng đúng với code hiện tại. Nếu sau này sửa code thêm hoặc bớt dòng thì số dòng sẽ lệch, khi đó cần cập nhật lại.
 
@@ -12,35 +12,37 @@ Tài liệu này giải thích **bằng lời văn dễ hiểu** toàn bộ nh�
 
 | Câu hỏi / khái niệm | Mở ở đâu |
 |---|---|
-| `useState` là gì | [App.jsx:41](src/App.jsx#L41) (từ khóa tìm kiếm), [PostCard.jsx:41-43](src/components/PostCard.jsx#L41-L43) (state cục bộ) |
+| `useState` là gì | [App.jsx:43](src/App.jsx#L43) (từ khóa tìm kiếm), [PostCard.jsx:42-44](src/components/PostCard.jsx#L42-L44) (state cục bộ) |
 | `useEffect` + cleanup | [useDongHo.js:11-17](src/tienIch/useDongHo.js#L11-L17), [useBamRaNgoai.js:11-25](src/tienIch/useBamRaNgoai.js#L11-L25) |
-| `useEffect` đồng bộ tiêu đề tab | [App.jsx:105-107](src/App.jsx#L105-L107) |
+| `useEffect` đồng bộ tiêu đề tab | [App.jsx:108-110](src/App.jsx#L108-L110) |
 | `useRef` | [ThanhTimKiem.jsx:18-19](src/components/ThanhTimKiem.jsx#L18-L19) |
-| Props: cha truyền xuống | [App.jsx:488-501](src/App.jsx#L488-L501) (App → NewsFeed) |
+| Props: cha truyền xuống | [App.jsx:507-520](src/App.jsx#L507-L520) (App → NewsFeed) |
 | Props: con nhận | [PostCard.jsx:25](src/components/PostCard.jsx#L25) |
-| Callback: con báo lên cha | [PostCard.jsx:258](src/components/PostCard.jsx#L258) → [NutCamXuc.jsx:42](src/components/NutCamXuc.jsx#L42) → [App.jsx:137](src/App.jsx#L137) |
-| **Lifting State Up** | [App.jsx:41](src/App.jsx#L41) → [App.jsx:403](src/App.jsx#L403) → [DauTrang.jsx:95-100](src/components/DauTrang.jsx#L95-L100) → [ThanhTimKiem.jsx:60-61](src/components/ThanhTimKiem.jsx#L60-L61) |
+| Callback: con báo lên cha | [PostCard.jsx:259](src/components/PostCard.jsx#L259) → [NutCamXuc.jsx:42](src/components/NutCamXuc.jsx#L42) → [App.jsx:140](src/App.jsx#L140) |
+| **Lifting State Up** | [App.jsx:43](src/App.jsx#L43) → [App.jsx:422](src/App.jsx#L422) → [DauTrang.jsx:96-101](src/components/DauTrang.jsx#L96-L101) → [ThanhTimKiem.jsx:60-61](src/components/ThanhTimKiem.jsx#L60-L61) |
 | Controlled input | [ONhapBinhLuan.jsx:25-26](src/components/ONhapBinhLuan.jsx#L25-L26) |
-| Dữ liệu dẫn xuất | [App.jsx:67-77](src/App.jsx#L67-L77) |
-| Cập nhật bất biến (immutable) | [App.jsx:137-143](src/App.jsx#L137-L143), [App.jsx:254](src/App.jsx#L254), [App.jsx:293](src/App.jsx#L293) |
-| Conditional rendering | [PostCard.jsx:163](src/components/PostCard.jsx#L163), [PostCard.jsx:166](src/components/PostCard.jsx#L166), [App.jsx:431](src/App.jsx#L431) |
+| Dữ liệu dẫn xuất | [App.jsx:69-80](src/App.jsx#L69-L80) |
+| Cập nhật bất biến (immutable) | [App.jsx:140-146](src/App.jsx#L140-L146), [App.jsx:266](src/App.jsx#L266), [App.jsx:305](src/App.jsx#L305) |
+| Conditional rendering | [PostCard.jsx:164](src/components/PostCard.jsx#L164), [PostCard.jsx:167](src/components/PostCard.jsx#L167), [App.jsx:450](src/App.jsx#L450) |
 | `map()` + `key` | [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) |
 | Custom hook | [useLuuTru.js:10](src/tienIch/useLuuTru.js#L10), [useDongHo.js:8](src/tienIch/useDongHo.js#L8), [useBamRaNgoai.js:10](src/tienIch/useBamRaNgoai.js#L10) |
-| localStorage | [useLuuTru.js:13-30](src/tienIch/useLuuTru.js#L13-L30), được dùng ở [App.jsx:29-30](src/App.jsx#L29-L30) |
-| Rest / spread props | [App.jsx:384-396](src/App.jsx#L384-L396), [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23), [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) |
-| Chuyển màn hình bằng state | [App.jsx:54](src/App.jsx#L54), [App.jsx:431-531](src/App.jsx#L431-L531) |
+| localStorage | [useLuuTru.js:13-30](src/tienIch/useLuuTru.js#L13-L30), được dùng ở [App.jsx:30-30](src/App.jsx#L30-L30) |
+| Rest / spread props | [App.jsx:402-415](src/App.jsx#L402-L415), [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23), [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) |
+| Chuyển màn hình bằng state | [App.jsx:56](src/App.jsx#L56), [App.jsx:450-550](src/App.jsx#L450-L550) |
 | Bỏ dấu tiếng Việt | [xuLyChuoi.js:10-18](src/tienIch/xuLyChuoi.js#L10-L18) |
-| Đăng bài viết | [KhungDangBai.jsx:40-86](src/components/KhungDangBai.jsx#L40-L86) → [App.jsx:187-225](src/App.jsx#L187-L225) |
+| Đăng bài viết | [KhungDangBai.jsx:40-86](src/components/KhungDangBai.jsx#L40-L86) → [App.jsx:190-228](src/App.jsx#L190-L228) |
 | Danh sách thành viên | [thanhVien.js:8](src/data/thanhVien.js#L8), [xuLyChuoi.js:51-64](src/tienIch/xuLyChuoi.js#L51-L64) |
-| **Hashtag: bấm thì chạy đi đâu** | [NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24) → [PostCard.jsx:190](src/components/PostCard.jsx#L190) → [App.jsx:393](src/App.jsx#L393) → [App.jsx:322-327](src/App.jsx#L322-L327) (xem mục "#️⃣ Hashtag" ở Phần 4) |
-| Hashtag nổi bật (dữ liệu dẫn xuất) | [App.jsx:78](src/App.jsx#L78) → [hashtag.js:33-49](src/tienIch/hashtag.js#L33-L49) → [RightSidebar.jsx:99-116](src/components/RightSidebar.jsx#L99-L116) |
-| **Buổi 7: if / && / ? :** | [Phần 7](#phần-7-buổi-7-conditional-rendering): [DanhSachBaiViet.jsx:11-13](src/components/DanhSachBaiViet.jsx#L11-L13), [App.jsx:448-462](src/App.jsx#L448-L462), [PostCard.jsx:193-197](src/components/PostCard.jsx#L193-L197) |
+| **Hashtag: bấm thì chạy đi đâu** | [NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24) → [PostCard.jsx:191](src/components/PostCard.jsx#L191) → [App.jsx:411](src/App.jsx#L411) → [App.jsx:339-344](src/App.jsx#L339-L344) (xem mục "#️⃣ Hashtag" ở Phần 4) |
+| Hashtag nổi bật (dữ liệu dẫn xuất) | [App.jsx:81](src/App.jsx#L81) → [hashtag.js:33-49](src/tienIch/hashtag.js#L33-L49) → [RightSidebar.jsx:115-132](src/components/RightSidebar.jsx#L115-L132) |
+| **Buổi 7: if / && / ? :** | [Phần 7](#phần-7-buổi-7-conditional-rendering): [DanhSachBaiViet.jsx:11-13](src/components/DanhSachBaiViet.jsx#L11-L13), [App.jsx:467-481](src/App.jsx#L467-L481), [PostCard.jsx:194-198](src/components/PostCard.jsx#L194-L198) |
 | **Cảm xúc, ảnh, lưu bài, theo dõi, trả lời bình luận** | [Phần 8](#phần-8-chức-năng-mạng-xã-hội-cảm-xúc-ảnh-lưu-bài-theo-dõi-trả-lời-bình-luận) |
-| **Buổi 8: GET / POST API, Loading / Error** | [Phần 9](#phần-9-buổi-8-react-kết-nối-rest-api-chương-6-mục-21): [postService.js](src/services/postService.js#L1), [App.jsx:110-127](src/App.jsx#L110-L127) (GET), [App.jsx:187-225](src/App.jsx#L187-L225) (POST) |
+| **Buổi 8: GET / POST API, Loading / Error** | [Phần 9](#phần-9-buổi-8-react-kết-nối-rest-api-chương-6-mục-21): [postService.js](src/services/postService.js#L1), [App.jsx:113-130](src/App.jsx#L113-L130) (GET), [App.jsx:190-228](src/App.jsx#L190-L228) (POST) |
 | **Buổi 9: Mapbox (useRef + useEffect + cleanup)** | [Phần 10](#phần-10-buổi-9-bản-đồ-mapbox-tài-khoản-thống-kê-chương-6-mục-22): [MapView.jsx:33](src/components/MapView.jsx#L33) (useRef), [MapView.jsx:50-104](src/components/MapView.jsx#L50-L104) (tạo bản đồ, cleanup `map.remove()`) |
-| Buổi 9: bấm bản đồ → tọa độ → callback → state | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) → [App.jsx:547](src/App.jsx#L547) → [useChonViTri.js:16-32](src/tienIch/useChonViTri.js#L16-L32) → [Footer.jsx:67-76](src/components/Footer.jsx#L67-L76) |
+| Buổi 9: bấm bản đồ → tọa độ → callback → state | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) → [App.jsx:568](src/App.jsx#L568) → [useChonViTri.js:16-32](src/tienIch/useChonViTri.js#L16-L32) → [Footer.jsx:84-96](src/components/Footer.jsx#L84-L96) |
 | Buổi 9: token, `.env.local` | [banDoService.js:9-12](src/services/banDoService.js#L9-L12), [.env.example](.env.example#L1) |
-| Đăng nhập tài khoản, dữ liệu riêng từng người | [App.jsx:32](src/App.jsx#L32), [App.jsx:347-352](src/App.jsx#L347-L352), [taiKhoan.js:10-19](src/tienIch/taiKhoan.js#L10-L19) |
+| Giao diện Tết / đổi chủ đề | [Phần 11](#phần-11-giao-diện-tết-sắp-xếp-lại-trang-và-sửa-lỗi-điều-hướng): [giaoDien.js:8-37](src/data/giaoDien.js#L8-L37), [App.jsx:133-135](src/App.jsx#L133-L135) |
+| Lỗi Đã lưu → Bảng tin không hiện hết bài | [App.jsx:314-322](src/App.jsx#L314-L322) (`chuyenManHinh` gọi `datLaiBoLocBangTin`) |
+| Đăng nhập tài khoản, dữ liệu riêng từng người | [App.jsx:34](src/App.jsx#L34), [App.jsx:364-369](src/App.jsx#L364-L369), [taiKhoan.js:10-19](src/tienIch/taiKhoan.js#L10-L19) |
 | Thống kê 👍 ❤️ và chủ đề | [thongKe.js](src/tienIch/thongKe.js#L1), [BangThongKe.jsx:17-86](src/components/BangThongKe.jsx#L17-L86) |
 | Ghim vị trí bài đăng, ghim nhà | [KhungDangBai.jsx:137-143](src/components/KhungDangBai.jsx#L137-L143), [TrangCaNhan.jsx:118-151](src/components/TrangCaNhan.jsx#L118-L151) |
 | Thầy bảo "xóa dòng này, code trường hợp khác" | [Phần 6](#phần-6-thầy-bảo-xóa-dòng-này-code-trường-hợp-khác) |
@@ -49,7 +51,7 @@ Tài liệu này giải thích **bằng lời văn dễ hiểu** toàn bộ nh�
 
 ## Phần 1. Bức tranh tổng thể
 
-Hãy tưởng tượng ứng dụng như **một cái cây**. `App` ([App.jsx:25](src/App.jsx#L25)) là gốc cây, các component khác là cành và lá:
+Hãy tưởng tượng ứng dụng như **một cái cây**. `App` ([App.jsx:26](src/App.jsx#L26)) là gốc cây, các component khác là cành và lá:
 
 ```
 App  (giữ dữ liệu chung: danh sách bài viết, từ khóa tìm kiếm, màn hình đang xem...)
@@ -85,9 +87,9 @@ Những hàm này đều bắt đầu bằng chữ `use` và được import ở
 
 | Hàm | Dùng để làm gì | Ví dụ trong dự án |
 |---|---|---|
-| `useState` | Tạo một "ô nhớ" cho component. Khi giá trị đổi, React tự vẽ lại giao diện. | [App.jsx:38-54](src/App.jsx#L38-L54), [PostCard.jsx:41-43](src/components/PostCard.jsx#L41-L43), [KhungBinhLuan.jsx:14](src/components/KhungBinhLuan.jsx#L14), [DauTrang.jsx:34-35](src/components/DauTrang.jsx#L34-L35) |
-| `useEffect` | Chạy code **sau khi** giao diện hiện ra, để đồng bộ với thứ **nằm ngoài React**. | [App.jsx:105](src/App.jsx#L105), [App.jsx:130](src/App.jsx#L130), [NewsFeed.jsx:25](src/components/NewsFeed.jsx#L25), [useLuuTru.js:24](src/tienIch/useLuuTru.js#L24), [useDongHo.js:11](src/tienIch/useDongHo.js#L11), [useBamRaNgoai.js:11](src/tienIch/useBamRaNgoai.js#L11) |
-| `useRef` | Tạo một cái "móc" để nắm lấy một thẻ HTML thật trên trang. | [ThanhTimKiem.jsx:18](src/components/ThanhTimKiem.jsx#L18), [DauTrang.jsx:37](src/components/DauTrang.jsx#L37), [MenuTuyChon.jsx:12](src/components/MenuTuyChon.jsx#L12), [App.jsx:63](src/App.jsx#L63) |
+| `useState` | Tạo một "ô nhớ" cho component. Khi giá trị đổi, React tự vẽ lại giao diện. | [App.jsx:40-56](src/App.jsx#L40-L56), [PostCard.jsx:42-44](src/components/PostCard.jsx#L42-L44), [KhungBinhLuan.jsx:14](src/components/KhungBinhLuan.jsx#L14), [DauTrang.jsx:35-36](src/components/DauTrang.jsx#L35-L36) |
+| `useEffect` | Chạy code **sau khi** giao diện hiện ra, để đồng bộ với thứ **nằm ngoài React**. | [App.jsx:108](src/App.jsx#L108), [App.jsx:133](src/App.jsx#L133), [NewsFeed.jsx:25](src/components/NewsFeed.jsx#L25), [useLuuTru.js:24](src/tienIch/useLuuTru.js#L24), [useDongHo.js:11](src/tienIch/useDongHo.js#L11), [useBamRaNgoai.js:11](src/tienIch/useBamRaNgoai.js#L11) |
+| `useRef` | Tạo một cái "móc" để nắm lấy một thẻ HTML thật trên trang. | [ThanhTimKiem.jsx:18](src/components/ThanhTimKiem.jsx#L18), [DauTrang.jsx:38](src/components/DauTrang.jsx#L38), [MenuTuyChon.jsx:12](src/components/MenuTuyChon.jsx#L12), [App.jsx:65](src/App.jsx#L65) |
 
 Ngoài ra còn những thứ của React có sẵn từ đầu dự án: `createRoot` và `StrictMode` ([main.jsx:1-2](src/main.jsx#L1-L2)), cú pháp JSX, thẻ rỗng `<>...</>` (Fragment), và thuộc tính `key`.
 
@@ -96,21 +98,21 @@ Ngoài ra còn những thứ của React có sẵn từ đầu dự án: `create
 Những hàm này dùng được ở mọi trang web, kể cả không có React:
 
 - **Hàm của mảng:**
-  - `map`: biến mỗi phần tử thành cái khác ([App.jsx:138](src/App.jsx#L138))
-  - `filter`: giữ lại phần tử thỏa điều kiện ([App.jsx:293](src/App.jsx#L293))
+  - `map`: biến mỗi phần tử thành cái khác ([App.jsx:141](src/App.jsx#L141))
+  - `filter`: giữ lại phần tử thỏa điều kiện ([App.jsx:305](src/App.jsx#L305))
   - `sort`: sắp xếp ([xuLyBaiViet.js:29](src/tienIch/xuLyBaiViet.js#L29))
   - `find`: tìm 1 phần tử ([TrangCaNhan.jsx:49](src/components/TrangCaNhan.jsx#L49))
   - `reduce`: cộng dồn ([TrangCaNhan.jsx:67](src/components/TrangCaNhan.jsx#L67))
-  - `slice`: cắt 1 đoạn ([DauTrang.jsx:41](src/components/DauTrang.jsx#L41))
-- **Hàm của chuỗi:** `normalize` ([xuLyChuoi.js:12-13](src/tienIch/xuLyChuoi.js#L12-L13)), `includes`, `replace`, `toLowerCase`, `trim`, `startsWith` ([PostCard.jsx:53](src/components/PostCard.jsx#L53)), `indexOf`
+  - `slice`: cắt 1 đoạn ([DauTrang.jsx:42](src/components/DauTrang.jsx#L42))
+- **Hàm của chuỗi:** `normalize` ([xuLyChuoi.js:12-13](src/tienIch/xuLyChuoi.js#L12-L13)), `includes`, `replace`, `toLowerCase`, `trim`, `startsWith` ([PostCard.jsx:54](src/components/PostCard.jsx#L54)), `indexOf`
 - **Của trình duyệt:**
   - `localStorage`: bộ nhớ lâu dài ([useLuuTru.js:15](src/tienIch/useLuuTru.js#L15), [useLuuTru.js:26](src/tienIch/useLuuTru.js#L26))
-  - `setTimeout`: chạy một việc **một lần** sau một khoảng thời gian ([App.jsx:232](src/App.jsx#L232))
-  - `focus()` / `scrollIntoView()`: đưa con trỏ vào ô nhập / cuộn tới ô nhập ([App.jsx:233-234](src/App.jsx#L233-L234))
+  - `setTimeout`: chạy một việc **một lần** sau một khoảng thời gian ([App.jsx:244](src/App.jsx#L244))
+  - `focus()` / `scrollIntoView()`: đưa con trỏ vào ô nhập / cuộn tới ô nhập ([App.jsx:245-246](src/App.jsx#L245-L246))
   - `setInterval` / `clearInterval`: hẹn giờ lặp lại ([useDongHo.js:13](src/tienIch/useDongHo.js#L13), [useDongHo.js:16](src/tienIch/useDongHo.js#L16))
   - `addEventListener` / `removeEventListener`: nghe sự kiện ([useBamRaNgoai.js:21](src/tienIch/useBamRaNgoai.js#L21), [useBamRaNgoai.js:24](src/tienIch/useBamRaNgoai.js#L24))
-  - `window.confirm`: hộp hỏi OK/Hủy ([PostCard.jsx:80](src/components/PostCard.jsx#L80))
-  - `document.title`: tiêu đề tab ([App.jsx:106](src/App.jsx#L106))
+  - `window.confirm`: hộp hỏi OK/Hủy ([PostCard.jsx:81](src/components/PostCard.jsx#L81))
+  - `document.title`: tiêu đề tab ([App.jsx:109](src/App.jsx#L109))
 - **Khác:** `Date.now()` (giờ hiện tại), `JSON.stringify` / `JSON.parse` (đổi object ↔ chuỗi)
 
 ### 2.3. Hàm tự viết (mình đặt tên)
@@ -119,8 +121,8 @@ Những hàm này dùng được ở mọi trang web, kể cả không có React
 
 | Component | Dòng khai báo |
 |---|---|
-| `App` | [App.jsx:25](src/App.jsx#L25) |
-| `DauTrang` | [DauTrang.jsx:17](src/components/DauTrang.jsx#L17) |
+| `App` | [App.jsx:26](src/App.jsx#L26) |
+| `DauTrang` | [DauTrang.jsx:18](src/components/DauTrang.jsx#L18) |
 | `ThanhTimKiem` | [ThanhTimKiem.jsx:13](src/components/ThanhTimKiem.jsx#L13) |
 | `ToSangTuKhoa` | [ToSangTuKhoa.jsx:8](src/components/ToSangTuKhoa.jsx#L8) |
 | `KhungDangBai` | [KhungDangBai.jsx:21](src/components/KhungDangBai.jsx#L21) |
@@ -137,9 +139,9 @@ Những hàm này dùng được ở mọi trang web, kể cả không có React
 | `MenuTuyChon` | [MenuTuyChon.jsx:8](src/components/MenuTuyChon.jsx#L8) |
 | `TrangThanhVien` | [TrangThanhVien.jsx:9](src/components/TrangThanhVien.jsx#L9) |
 | `TrangCaNhan` | [TrangCaNhan.jsx:19](src/components/TrangCaNhan.jsx#L19) |
-| `ThanhDieuHuongDuoi` | [ThanhDieuHuongDuoi.jsx:6](src/components/ThanhDieuHuongDuoi.jsx#L6) |
+| `ThanhDieuHuongDuoi` | [ThanhDieuHuongDuoi.jsx:8](src/components/ThanhDieuHuongDuoi.jsx#L8) |
 | `LeftSidebar` | [LeftSidebar.jsx:5](src/components/LeftSidebar.jsx#L5) |
-| `RightSidebar` | [RightSidebar.jsx:53](src/components/RightSidebar.jsx#L53) |
+| `RightSidebar` | [RightSidebar.jsx:60](src/components/RightSidebar.jsx#L60) |
 | `Footer` | [Footer.jsx:17](src/components/Footer.jsx#L17) |
 
 **Custom hook** (hàm tự viết bắt đầu bằng `use`, bên trong có dùng hook của React):
@@ -175,30 +177,30 @@ Những hàm này dùng được ở mọi trang web, kể cả không có React
 
 | Hàm | Làm gì | Dòng |
 |---|---|---|
-| `handleLike` | Thích / bỏ thích | [App.jsx:137](src/App.jsx#L137) |
-| `xuLyBinhLuan` | Thêm bình luận | [App.jsx:239](src/App.jsx#L239) |
-| `xuLySuaBaiViet` | Lưu nội dung đã sửa | [App.jsx:286](src/App.jsx#L286) |
-| `xuLyXoaBaiViet` | Xóa bài | [App.jsx:292](src/App.jsx#L292) |
-| `khoiPhucDuLieuMau` | Về dữ liệu ban đầu | [App.jsx:296](src/App.jsx#L296) |
-| `chuyenManHinh` | Đổi màn hình | [App.jsx:302](src/App.jsx#L302) |
-| `moTrangCaNhan` | Mở trang cá nhân | [App.jsx:307](src/App.jsx#L307) |
-| `xuLyDoiTuKhoa` | Khi gõ tìm kiếm | [App.jsx:311](src/App.jsx#L311) |
-| `xuLyDangBai` | Thêm bài viết mới vào đầu danh sách | [App.jsx:187](src/App.jsx#L187) |
-| `moKhungDangBai` | Bấm "✏️ Đăng bài" ở menu trái: về bảng tin, đưa con trỏ vào ô nhập | [App.jsx:228](src/App.jsx#L228) |
-| `xuLyCamXuc` | Chọn / đổi / bỏ cảm xúc | [App.jsx:146](src/App.jsx#L146) |
-| `xuLyLuuBai` | Lưu / bỏ lưu bài | [App.jsx:157](src/App.jsx#L157) |
-| `xuLyTheoDoi` | Theo dõi / bỏ theo dõi | [App.jsx:164](src/App.jsx#L164) |
-| `xuLyThichBinhLuan` | Thích / bỏ thích bình luận | [App.jsx:268](src/App.jsx#L268) |
-| `moBaiDaLuu` | Menu "🔖 Đã lưu" | [App.jsx:330](src/App.jsx#L330) |
-| `xuLyBamHashtag` | Bấm 1 hashtag: lọc bảng tin theo hashtag đó | [App.jsx:322](src/App.jsx#L322) |
-| `xoaBoLoc` | Đưa chủ đề và nút lọc về "Tất cả" | [App.jsx:340](src/App.jsx#L340) |
+| `handleLike` | Thích / bỏ thích | [App.jsx:140](src/App.jsx#L140) |
+| `xuLyBinhLuan` | Thêm bình luận | [App.jsx:251](src/App.jsx#L251) |
+| `xuLySuaBaiViet` | Lưu nội dung đã sửa | [App.jsx:298](src/App.jsx#L298) |
+| `xuLyXoaBaiViet` | Xóa bài | [App.jsx:304](src/App.jsx#L304) |
+| `khoiPhucDuLieuMau` | Về dữ liệu ban đầu | [App.jsx:308](src/App.jsx#L308) |
+| `chuyenManHinh` | Đổi màn hình | [App.jsx:314](src/App.jsx#L314) |
+| `moTrangCaNhan` | Mở trang cá nhân | [App.jsx:324](src/App.jsx#L324) |
+| `xuLyDoiTuKhoa` | Khi gõ tìm kiếm | [App.jsx:328](src/App.jsx#L328) |
+| `xuLyDangBai` | Thêm bài viết mới vào đầu danh sách | [App.jsx:190](src/App.jsx#L190) |
+| `moKhungDangBai` | Bấm "✏️ Đăng bài" ở menu trái: về bảng tin, đưa con trỏ vào ô nhập | [App.jsx:239](src/App.jsx#L239) |
+| `xuLyCamXuc` | Chọn / đổi / bỏ cảm xúc | [App.jsx:149](src/App.jsx#L149) |
+| `xuLyLuuBai` | Lưu / bỏ lưu bài | [App.jsx:160](src/App.jsx#L160) |
+| `xuLyTheoDoi` | Theo dõi / bỏ theo dõi | [App.jsx:167](src/App.jsx#L167) |
+| `xuLyThichBinhLuan` | Thích / bỏ thích bình luận | [App.jsx:280](src/App.jsx#L280) |
+| `moBaiDaLuu` | Menu "🔖 Đã lưu" | [App.jsx:347](src/App.jsx#L347) |
+| `xuLyBamHashtag` | Bấm 1 hashtag: lọc bảng tin theo hashtag đó | [App.jsx:339](src/App.jsx#L339) |
+| `xoaBoLoc` | Đưa chủ đề và nút lọc về "Tất cả" | [App.jsx:357](src/App.jsx#L357) |
 | `xuLyNhap` | Gõ vào ô đăng bài, đồng thời xóa lỗi | [KhungDangBai.jsx:83](src/components/KhungDangBai.jsx#L83) |
-| `xuLyGui` (Footer) | Gửi góp ý, có validation | [Footer.jsx:22](src/components/Footer.jsx#L22) |
-| `batDauSua` / `luuChinhSua` / `xoaBaiViet` | Sửa, xóa trong thẻ bài viết | [PostCard.jsx:66](src/components/PostCard.jsx#L66) / [71](src/components/PostCard.jsx#L71) / [79](src/components/PostCard.jsx#L79) |
+| `xuLyGui` (Footer) | Gửi góp ý, có validation | [Footer.jsx:29](src/components/Footer.jsx#L29) |
+| `batDauSua` / `luuChinhSua` / `xoaBaiViet` | Sửa, xóa trong thẻ bài viết | [PostCard.jsx:67](src/components/PostCard.jsx#L67) / [72](src/components/PostCard.jsx#L72) / [80](src/components/PostCard.jsx#L80) |
 | `xuLyGui` | Gửi bình luận (ô nhập dùng chung) | [ONhapBinhLuan.jsx:14](src/components/ONhapBinhLuan.jsx#L14) |
 | `xuLyDang`, `xuLyBanPhim` | Đăng bài (bấm nút hoặc Ctrl + Enter) | [KhungDangBai.jsx:40](src/components/KhungDangBai.jsx#L40), [KhungDangBai.jsx:89](src/components/KhungDangBai.jsx#L89) |
 | `xuLyNhap`, `chonNguoiDung`, `xoaTuKhoa`, `xuLyBanPhim` | Ô tìm kiếm | [ThanhTimKiem.jsx:25-50](src/components/ThanhTimKiem.jsx#L25-L50) |
-| `batTatMenu`, `chonMuc` | Mở/đóng menu header | [DauTrang.jsx:44-55](src/components/DauTrang.jsx#L44-L55) |
+| `batTatMenu`, `chonMuc` | Mở/đóng menu header | [DauTrang.jsx:45-56](src/components/DauTrang.jsx#L45-L56) |
 
 ### 2.4. Mẹo nhận biết qua cách đặt tên
 
@@ -230,15 +232,15 @@ Có hai điều cần nhớ:
 2. **Props có thể là hàm.** Khi cha truyền một hàm xuống (gọi là **callback**), con có thể gọi hàm đó để "báo cáo" lên cha.
 
 📍 *Theo dấu đường đi của `onLike`:*
-1. [App.jsx:137](src/App.jsx#L137): `App` viết hàm `handleLike`.
-2. [App.jsx:385](src/App.jsx#L385): gói vào `hanhDongBaiViet` với tên `onLike`.
-3. [App.jsx:500](src/App.jsx#L500): truyền xuống `NewsFeed`.
+1. [App.jsx:140](src/App.jsx#L140): `App` viết hàm `handleLike`.
+2. [App.jsx:403](src/App.jsx#L403): gói vào `hanhDongBaiViet` với tên `onLike`.
+3. [App.jsx:519](src/App.jsx#L519): truyền xuống `NewsFeed`.
 4. [NewsFeed.jsx:102](src/components/NewsFeed.jsx#L102) chuyển tiếp xuống `DanhSachBaiViet`, rồi [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) chuyển tiếp xuống `PostCard`.
-5. [PostCard.jsx:258](src/components/PostCard.jsx#L258): `PostCard` truyền `khiBamThich={() => onLike(post.id)}` cho nút cảm xúc; [NutCamXuc.jsx:42](src/components/NutCamXuc.jsx#L42): bấm nút thì gọi `khiBamThich()`, và hàm `handleLike` ở `App` chạy.
+5. [PostCard.jsx:259](src/components/PostCard.jsx#L259): `PostCard` truyền `khiBamThich={() => onLike(post.id)}` cho nút cảm xúc; [NutCamXuc.jsx:42](src/components/NutCamXuc.jsx#L42): bấm nút thì gọi `khiBamThich()`, và hàm `handleLike` ở `App` chạy.
 
 ### 3.3. State: bộ nhớ của component
 
-State là **dữ liệu có thể thay đổi theo thời gian**, và mỗi lần thay đổi thì giao diện tự cập nhật theo. Ta tạo state bằng `useState`, ví dụ [App.jsx:41](src/App.jsx#L41):
+State là **dữ liệu có thể thay đổi theo thời gian**, và mỗi lần thay đổi thì giao diện tự cập nhật theo. Ta tạo state bằng `useState`, ví dụ [App.jsx:43](src/App.jsx#L43):
 
 ```js
 const [tuKhoaTimKiem, setTuKhoaTimKiem] = useState("");
@@ -262,23 +264,23 @@ Tại sao không dùng biến thường (`let x = ...`)? Vì khi biến thườn
 - ➜ Nên state `tuKhoaTimKiem` được đặt ở **`App`**.
 
 📍 *Theo dấu đường đi:*
-1. [App.jsx:41](src/App.jsx#L41): state đặt ở `App`.
-2. [App.jsx:402-403](src/App.jsx#L402-L403): truyền giá trị và hàm `xuLyDoiTuKhoa` xuống `DauTrang`.
-3. [DauTrang.jsx:95-100](src/components/DauTrang.jsx#L95-L100): `DauTrang` chuyển tiếp xuống `ThanhTimKiem`.
+1. [App.jsx:43](src/App.jsx#L43): state đặt ở `App`.
+2. [App.jsx:421-422](src/App.jsx#L421-L422): truyền giá trị và hàm `xuLyDoiTuKhoa` xuống `DauTrang`.
+3. [DauTrang.jsx:96-101](src/components/DauTrang.jsx#L96-L101): `DauTrang` chuyển tiếp xuống `ThanhTimKiem`.
 4. [ThanhTimKiem.jsx:60-61](src/components/ThanhTimKiem.jsx#L60-L61): ô nhập dùng `value={tuKhoa}` và `onChange={xuLyNhap}`.
 5. [ThanhTimKiem.jsx:26](src/components/ThanhTimKiem.jsx#L26): khi gõ, gọi `khiDoiTuKhoa(...)` để báo ngược lên `App`.
-6. [App.jsx:311-318](src/App.jsx#L311-L318): `App` cập nhật state.
-7. [App.jsx:74](src/App.jsx#L74): `App` lọc lại bài viết → [App.jsx:488-490](src/App.jsx#L488-L490) truyền kết quả xuống `NewsFeed`.
+6. [App.jsx:328-335](src/App.jsx#L328-L335): `App` cập nhật state.
+7. [App.jsx:77](src/App.jsx#L77): `App` lọc lại bài viết → [App.jsx:507-509](src/App.jsx#L507-L509) truyền kết quả xuống `NewsFeed`.
 
-**Ví dụ thứ hai:** state `posts` ([App.jsx:29](src/App.jsx#L29)) nằm ở `App`, vì rất nhiều nơi cần đến nó: bảng tin, trang cá nhân, trang thành viên, thông báo, gợi ý tìm kiếm. Mọi thay đổi (thích, bình luận, sửa, xóa) đều đi qua các hàm ở [App.jsx:137-300](src/App.jsx#L137-L300).
+**Ví dụ thứ hai:** state `posts` ([App.jsx:30](src/App.jsx#L30)) nằm ở `App`, vì rất nhiều nơi cần đến nó: bảng tin, trang cá nhân, trang thành viên, thông báo, gợi ý tìm kiếm. Mọi thay đổi (thích, bình luận, sửa, xóa) đều đi qua các hàm ở [App.jsx:140-312](src/App.jsx#L140-L312).
 
 ### 3.5. Đặt state ở đâu? State chung và state cục bộ
 
 Quy tắc: **đặt state ở chỗ thấp nhất mà mọi nơi cần nó đều với tới được.**
 
-- Dữ liệu **nhiều nơi cần** → đặt ở cha chung `App` ([App.jsx:29-54](src/App.jsx#L29-L54)). Ví dụ: `posts`, `tuKhoaTimKiem`, `manHinh`, `cheDoToi`.
+- Dữ liệu **nhiều nơi cần** → đặt ở cha chung `App` ([App.jsx:30-56](src/App.jsx#L30-L56)). Ví dụ: `posts`, `tuKhoaTimKiem`, `manHinh`, `giaoDien`.
 - Dữ liệu **chỉ một component cần** → để ngay trong component đó (state cục bộ):
-  - [PostCard.jsx:41-43](src/components/PostCard.jsx#L41-L43): `dangSua`, `dangMoBinhLuan`. Mở bình luận ở bài này không ảnh hưởng bài khác.
+  - [PostCard.jsx:42-44](src/components/PostCard.jsx#L42-L44): `dangSua`, `dangMoBinhLuan`. Mở bình luận ở bài này không ảnh hưởng bài khác.
   - [ONhapBinhLuan.jsx:11](src/components/ONhapBinhLuan.jsx#L11): `noiDung`, chữ đang gõ dở trong ô bình luận, chưa gửi.
   - [ThanhTimKiem.jsx:15](src/components/ThanhTimKiem.jsx#L15): `dangMoGoiY`. [MenuTuyChon.jsx:9](src/components/MenuTuyChon.jsx#L9): `dangMo`.
   - [KhungDangBai.jsx:22](src/components/KhungDangBai.jsx#L22): `noiDung`, chữ đang gõ trong khung đăng bài, chưa đăng.
@@ -298,12 +300,12 @@ Nhờ vậy state luôn là "nguồn sự thật duy nhất": muốn xóa trắn
 
 Các ô nhập khác dùng cùng kiểu này:
 - Ô tìm kiếm: [ThanhTimKiem.jsx:60-61](src/components/ThanhTimKiem.jsx#L60-L61)
-- Ô sửa bài: [PostCard.jsx:169-170](src/components/PostCard.jsx#L169-L170)
+- Ô sửa bài: [PostCard.jsx:170-171](src/components/PostCard.jsx#L170-L171)
 - Ô chọn sắp xếp: [NewsFeed.jsx:54-55](src/components/NewsFeed.jsx#L54-L55)
 
 ### 3.7. Derived Data: dữ liệu dẫn xuất (tính ra, không cần lưu) ⭐
 
-Xem [App.jsx:67-77](src/App.jsx#L67-L77):
+Xem [App.jsx:69-80](src/App.jsx#L69-L80):
 
 ```js
 const baiVietSauTimKiem = locBaiViet(posts, tuKhoaTimKiem);
@@ -318,9 +320,9 @@ Danh sách bài viết hiển thị **không phải là state**. Nó được **
 > **Quy tắc:** cái gì tính được từ state hoặc props có sẵn thì **không cần** tạo state, và **không cần** `useEffect`.
 
 Những chỗ khác cũng dùng kiểu này:
-- `danhSachNguoiDung`: [App.jsx:67](src/App.jsx#L67)
-- `danhSachThongBao`: [DauTrang.jsx:41](src/components/DauTrang.jsx#L41)
-- `laBaiCuaToi`: [PostCard.jsx:49](src/components/PostCard.jsx#L49)
+- `danhSachNguoiDung`: [App.jsx:69](src/App.jsx#L69)
+- `danhSachThongBao`: [DauTrang.jsx:42](src/components/DauTrang.jsx#L42)
+- `laBaiCuaToi`: [PostCard.jsx:50](src/components/PostCard.jsx#L50)
 - `danhSachGoiY`: [ThanhTimKiem.jsx:22](src/components/ThanhTimKiem.jsx#L22)
 
 ### 3.8. Cập nhật state bất biến (immutable): không sửa trực tiếp
@@ -331,10 +333,10 @@ Vì vậy luôn **tạo bản sao mới**:
 
 | Việc cần làm | Cách viết | Dòng |
 |---|---|---|
-| Sửa 1 bài (thích) | `prev.map(post => post.id !== id ? post : doiCamXuc(post, toi, ...))` (doiCamXuc trả về bài MỚI) | [App.jsx:137-143](src/App.jsx#L137-L143), [camXuc.js:38-63](src/tienIch/camXuc.js#L38-L63) |
-| Thêm bình luận | `{ ...post, binhLuan: [...post.binhLuan, binhLuanMoi] }` | [App.jsx:254](src/App.jsx#L254) |
-| Sửa nội dung | `{ ...post, content: noiDungMoi, daChinhSua: true }` | [App.jsx:288](src/App.jsx#L288) |
-| Xóa 1 bài | `prev.filter(post => post.id !== id)` | [App.jsx:293](src/App.jsx#L293) |
+| Sửa 1 bài (thích) | `prev.map(post => post.id !== id ? post : doiCamXuc(post, toi, ...))` (doiCamXuc trả về bài MỚI) | [App.jsx:140-146](src/App.jsx#L140-L146), [camXuc.js:38-63](src/tienIch/camXuc.js#L38-L63) |
+| Thêm bình luận | `{ ...post, binhLuan: [...post.binhLuan, binhLuanMoi] }` | [App.jsx:266](src/App.jsx#L266) |
+| Sửa nội dung | `{ ...post, content: noiDungMoi, daChinhSua: true }` | [App.jsx:300](src/App.jsx#L300) |
+| Xóa 1 bài | `prev.filter(post => post.id !== id)` | [App.jsx:305](src/App.jsx#L305) |
 | Sắp xếp | `[...danhSach].sort(...)`, vì `sort()` sửa luôn mảng gốc nên phải sao chép trước | [xuLyBaiViet.js:26](src/tienIch/xuLyBaiViet.js#L26) |
 
 Dấu `...` (spread) nghĩa là "chép hết các thuộc tính cũ sang, rồi ghi đè phần thay đổi".
@@ -349,13 +351,13 @@ Có ba cách viết (Buổi 7 học đủ cả ba, xem thêm [Phần 7](#phần-
   - [DanhSachBaiViet.jsx:11-13](src/components/DanhSachBaiViet.jsx#L11-L13): chưa có bài nào thì return câu thông báo.
 
 - `{dieuKien && <ThanhPhan />}`: đúng thì hiện, sai thì thôi.
-  - [PostCard.jsx:163](src/components/PostCard.jsx#L163): `{laBaiCuaToi && <MenuTuyChon />}`, chỉ bài của mình mới có nút "⋯".
-  - [PostCard.jsx:264](src/components/PostCard.jsx#L264): `{dangMoBinhLuan && <KhungBinhLuan />}`.
+  - [PostCard.jsx:164](src/components/PostCard.jsx#L164): `{laBaiCuaToi && <MenuTuyChon />}`, chỉ bài của mình mới có nút "⋯".
+  - [PostCard.jsx:265](src/components/PostCard.jsx#L265): `{dangMoBinhLuan && <KhungBinhLuan />}`.
 - `{dieuKien ? <A /> : <B />}`: chọn một trong hai.
-  - [PostCard.jsx:166](src/components/PostCard.jsx#L166): đang sửa thì hiện ô sửa, không thì hiện nội dung bài.
+  - [PostCard.jsx:167](src/components/PostCard.jsx#L167): đang sửa thì hiện ô sửa, không thì hiện nội dung bài.
   - [NutCamXuc.jsx:75](src/components/NutCamXuc.jsx#L75): đổi class nút Thích theo `daThich`.
 
-Chuyển màn hình cũng là conditional rendering: [App.jsx:431](src/App.jsx#L431), [App.jsx:506](src/App.jsx#L506), [App.jsx:517](src/App.jsx#L517).
+Chuyển màn hình cũng là conditional rendering: [App.jsx:450](src/App.jsx#L450), [App.jsx:525](src/App.jsx#L525), [App.jsx:536](src/App.jsx#L536).
 
 ### 3.10. Danh sách và `key`
 
@@ -380,16 +382,16 @@ useEffect(() => {
 
 | Ở đâu | Đồng bộ với cái gì ngoài React |
 |---|---|
-| [App.jsx:105-107](src/App.jsx#L105-L107) | Tiêu đề tab trình duyệt (`document.title`) |
-| [App.jsx:130-132](src/App.jsx#L130-L132) | Thuộc tính `data-giao-dien` trên thẻ `<html>` (để CSS đổi sáng/tối) |
+| [App.jsx:108-110](src/App.jsx#L108-L110) | Tiêu đề tab trình duyệt (`document.title`) |
+| [App.jsx:133-135](src/App.jsx#L133-L135) | Thuộc tính `data-giao-dien` trên thẻ `<html>` (để CSS đổi sáng/tối) |
 | [useLuuTru.js:24-30](src/tienIch/useLuuTru.js#L24-L30) | `localStorage`: state đổi thì ghi lại |
 | [useDongHo.js:11-17](src/tienIch/useDongHo.js#L11-L17) | Hẹn giờ `setInterval`. Cleanup bằng `clearInterval` ở dòng 16 |
 | [useBamRaNgoai.js:11-25](src/tienIch/useBamRaNgoai.js#L11-L25) | Sự kiện bấm chuột trên `document`. Cleanup bằng `removeEventListener` ở dòng 24 |
 | [NewsFeed.jsx:25-28](src/components/NewsFeed.jsx#L25-L28) | In log setup/cleanup để quan sát mount/unmount (bài buổi 5) |
 
 **Các chỗ dự án KHÔNG dùng `useEffect` (cũng là đúng):**
-- **Lọc, sắp xếp bài viết** → tính trực tiếp khi render ([App.jsx:67-77](src/App.jsx#L67-L77)).
-- **Bấm Thích, gửi bình luận, chuyển màn hình** → xử lý ngay trong hàm `onClick` / `onSubmit` ([App.jsx:137-318](src/App.jsx#L137-L318)).
+- **Lọc, sắp xếp bài viết** → tính trực tiếp khi render ([App.jsx:69-80](src/App.jsx#L69-L80)).
+- **Bấm Thích, gửi bình luận, chuyển màn hình** → xử lý ngay trong hàm `onClick` / `onSubmit` ([App.jsx:140-335](src/App.jsx#L140-L335)).
 
 **Tại sao phải có cleanup?** Nếu không gỡ hẹn giờ hay gỡ sự kiện khi component biến mất, chúng vẫn chạy ngầm mãi: tốn bộ nhớ và có thể gây lỗi.
 
@@ -401,7 +403,7 @@ Dự án dùng nó để kiểm tra "chỗ vừa bấm có nằm **bên trong** 
 
 Khác với state, thay đổi `ref.current` **không** làm giao diện vẽ lại.
 
-**Ví dụ thứ hai: ref truyền qua props.** `App` tạo ref ở [App.jsx:63](src/App.jsx#L63) rồi truyền xuống `KhungDangBai` với tên `thamChieuONhap` ([App.jsx:457](src/App.jsx#L457)). `KhungDangBai` gắn nó vào ô nhập ở [KhungDangBai.jsx:105](src/components/KhungDangBai.jsx#L105). Nhờ vậy khi bấm "✏️ Đăng bài" ở menu trái, `App` gọi được `oNhapDangBai.current.focus()` để đưa con trỏ chuột vào ô nhập ([App.jsx:233](src/App.jsx#L233)).
+**Ví dụ thứ hai: ref truyền qua props.** `App` tạo ref ở [App.jsx:65](src/App.jsx#L65) rồi truyền xuống `KhungDangBai` với tên `thamChieuONhap` ([App.jsx:476](src/App.jsx#L476)). `KhungDangBai` gắn nó vào ô nhập ở [KhungDangBai.jsx:105](src/components/KhungDangBai.jsx#L105). Nhờ vậy khi bấm "✏️ Đăng bài" ở menu trái, `App` gọi được `oNhapDangBai.current.focus()` để đưa con trỏ chuột vào ô nhập ([App.jsx:245](src/App.jsx#L245)).
 
 ### 3.13. Custom Hook: tự đóng gói logic để dùng lại
 
@@ -409,10 +411,10 @@ Khi một đoạn logic có dùng hook (useState, useEffect...) được lặp l
 
 - `useBamRaNgoai` được dùng lại ở **3 chỗ**:
   - Ô gợi ý tìm kiếm: [ThanhTimKiem.jsx:19](src/components/ThanhTimKiem.jsx#L19)
-  - Menu header: [DauTrang.jsx:38](src/components/DauTrang.jsx#L38)
+  - Menu header: [DauTrang.jsx:39](src/components/DauTrang.jsx#L39)
   - Menu "⋯": [MenuTuyChon.jsx:13](src/components/MenuTuyChon.jsx#L13)
-- `useLuuTru` được dùng **2 lần**: [App.jsx:29](src/App.jsx#L29) cho `posts` và [App.jsx:30](src/App.jsx#L30) cho `cheDoToi`.
-- `useDongHo` được dùng ở [App.jsx:60](src/App.jsx#L60).
+- `useLuuTru` được dùng **2 lần**: [App.jsx:30](src/App.jsx#L30) cho `posts` và [App.jsx:32](src/App.jsx#L32) cho `giaoDien` (chủ đề đang chọn), cùng nhiều chỗ khác của Buổi 9 (tài khoản, theo dõi, nhà).
+- `useDongHo` được dùng ở [App.jsx:62](src/App.jsx#L62).
 
 Tên bắt buộc bắt đầu bằng `use` để React (và ESLint) biết đây là hook, và kiểm tra luật của hook (chỉ gọi ở cấp cao nhất của component, không gọi trong `if` hay vòng lặp).
 
@@ -424,8 +426,8 @@ Xem [useLuuTru.js:13-20](src/tienIch/useLuuTru.js#L13-L20): `useState(() => { ..
 
 Có ba bước:
 
-1. [App.jsx:384-396](src/App.jsx#L384-L396): `App` gom các props mà mọi `PostCard` đều cần vào một object `hanhDongBaiViet`.
-2. [App.jsx:500](src/App.jsx#L500): rải ra bằng `{...hanhDongBaiViet}` (spread), tức là biến object thành từng props riêng.
+1. [App.jsx:402-415](src/App.jsx#L402-L415): `App` gom các props mà mọi `PostCard` đều cần vào một object `hanhDongBaiViet`.
+2. [App.jsx:519](src/App.jsx#L519): rải ra bằng `{...hanhDongBaiViet}` (spread), tức là biến object thành từng props riêng.
 3. [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23): `...hanhDongBaiViet` (rest), tức là "gom tất cả props còn lại vào một object". Sau đó [NewsFeed.jsx:102](src/components/NewsFeed.jsx#L102) chuyển tiếp xuống `DanhSachBaiViet`, và [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) chuyển tiếp xuống `PostCard`.
 
 Cách này giúp không phải viết lại 6 props ở mỗi tầng. `TrangCaNhan` cũng làm y như vậy ([TrangCaNhan.jsx:19](src/components/TrangCaNhan.jsx#L19), [TrangCaNhan.jsx:168](src/components/TrangCaNhan.jsx#L168)).
@@ -438,8 +440,8 @@ Cách này giúp không phải viết lại 6 props ở mỗi tầng. `TrangCaNh
 
 ### 🔍 Tìm kiếm (phần 2)
 1. Người dùng gõ vào ô → [ThanhTimKiem.jsx:25-28](src/components/ThanhTimKiem.jsx#L25-L28) gọi `khiDoiTuKhoa(chữ vừa gõ)`.
-2. Hàm đó chính là `xuLyDoiTuKhoa` của `App` ([App.jsx:311-318](src/App.jsx#L311-L318)) → `setTuKhoaTimKiem(...)`, đồng thời chuyển về bảng tin và hiện bảng tin nếu đang ẩn.
-3. `App` render lại → `locBaiViet(posts, tuKhoaTimKiem)` ([App.jsx:74](src/App.jsx#L74)) tính ra danh sách mới → truyền xuống `NewsFeed`.
+2. Hàm đó chính là `xuLyDoiTuKhoa` của `App` ([App.jsx:328-335](src/App.jsx#L328-L335)) → `setTuKhoaTimKiem(...)`, đồng thời chuyển về bảng tin và hiện bảng tin nếu đang ẩn.
+3. `App` render lại → `locBaiViet(posts, tuKhoaTimKiem)` ([App.jsx:77](src/App.jsx#L77)) tính ra danh sách mới → truyền xuống `NewsFeed`.
 4. `locBaiViet` ([xuLyChuoi.js:24-44](src/tienIch/xuLyChuoi.js#L24-L44)) gọi `boDauTiengViet` ([xuLyChuoi.js:10-18](src/tienIch/xuLyChuoi.js#L10-L18)) để tìm không cần gõ dấu. `normalize("NFD")` tách "ọ" thành "o" + dấu, rồi xóa phần dấu; "đ" đổi riêng thành "d".
 5. Gõ bắt đầu bằng `@` thì chỉ tìm theo username ([xuLyChuoi.js:31-35](src/tienIch/xuLyChuoi.js#L31-L35)).
 6. `ToSangTuKhoa` ([ToSangTuKhoa.jsx:8-42](src/components/ToSangTuKhoa.jsx#L8-L42)) tìm vị trí từ khóa trong bản không dấu, rồi bọc đúng đoạn đó của bản gốc trong thẻ `<mark>` (tô vàng) ở dòng 31.
@@ -447,49 +449,49 @@ Cách này giúp không phải viết lại 6 props ở mỗi tầng. `TrangCaNh
 
 ### 📌 Header (phần 1)
 - Thanh công cụ dùng CSS `position: sticky; top: 0` ([index.css:756-757](src/index.css#L756-L757)) nên dính trên cùng khi cuộn.
-- Thông báo và menu tài khoản dùng **một state** `menuDangMo` ([DauTrang.jsx:34](src/components/DauTrang.jsx#L34)) nhận giá trị `null`, `"thongBao"` hoặc `"taiKhoan"`, thay vì hai biến true/false. Nhờ vậy chắc chắn chỉ một menu mở tại một thời điểm. Hàm bật/tắt ở [DauTrang.jsx:44-49](src/components/DauTrang.jsx#L44-L49).
-- Bấm ra ngoài thì đóng menu nhờ `useBamRaNgoai` ([DauTrang.jsx:38](src/components/DauTrang.jsx#L38)).
+- Thông báo và menu tài khoản dùng **một state** `menuDangMo` ([DauTrang.jsx:35](src/components/DauTrang.jsx#L35)) nhận giá trị `null`, `"thongBao"` hoặc `"taiKhoan"`, thay vì hai biến true/false. Nhờ vậy chắc chắn chỉ một menu mở tại một thời điểm. Hàm bật/tắt ở [DauTrang.jsx:45-50](src/components/DauTrang.jsx#L45-L50).
+- Bấm ra ngoài thì đóng menu nhờ `useBamRaNgoai` ([DauTrang.jsx:39](src/components/DauTrang.jsx#L39)).
 
 ### 👍 Thích dạng bật / tắt
-Từ Buổi 9, bài viết lưu `camXucCua` (tài khoản nào chọn cảm xúc gì, [posts.js:30](src/data/posts.js#L30)). `App` tự tính ra `daThich` cho tài khoản đang đăng nhập ([taiKhoan.js:10-19](src/tienIch/taiKhoan.js#L10-L19)). Hàm `handleLike` ([App.jsx:137-143](src/App.jsx#L137-L143)) xem mình đã thích chưa: rồi thì bỏ (`null`), chưa thì thêm cảm xúc `"thich"`; hàm `doiCamXuc` ([camXuc.js:38-63](src/tienIch/camXuc.js#L38-L63)) trừ hoặc cộng 1 like. Nút đổi chữ và đổi màu dựa vào `daThich` ([NutCamXuc.jsx:73-92](src/components/NutCamXuc.jsx#L73-L92)). Rê chuột vào nút thì chọn được cảm xúc khác, xem [Phần 8](#phần-8-chức-năng-mạng-xã-hội-cảm-xúc-ảnh-lưu-bài-theo-dõi-trả-lời-bình-luận).
+Từ Buổi 9, bài viết lưu `camXucCua` (tài khoản nào chọn cảm xúc gì, [posts.js:30](src/data/posts.js#L30)). `App` tự tính ra `daThich` cho tài khoản đang đăng nhập ([taiKhoan.js:10-19](src/tienIch/taiKhoan.js#L10-L19)). Hàm `handleLike` ([App.jsx:140-146](src/App.jsx#L140-L146)) xem mình đã thích chưa: rồi thì bỏ (`null`), chưa thì thêm cảm xúc `"thich"`; hàm `doiCamXuc` ([camXuc.js:38-63](src/tienIch/camXuc.js#L38-L63)) trừ hoặc cộng 1 like. Nút đổi chữ và đổi màu dựa vào `daThich` ([NutCamXuc.jsx:73-92](src/components/NutCamXuc.jsx#L73-L92)). Rê chuột vào nút thì chọn được cảm xúc khác, xem [Phần 8](#phần-8-chức-năng-mạng-xã-hội-cảm-xúc-ảnh-lưu-bài-theo-dõi-trả-lời-bình-luận).
 
 ### 💬 Bình luận
-1. Bấm "💬 Bình luận" để mở hoặc đóng ([PostCard.jsx:237](src/components/PostCard.jsx#L237)).
+1. Bấm "💬 Bình luận" để mở hoặc đóng ([PostCard.jsx:238](src/components/PostCard.jsx#L238)).
 2. Gõ chữ: ô nhập là component riêng `ONhapBinhLuan`, giữ chữ đang gõ trong state `noiDung` ([ONhapBinhLuan.jsx:11](src/components/ONhapBinhLuan.jsx#L11)).
 3. Khi gửi, `preventDefault()` chặn form tải lại trang ([ONhapBinhLuan.jsx:15](src/components/ONhapBinhLuan.jsx#L15)), rồi gọi `khiGui(...)` ([ONhapBinhLuan.jsx:17](src/components/ONhapBinhLuan.jsx#L17)).
 4. Callback đi ngược lên:
    - [KhungBinhLuan.jsx:58](src/components/KhungBinhLuan.jsx#L58): `KhungBinhLuan` nhận chữ, gọi tiếp `khiGuiBinhLuan(noiDung, null)` (`null` = bình luận mới, không phải trả lời).
-   - [PostCard.jsx:268](src/components/PostCard.jsx#L268): `PostCard` gắn thêm `post.id`.
-   - [App.jsx:239-265](src/App.jsx#L239-L265): `App.xuLyBinhLuan` tạo bình luận mới và thêm vào mảng `binhLuan` (bản sao mới).
+   - [PostCard.jsx:269](src/components/PostCard.jsx#L269): `PostCard` gắn thêm `post.id`.
+   - [App.jsx:251-277](src/App.jsx#L251-L277): `App.xuLyBinhLuan` tạo bình luận mới và thêm vào mảng `binhLuan` (bản sao mới).
 
 ### ✏️ Sửa / 🗑️ Xóa bài của mình
-- Kiểm tra bài của mình: [PostCard.jsx:49](src/components/PostCard.jsx#L49). Chỉ khi đúng mới hiện nút "⋯" ([PostCard.jsx:163](src/components/PostCard.jsx#L163)).
+- Kiểm tra bài của mình: [PostCard.jsx:50](src/components/PostCard.jsx#L50). Chỉ khi đúng mới hiện nút "⋯" ([PostCard.jsx:164](src/components/PostCard.jsx#L164)).
 - **Sửa:**
-  1. [PostCard.jsx:66-69](src/components/PostCard.jsx#L66-L69): bật chế độ sửa.
-  2. [PostCard.jsx:166-185](src/components/PostCard.jsx#L166-L185): hiện ô sửa.
-  3. [PostCard.jsx:71-77](src/components/PostCard.jsx#L71-L77): lưu, gọi `onSua`.
-  4. [App.jsx:286-290](src/App.jsx#L286-L290): `App` cập nhật nội dung và gắn `daChinhSua: true`, nên bài hiện chữ "Đã chỉnh sửa" ([PostCard.jsx:153](src/components/PostCard.jsx#L153)).
-- **Xóa:** [PostCard.jsx:79-83](src/components/PostCard.jsx#L79-L83) hỏi `window.confirm` trước, rồi gọi `onXoa(id)` → [App.jsx:292-294](src/App.jsx#L292-L294) dùng `filter` bỏ bài đó.
+  1. [PostCard.jsx:67-70](src/components/PostCard.jsx#L67-L70): bật chế độ sửa.
+  2. [PostCard.jsx:167-186](src/components/PostCard.jsx#L167-L186): hiện ô sửa.
+  3. [PostCard.jsx:72-78](src/components/PostCard.jsx#L72-L78): lưu, gọi `onSua`.
+  4. [App.jsx:298-302](src/App.jsx#L298-L302): `App` cập nhật nội dung và gắn `daChinhSua: true`, nên bài hiện chữ "Đã chỉnh sửa" ([PostCard.jsx:154](src/components/PostCard.jsx#L154)).
+- **Xóa:** [PostCard.jsx:80-84](src/components/PostCard.jsx#L80-L84) hỏi `window.confirm` trước, rồi gọi `onXoa(id)` → [App.jsx:304-306](src/App.jsx#L304-L306) dùng `filter` bỏ bài đó.
 
 ### 🕒 Thời gian "5 phút trước"
 - Mỗi bài lưu `thoiGianDang` dạng số mili giây ([posts.js:165](src/data/posts.js#L165)).
 - `thoiGianTuongDoi` ([thoiGian.js:18-28](src/tienIch/thoiGian.js#L18-L28)) lấy giờ hiện tại trừ đi giờ đăng → "Vừa xong", "x phút trước", "x giờ trước", "Hôm qua"...
 - `useDongHo` ([useDongHo.js:8-20](src/tienIch/useDongHo.js#L8-L20)) cập nhật `bayGio` mỗi 60 giây → `App` render lại → chữ tự đổi mà không cần F5.
-- Hiển thị ở [PostCard.jsx:120-122](src/components/PostCard.jsx#L120-L122). Rê chuột vào để xem ngày giờ đầy đủ (thuộc tính `title`).
+- Hiển thị ở [PostCard.jsx:121-123](src/components/PostCard.jsx#L121-L123). Rê chuột vào để xem ngày giờ đầy đủ (thuộc tính `title`).
 
 ### ✏️ Đăng bài viết
 1. **Gõ nội dung:** `KhungDangBai` giữ chữ đang gõ trong state cục bộ `noiDung` ([KhungDangBai.jsx:22](src/components/KhungDangBai.jsx#L22)). Ô nhập là controlled input ([KhungDangBai.jsx:106-107](src/components/KhungDangBai.jsx#L106-L107)). Có bộ đếm ký tự tối đa 500 ký tự.
 2. **Validation (ô trống thì báo lỗi):** `coTheDang` là dữ liệu dẫn xuất ([KhungDangBai.jsx:36](src/components/KhungDangBai.jsx#L36)). Bấm Đăng khi ô trống thì [KhungDangBai.jsx:44-47](src/components/KhungDangBai.jsx#L44-L47) gọi `setLoi("⚠️ Vui lòng nhập nội dung hoặc chọn ảnh.")` rồi `return` (dừng, không đăng). Dòng lỗi chỉ hiện khi có lỗi: `{loi && <p>...}` ([KhungDangBai.jsx:146](src/components/KhungDangBai.jsx#L146)). Gõ lại thì `xuLyNhap` xóa lỗi ([KhungDangBai.jsx:83-86](src/components/KhungDangBai.jsx#L83-L86)).
 3. **Bấm "📤 Đăng bài" hoặc Ctrl + Enter:** `xuLyDang` ([KhungDangBai.jsx:40-57](src/components/KhungDangBai.jsx#L40-L57)) chặn form tải lại trang, gọi callback `khiDangBai(noiDung, chuDe, anh, viTri)` báo lên App (kèm chủ đề chọn ở [KhungDangBai.jsx:178-187](src/components/KhungDangBai.jsx#L178-L187)), rồi xóa trắng ô nhập.
-4. **App tạo bài viết mới** trong `xuLyDangBai` ([App.jsx:187-225](src/App.jsx#L187-L225)):
+4. **App tạo bài viết mới** trong `xuLyDangBai` ([App.jsx:190-228](src/App.jsx#L190-L228)):
    - Lấy tên, tên đăng nhập, ảnh từ `nguoiDungHienTai` (tài khoản **đang đăng nhập**, Buổi 9 đổi được).
    - `id` và `thoiGianDang` dùng `Date.now()` (số mili giây hiện tại, không bao giờ trùng).
    - `likes: 0`, `demCamXuc: {}`, `camXucCua: {}`, `nguoiLuu: []`, `binhLuan: []`, và `viTri` nếu có ghim vị trí (Buổi 9).
-5. **Thêm vào đầu danh sách** bằng mảng mới: `setPosts(prev => [baiVietMoi, ...prev])` ([App.jsx:215](src/App.jsx#L215)). Đây là cập nhật bất biến: không dùng `push` vì `push` sửa mảng cũ.
-6. **Bỏ tìm kiếm và bộ lọc** ([App.jsx:218-222](src/App.jsx#L218-L222)) để chắc chắn thấy ngay bài vừa đăng ở đầu bảng tin.
+5. **Thêm vào đầu danh sách** bằng mảng mới: `setPosts(prev => [baiVietMoi, ...prev])` ([App.jsx:218](src/App.jsx#L218)). Đây là cập nhật bất biến: không dùng `push` vì `push` sửa mảng cũ.
+6. **Bỏ tìm kiếm và bộ lọc** ([App.jsx:221-225](src/App.jsx#L221-L225)) để chắc chắn thấy ngay bài vừa đăng ở đầu bảng tin.
 7. Bài mới **tự lưu vào localStorage** (nhờ `useLuuTru`), có nút "⋯" để sửa/xóa vì là bài của mình, và thời gian hiện "Vừa xong".
 
-**Nút "✏️ Đăng bài" ở menu trái** ([LeftSidebar.jsx:56](src/components/LeftSidebar.jsx#L56)) gọi `moKhungDangBai` ([App.jsx:228-236](src/App.jsx#L228-L236)): chuyển về màn hình bảng tin, rồi dùng `setTimeout` đợi React vẽ xong khung đăng bài mới đưa con trỏ vào ô nhập.
+**Nút "✏️ Đăng bài" ở menu trái** ([LeftSidebar.jsx:64](src/components/LeftSidebar.jsx#L64)) gọi `moKhungDangBai` ([App.jsx:239-248](src/App.jsx#L239-L248)): chuyển về màn hình bảng tin, rồi dùng `setTimeout` đợi React vẽ xong khung đăng bài mới đưa con trỏ vào ô nhập.
 
 ### #️⃣ Hashtag: luồng đi từ A đến Z
 
@@ -503,11 +505,11 @@ Từ Buổi 9, bài viết lưu `camXucCua` (tài khoản nào chọn cảm xúc
 |---|---|---|---|
 | 1. Dữ liệu | `data/posts.js` | Hashtag chỉ là **chữ** trong `content`, không có trường riêng | [posts.js:26](src/data/posts.js#L26), [65](src/data/posts.js#L65), [96](src/data/posts.js#L96), [110](src/data/posts.js#L110), [134](src/data/posts.js#L134), [150](src/data/posts.js#L150), [167](src/data/posts.js#L167) |
 | 2. Công cụ (hàm thuần) | `tienIch/hashtag.js` | Regex nhận ra hashtag, `layHashtag`, `demHashtag` | [hashtag.js:16-49](src/tienIch/hashtag.js#L16-L49) |
-| 3. Nơi giữ state + hàm xử lý | `App.jsx` | Import `demHashtag`, tính `hashtagNoiBat`, hàm `xuLyBamHashtag`, truyền props | [App.jsx:16](src/App.jsx#L16), [78](src/App.jsx#L78), [322-327](src/App.jsx#L322-L327), [393](src/App.jsx#L393), [534-536](src/App.jsx#L534-L536) |
+| 3. Nơi giữ state + hàm xử lý | `App.jsx` | Import `demHashtag`, tính `hashtagNoiBat`, hàm `xuLyBamHashtag`, truyền props | [App.jsx:16](src/App.jsx#L16), [81](src/App.jsx#L81), [325-330](src/App.jsx#L325-L330), [396](src/App.jsx#L396), [539-541](src/App.jsx#L539-L541) |
 | 4. Trạm trung chuyển | `NewsFeed.jsx`, `DanhSachBaiViet.jsx` | Không xử lý gì, chỉ chuyển `onBamHashtag` xuống bằng `...hanhDongBaiViet` | [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23), [102](src/components/NewsFeed.jsx#L102), [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38) |
-| 5. Thẻ bài viết | `PostCard.jsx` | Nhận `onBamHashtag`, đưa tiếp cho `NoiDungBaiViet` | [PostCard.jsx:25](src/components/PostCard.jsx#L25), [187-191](src/components/PostCard.jsx#L187-L191) |
+| 5. Thẻ bài viết | `PostCard.jsx` | Nhận `onBamHashtag`, đưa tiếp cho `NoiDungBaiViet` | [PostCard.jsx:25](src/components/PostCard.jsx#L25), [188-192](src/components/PostCard.jsx#L188-L192) |
 | 6. Biến chữ thành nút | `NoiDungBaiViet.jsx` | `split` tách hashtag, vẽ `<button>`, `onClick` gọi callback | [NoiDungBaiViet.jsx:14-31](src/components/NoiDungBaiViet.jsx#L14-L31) |
-| 7. Ô xếp hạng | `RightSidebar.jsx` | Vẽ top 5, tô màu cái đang chọn, bấm thì gọi callback | [RightSidebar.jsx:91-118](src/components/RightSidebar.jsx#L91-L118) |
+| 7. Ô xếp hạng | `RightSidebar.jsx` | Vẽ top 5, tô màu cái đang chọn, bấm thì gọi callback | [RightSidebar.jsx:107-134](src/components/RightSidebar.jsx#L107-L134) |
 | 8. Lọc bài (dùng lại) | `tienIch/xuLyChuoi.js` | `locBaiViet` tìm "#react" trong `content`, không viết riêng cho hashtag | [xuLyChuoi.js:42](src/tienIch/xuLyChuoi.js#L42) |
 | 9. Gợi ý cho người dùng | `KhungDangBai.jsx` | Dòng chữ "Gõ #chủđề để gắn hashtag" | [KhungDangBai.jsx:188](src/components/KhungDangBai.jsx#L188) |
 | 10. Màu sắc | `index.css` | `.hashtag`, `.muc-hashtag`, `.dang-chon`, `.thu-hang` | [index.css:1699-1782](src/index.css#L1699-L1782) |
@@ -543,20 +545,20 @@ Hashtag chỉ là chữ nằm trong `content` của bài viết, ví dụ [posts
 - [hashtag.js:26-29](src/tienIch/hashtag.js#L26-L29) `layHashtag`: `match` lấy hết hashtag (không có thì `match` trả `null`, nên `?? []` đổi thành mảng rỗng), rồi `map` đổi chữ thường.
 
 #### Bước 3: Vẽ hashtag thành nút bấm (component `NoiDungBaiViet`)
-- [PostCard.jsx:187-191](src/components/PostCard.jsx#L187-L191): `PostCard` không tự vẽ nội dung nữa mà giao cho con `NoiDungBaiViet`, truyền 3 props: `noiDung`, `tuKhoa` (để tô vàng), và **hàm** `khiBamHashtag={onBamHashtag}`.
+- [PostCard.jsx:188-192](src/components/PostCard.jsx#L188-L192): `PostCard` không tự vẽ nội dung nữa mà giao cho con `NoiDungBaiViet`, truyền 3 props: `noiDung`, `tuKhoa` (để tô vàng), và **hàm** `khiBamHashtag={onBamHashtag}`.
 - [NoiDungBaiViet.jsx:14](src/components/NoiDungBaiViet.jsx#L14): `noiDung.split(TACH_HASHTAG)` cắt `"Học #react vui"` thành `["Học ", "#react", " vui"]`. **Vị trí lẻ (1, 3, 5…) luôn là hashtag.**
 - [NoiDungBaiViet.jsx:18-31](src/components/NoiDungBaiViet.jsx#L18-L31): `map` qua từng đoạn. Đoạn lẻ (`viTri % 2 === 1`) thì vẽ `<button className="hashtag">`, đoạn chẵn thì vẽ chữ thường. Đây là **conditional rendering** (toán tử `? :`) bên trong **`map` + `key`**.
 
 #### Bước 4: Bấm hashtag trong bài viết → con báo lên cha (callback đi ngược lên)
 1. [NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24): `onClick={() => khiBamHashtag(doan.toLowerCase())}`. Con **gọi hàm của cha**, gửi kèm dữ liệu `"#react"`.
-2. `khiBamHashtag` chính là `onBamHashtag` mà `PostCard` nhận ([PostCard.jsx:25](src/components/PostCard.jsx#L25)) và chuyển tiếp xuống ([PostCard.jsx:190](src/components/PostCard.jsx#L190)).
-3. `onBamHashtag` lại chính là `xuLyBamHashtag` của App, được gói trong object `hanhDongBaiViet` ([App.jsx:393](src/App.jsx#L393)), rồi đi qua `NewsFeed` bằng **rest/spread props** ([App.jsx:500](src/App.jsx#L500) → [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23) → [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38)).
+2. `khiBamHashtag` chính là `onBamHashtag` mà `PostCard` nhận ([PostCard.jsx:25](src/components/PostCard.jsx#L25)) và chuyển tiếp xuống ([PostCard.jsx:191](src/components/PostCard.jsx#L191)).
+3. `onBamHashtag` lại chính là `xuLyBamHashtag` của App, được gói trong object `hanhDongBaiViet` ([App.jsx:411](src/App.jsx#L411)), rồi đi qua `NewsFeed` bằng **rest/spread props** ([App.jsx:519](src/App.jsx#L519) → [NewsFeed.jsx:23](src/components/NewsFeed.jsx#L23) → [DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38)).
 4. Kết quả: bấm ở tận cháu chắt `NoiDungBaiViet` nhưng **hàm chạy là của `App`**. Đây là cách **con đưa dữ liệu lại cho cha**.
 
 > 💡 Một hàm đi qua 5 tầng và đổi 2 lần tên: `xuLyBamHashtag` (App) → `onBamHashtag` (NewsFeed, DanhSachBaiViet, PostCard) → `khiBamHashtag` (NoiDungBaiViet). Tên prop do **người nhận** tự đặt, còn **giá trị bên trong vẫn là cùng một hàm**.
 
 #### Bước 5: App xử lý (state đổi ở cha)
-[App.jsx:322-327](src/App.jsx#L322-L327):
+[App.jsx:339-344](src/App.jsx#L339-L344):
 ```js
 function xuLyBamHashtag(hashtag) {
   xuLyDoiTuKhoa(hashtag);   // dòng 161: tái sử dụng hàm tìm kiếm có sẵn
@@ -565,67 +567,72 @@ function xuLyBamHashtag(hashtag) {
   window.scrollTo({ top: 0, behavior: "smooth" }); // dòng 164: cuộn lên đầu trang
 }
 ```
-`xuLyDoiTuKhoa` ([App.jsx:311-318](src/App.jsx#L311-L318)) làm 3 việc: `setTuKhoaTimKiem("#react")`, `setShowFeed(true)` (bảng tin đang ẩn thì hiện lại), `setManHinh({ loai: "bangTin" })` (đang ở trang cá nhân thì quay về bảng tin).
+`xuLyDoiTuKhoa` ([App.jsx:328-335](src/App.jsx#L328-L335)) làm 3 việc: `setTuKhoaTimKiem("#react")`, `setShowFeed(true)` (bảng tin đang ẩn thì hiện lại), `setManHinh({ loai: "bangTin" })` (đang ở trang cá nhân thì quay về bảng tin).
 
 #### Bước 6: State đổi → React vẽ lại → mọi nơi tự cập nhật (**Lifting State Up**)
-Chỉ **một** state `tuKhoaTimKiem` ([App.jsx:41](src/App.jsx#L41)) đổi, nhưng 4 chỗ cùng đổi theo vì đều nhận nó qua props:
+Chỉ **một** state `tuKhoaTimKiem` ([App.jsx:43](src/App.jsx#L43)) đổi, nhưng 4 chỗ cùng đổi theo vì đều nhận nó qua props:
 | Chỗ | Nhận `tuKhoaTimKiem` thế nào | Thấy gì |
 |---|---|---|
-| Ô tìm kiếm trên header | [App.jsx:402](src/App.jsx#L402) | Ô hiện chữ `#react` |
-| Danh sách bài | `locBaiViet(posts, tuKhoaTimKiem)` [App.jsx:74](src/App.jsx#L74), lọc theo nội dung ở [xuLyChuoi.js:38-43](src/tienIch/xuLyChuoi.js#L38-L43) | Chỉ còn 3/7 bài |
-| Chữ trong bài | `tuKhoa={tuKhoaTimKiem}` [App.jsx:490](src/App.jsx#L490) | `#react` được tô vàng |
-| Ô Hashtag nổi bật | [App.jsx:535](src/App.jsx#L535) → so sánh ở [RightSidebar.jsx:104](src/components/RightSidebar.jsx#L104) | Dòng `#react` đổi sang màu xanh (`dang-chon`) |
+| Ô tìm kiếm trên header | [App.jsx:421](src/App.jsx#L421) | Ô hiện chữ `#react` |
+| Danh sách bài | `locBaiViet(posts, tuKhoaTimKiem)` [App.jsx:77](src/App.jsx#L77), lọc theo nội dung ở [xuLyChuoi.js:38-43](src/tienIch/xuLyChuoi.js#L38-L43) | Chỉ còn 3/7 bài |
+| Chữ trong bài | `tuKhoa={tuKhoaTimKiem}` [App.jsx:509](src/App.jsx#L509) | `#react` được tô vàng |
+| Ô Hashtag nổi bật | [App.jsx:555](src/App.jsx#L555) → so sánh ở [RightSidebar.jsx:120](src/components/RightSidebar.jsx#L120) | Dòng `#react` đổi sang màu xanh (`dang-chon`) |
 
 Đây chính là lý do state phải đặt ở `App`: `ThanhTimKiem`, `NewsFeed`, `RightSidebar` là **anh em**, không phải cha con, nên state phải nằm ở **cha chung** là `App`.
 
 #### Bước 7: Ô "🔥 Hashtag nổi bật" (dữ liệu dẫn xuất)
-- [App.jsx:78](src/App.jsx#L78): `const hashtagNoiBat = demHashtag(posts);`. **Không phải state**: nó được tính lại mỗi lần render từ `posts`. Vì vậy đăng bài mới có `#react` thì số đếm tự tăng, xóa bài thì tự giảm, không cần `useEffect` hay `setHashtag...` gì cả.
+- [App.jsx:81](src/App.jsx#L81): `const hashtagNoiBat = demHashtag(posts);`. **Không phải state**: nó được tính lại mỗi lần render từ `posts`. Vì vậy đăng bài mới có `#react` thì số đếm tự tăng, xóa bài thì tự giảm, không cần `useEffect` hay `setHashtag...` gì cả.
 - [hashtag.js:33-49](src/tienIch/hashtag.js#L33-L49) `demHashtag` làm 4 bước:
   1. Dòng 36-43: đi qua từng bài, lấy hashtag của bài, `new Set(...)` để **bỏ trùng** (1 bài ghi `#react` 2 lần vẫn tính 1 bài), rồi cộng vào `bangDem`, ví dụ `{ "#react": 3, "#props": 2 }`.
   2. Dòng 45-46: `Object.entries` đổi object thành mảng `[["#react", 3], ...]`, `map` đổi thành `{ hashtag, soBai }`.
   3. Dòng 47: `sort` theo số bài giảm dần; bằng nhau thì xếp theo ABC (`localeCompare`).
   4. Dòng 48: `slice(0, 5)` lấy 5 cái đầu.
-- [App.jsx:533-540](src/App.jsx#L533-L540): App truyền xuống `RightSidebar` 3 props: dữ liệu `hashtagNoiBat`, dữ liệu `tuKhoaTimKiem`, hàm `khiBamHashtag={xuLyBamHashtag}`.
-- [RightSidebar.jsx:95-117](src/components/RightSidebar.jsx#L95-L117): chưa có hashtag thì hiện câu nhắc (conditional rendering), có thì `map` ra danh sách. [RightSidebar.jsx:108](src/components/RightSidebar.jsx#L108): `onClick={() => khiBamHashtag(muc.hashtag)}` gọi **đúng hàm** `xuLyBamHashtag` như ở bước 4. **Hai nút khác nhau, cùng một hàm xử lý.**
+- [App.jsx:552-560](src/App.jsx#L552-L560): App truyền xuống `RightSidebar` 3 props: dữ liệu `hashtagNoiBat`, dữ liệu `tuKhoaTimKiem`, hàm `khiBamHashtag={xuLyBamHashtag}`.
+- [RightSidebar.jsx:111-133](src/components/RightSidebar.jsx#L111-L133): chưa có hashtag thì hiện câu nhắc (conditional rendering), có thì `map` ra danh sách. [RightSidebar.jsx:124](src/components/RightSidebar.jsx#L124): `onClick={() => khiBamHashtag(muc.hashtag)}` gọi **đúng hàm** `xuLyBamHashtag` như ở bước 4. **Hai nút khác nhau, cùng một hàm xử lý.**
 
 #### Bảng tóm tắt kỹ thuật từng bước
 | Việc | Kỹ thuật | Dòng |
 |---|---|---|
 | Hashtag nằm trong nội dung, không thêm trường | Dữ liệu tối thiểu | [posts.js:26](src/data/posts.js#L26) |
 | Tìm hashtag trong chữ | Regex + `match` / `split` (JavaScript) | [hashtag.js:16-29](src/tienIch/hashtag.js#L16-L29) |
-| Đếm top hashtag | Dữ liệu dẫn xuất, hàm thuần | [App.jsx:78](src/App.jsx#L78), [hashtag.js:33-49](src/tienIch/hashtag.js#L33-L49) |
-| App đưa hàm xuống con | Props (callback) + rest/spread | [App.jsx:393](src/App.jsx#L393), [App.jsx:536](src/App.jsx#L536) |
-| Con bấm → báo lên App | Gọi callback, kèm dữ liệu `"#react"` | [NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24), [RightSidebar.jsx:108](src/components/RightSidebar.jsx#L108) |
-| App đổi state | `useState` / hàm `set...` | [App.jsx:322-327](src/App.jsx#L322-L327) |
-| Nhiều anh em cùng thấy thay đổi | **Lifting State Up** | [App.jsx:41](src/App.jsx#L41) |
-| Tô màu hashtag đang chọn | So sánh props → đổi `className` | [RightSidebar.jsx:103-107](src/components/RightSidebar.jsx#L103-L107) |
+| Đếm top hashtag | Dữ liệu dẫn xuất, hàm thuần | [App.jsx:81](src/App.jsx#L81), [hashtag.js:33-49](src/tienIch/hashtag.js#L33-L49) |
+| App đưa hàm xuống con | Props (callback) + rest/spread | [App.jsx:411](src/App.jsx#L411), [App.jsx:556](src/App.jsx#L556) |
+| Con bấm → báo lên App | Gọi callback, kèm dữ liệu `"#react"` | [NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24), [RightSidebar.jsx:124](src/components/RightSidebar.jsx#L124) |
+| App đổi state | `useState` / hàm `set...` | [App.jsx:339-344](src/App.jsx#L339-L344) |
+| Nhiều anh em cùng thấy thay đổi | **Lifting State Up** | [App.jsx:43](src/App.jsx#L43) |
+| Tô màu hashtag đang chọn | So sánh props → đổi `className` | [RightSidebar.jsx:119-123](src/components/RightSidebar.jsx#L119-L123) |
 | Màu sắc | CSS | [index.css:1699-1782](src/index.css#L1699-L1782) |
 
 ### 👥 Trang Thành viên và 👤 Trang cá nhân
-- Dự án **không dùng thư viện react-router** mà dùng **một state** `manHinh` ([App.jsx:54](src/App.jsx#L54)):
+- Dự án **không dùng thư viện react-router** mà dùng **một state** `manHinh` ([App.jsx:56](src/App.jsx#L56)):
   - `{ loai: "bangTin" }`: bảng tin
   - `{ loai: "thanhVien" }`: danh sách thành viên
   - `{ loai: "caNhan", tenDangNhap: "minhanh" }`: trang cá nhân của một người
-- `App` dùng conditional rendering để hiện đúng màn hình ([App.jsx:431-531](src/App.jsx#L431-L531)). Mọi nút điều hướng đều gọi `chuyenManHinh(...)` ([App.jsx:302-305](src/App.jsx#L302-L305)).
+- `App` dùng conditional rendering để hiện đúng màn hình ([App.jsx:450-550](src/App.jsx#L450-L550)). Mọi nút điều hướng đều gọi `chuyenManHinh(...)` ([App.jsx:314-322](src/App.jsx#L314-L322)).
 - **Danh sách thành viên có file riêng:** [thanhVien.js:8](src/data/thanhVien.js#L8) khai báo 7 thành viên (tên, tên đăng nhập, ảnh, lời giới thiệu). Thành viên **không phụ thuộc vào bài viết**, nên xóa hết bài thì người đó vẫn còn trong danh sách.
-- **Thống kê là dữ liệu dẫn xuất:** `layDanhSachNguoiDung(danhSachThanhVien, posts)` ([xuLyChuoi.js:51-64](src/tienIch/xuLyChuoi.js#L51-L64)) đi qua từng thành viên, dùng `filter` lấy bài của người đó, rồi đếm số bài và dùng `reduce` cộng tổng lượt thích. Được gọi ở [App.jsx:67](src/App.jsx#L67).
+- **Thống kê là dữ liệu dẫn xuất:** `layDanhSachNguoiDung(danhSachThanhVien, posts)` ([xuLyChuoi.js:51-64](src/tienIch/xuLyChuoi.js#L51-L64)) đi qua từng thành viên, dùng `filter` lấy bài của người đó, rồi đếm số bài và dùng `reduce` cộng tổng lượt thích. Được gọi ở [App.jsx:69](src/App.jsx#L69).
 - `TrangCaNhan` **tái sử dụng** `PostCard` ([TrangCaNhan.jsx:168](src/components/TrangCaNhan.jsx#L168)), nên ở trang cá nhân vẫn thích, bình luận, sửa, xóa được như ở bảng tin.
 
 ### 💾 Lưu dữ liệu (localStorage)
-- [App.jsx:29](src/App.jsx#L29): `useLuuTru("letters-social:bai-viet-v2", initialPosts)` (Buổi 9 đổi tên khóa thành `-v2` vì cấu trúc bài viết đổi, tránh đọc nhầm dữ liệu kiểu cũ) thay cho `useState(initialPosts)`.
+- [App.jsx:30](src/App.jsx#L30): `useLuuTru("letters-social:bai-viet-v2", initialPosts)` (Buổi 9 đổi tên khóa thành `-v2` vì cấu trúc bài viết đổi, tránh đọc nhầm dữ liệu kiểu cũ) thay cho `useState(initialPosts)`.
 - **Lần đầu tải trang:** [useLuuTru.js:13-20](src/tienIch/useLuuTru.js#L13-L20) đọc localStorage. Có dữ liệu thì dùng, không có thì dùng dữ liệu mẫu.
 - **Mỗi lần `posts` đổi:** [useLuuTru.js:24-30](src/tienIch/useLuuTru.js#L24-L30) ghi lại bằng `JSON.stringify` (localStorage chỉ lưu được chuỗi).
-- Nút **"🔄 Khôi phục dữ liệu mẫu"** gọi [App.jsx:296-300](src/App.jsx#L296-L300).
+- Nút **"🔄 Khôi phục dữ liệu mẫu"** gọi [App.jsx:308-312](src/App.jsx#L308-L312).
 - **Xem bằng F12:** tab **Application** → **Local storage** → chọn địa chỉ trang → xem 2 dòng `letters-social:bai-viet` và `letters-social:che-do-toi`.
 
 ### 🗂️ Lọc và sắp xếp
-- State `boLoc` và `kieuSapXep` nằm ở `App` ([App.jsx:42-43](src/App.jsx#L42-L43)).
+- State `boLoc` và `kieuSapXep` nằm ở `App` ([App.jsx:44-45](src/App.jsx#L44-L45)).
 - **Vì sao để ở `App` mà không để trong `NewsFeed`?** Vì nút "Ẩn bảng tin" làm `NewsFeed` bị **unmount** (gỡ khỏi trang), và state bên trong nó sẽ mất theo. Để ở `App` thì ẩn rồi hiện lại vẫn giữ lựa chọn cũ (liên hệ câu 4 buổi 5).
-- Thứ tự xử lý: tìm kiếm → chủ đề → lọc → sắp xếp ([App.jsx:74-77](src/App.jsx#L74-L77)). Hàm sắp xếp ở [xuLyBaiViet.js:25-36](src/tienIch/xuLyBaiViet.js#L25-L36), hàm lọc ở [xuLyBaiViet.js:39-54](src/tienIch/xuLyBaiViet.js#L39-L54).
+- Thứ tự xử lý: tìm kiếm → chủ đề → lọc → sắp xếp ([App.jsx:77-80](src/App.jsx#L77-L80)). Hàm sắp xếp ở [xuLyBaiViet.js:25-36](src/tienIch/xuLyBaiViet.js#L25-L36), hàm lọc ở [xuLyBaiViet.js:39-54](src/tienIch/xuLyBaiViet.js#L39-L54).
 
-### 🌙 Giao diện sáng / tối
-- State `cheDoToi` ([App.jsx:30](src/App.jsx#L30), cũng lưu localStorage) → `useEffect` gắn `data-giao-dien="toi"` lên thẻ `<html>` ([App.jsx:130-132](src/App.jsx#L130-L132)).
-- CSS dùng **biến CSS**: màu sáng khai báo ở [index.css:9-15](src/index.css#L9-L15), màu tối ở [index.css:1489](src/index.css#L1489). Chế độ tối chỉ cần đổi giá trị các biến, và các chỗ dùng biến tự đổi màu theo.
+### 🎨 Giao diện theo chủ đề: Giáng Sinh 🎄 / Tết 🧧 / Tối 🌙
+- **Dữ liệu chủ đề** nằm riêng ở [giaoDien.js:8-37](src/data/giaoDien.js#L8-L37): mảng `CAC_GIAO_DIEN`, mỗi chủ đề là 1 object (`ma`, `bieuTuong`, `ten`, `nhanDauTrang`, `kyHieuRoi`, `kyHieuThe`, `loiChuc`). Muốn thêm chủ đề mới chỉ cần thêm 1 object, **không phải sửa component**.
+- `layGiaoDien(ma)` ([giaoDien.js:42](src/data/giaoDien.js#L42)) tìm chủ đề theo mã, không thấy thì trả chủ đề đầu (an toàn khi localStorage có giá trị lạ). `giaoDienKeTiep(ma)` ([giaoDien.js:47](src/data/giaoDien.js#L47)) trả chủ đề kế tiếp, dùng `% length` để quay vòng noel → tet → toi → noel.
+- State `giaoDien` ([App.jsx:32](src/App.jsx#L32), lưu localStorage nên F5 vẫn giữ) → **dữ liệu suy ra** `thongTinGiaoDien` ([App.jsx:73](src/App.jsx#L73)) → `useEffect` gắn `data-giao-dien="noel" | "tet" | "toi"` lên thẻ `<html>` ([App.jsx:133-135](src/App.jsx#L133-L135)).
+- Đổi chủ đề có 2 cách: bấm nút tròn trên header (quay vòng, [DauTrang.jsx:107](src/components/DauTrang.jsx#L107)) hoặc chọn trong menu tài khoản (mục "Giao diện", [DauTrang.jsx:176-182](src/components/DauTrang.jsx#L176-L182)). Trên điện thoại là nút cuối của thanh dưới ([ThanhDieuHuongDuoi.jsx:42](src/components/ThanhDieuHuongDuoi.jsx#L42)).
+- Chủ đề đổi luôn **nội dung**, không chỉ màu: ký hiệu rơi ❄ hoặc 🌸🌼 ([App.jsx:581](src/App.jsx#L581)), góc bài viết ([App.jsx:413](src/App.jsx#L413)), lời chúc ở footer ([App.jsx:564](src/App.jsx#L564)), banner Tết có đèn lồng ở sidebar phải ([RightSidebar.jsx:73](src/components/RightSidebar.jsx#L73)).
+- CSS dùng **biến CSS**: màu gốc ở [index.css:9-15](src/index.css#L9-L15), chế độ tối ở [index.css:1489](src/index.css#L1489), Tết (đỏ + vàng) ở [index.css:2698](src/index.css#L2698). Mỗi chủ đề chỉ đổi giá trị các biến, chỗ nào dùng biến tự đổi màu theo.
+- **Năm 2027 là năm Đinh Mùi (con Dê 🐐)**, mùng 1 Tết là Thứ Bảy 06/02/2027, có trong danh sách sự kiện ([RightSidebar.jsx:55](src/components/RightSidebar.jsx#L55)).
 
 ### 📱 Responsive cho điện thoại
 Phần này **chỉ dùng CSS** ([index.css:1408-1482](src/index.css#L1408-L1482)), không cần JavaScript:
@@ -633,23 +640,23 @@ Phần này **chỉ dùng CSS** ([index.css:1408-1482](src/index.css#L1408-L1482
 - Hiện `ThanhDieuHuongDuoi` cố định ở đáy màn hình (`position: fixed; bottom: 0`).
 - Chừa khoảng trống phía dưới để thanh này không che nội dung.
 
-Component thanh dưới ở [ThanhDieuHuongDuoi.jsx:6](src/components/ThanhDieuHuongDuoi.jsx#L6): danh sách nút là một mảng, và các nút được tạo bằng `map()`.
+Component thanh dưới ở [ThanhDieuHuongDuoi.jsx:8](src/components/ThanhDieuHuongDuoi.jsx#L8): danh sách nút là một mảng, và các nút được tạo bằng `map()`.
 
 ---
 
 ## Phần 5. Câu hỏi vấn đáp thường gặp và cách trả lời
 
 **❓ Props và State khác nhau thế nào?**
-Props là dữ liệu cha truyền cho con, con chỉ được đọc ([PostCard.jsx:25](src/components/PostCard.jsx#L25)). State là dữ liệu riêng của component, thay đổi bằng hàm `set...` và mỗi lần đổi thì giao diện vẽ lại ([PostCard.jsx:41](src/components/PostCard.jsx#L41)).
+Props là dữ liệu cha truyền cho con, con chỉ được đọc ([PostCard.jsx:25](src/components/PostCard.jsx#L25)). State là dữ liệu riêng của component, thay đổi bằng hàm `set...` và mỗi lần đổi thì giao diện vẽ lại ([PostCard.jsx:42](src/components/PostCard.jsx#L42)).
 
 **❓ Lifting State Up là gì? Cho ví dụ trong dự án.**
-Là đưa state lên component cha chung khi nhiều component con cần dùng chung. Ví dụ: `tuKhoaTimKiem` đặt ở `App` ([App.jsx:41](src/App.jsx#L41)) vì `ThanhTimKiem` cần để nhập còn `NewsFeed` cần để hiển thị kết quả, mà hai component này không phải cha con với nhau.
+Là đưa state lên component cha chung khi nhiều component con cần dùng chung. Ví dụ: `tuKhoaTimKiem` đặt ở `App` ([App.jsx:43](src/App.jsx#L43)) vì `ThanhTimKiem` cần để nhập còn `NewsFeed` cần để hiển thị kết quả, mà hai component này không phải cha con với nhau.
 
 **❓ Con muốn thay đổi dữ liệu của cha thì làm sao?**
-Cha truyền xuống một hàm (callback) qua props. Con gọi hàm đó, kèm dữ liệu cần thiết. Ví dụ `PostCard` gọi `onLike(post.id)` ([PostCard.jsx:258](src/components/PostCard.jsx#L258)), thực chất là chạy `handleLike` của `App` ([App.jsx:137](src/App.jsx#L137)).
+Cha truyền xuống một hàm (callback) qua props. Con gọi hàm đó, kèm dữ liệu cần thiết. Ví dụ `PostCard` gọi `onLike(post.id)` ([PostCard.jsx:259](src/components/PostCard.jsx#L259)), thực chất là chạy `handleLike` của `App` ([App.jsx:140](src/App.jsx#L140)).
 
 **❓ Tại sao danh sách bài viết đã lọc không phải là state?**
-Vì nó tính được từ `posts` và `tuKhoaTimKiem` ([App.jsx:67-77](src/App.jsx#L67-L77)). Lưu thêm state thì phải tự đồng bộ hai bản dữ liệu, rất dễ sai lệch. Tính trực tiếp khi render thì luôn đúng.
+Vì nó tính được từ `posts` và `tuKhoaTimKiem` ([App.jsx:69-80](src/App.jsx#L69-L80)). Lưu thêm state thì phải tự đồng bộ hai bản dữ liệu, rất dễ sai lệch. Tính trực tiếp khi render thì luôn đúng.
 
 **❓ Tại sao phải viết `{ ...post, likes: ... }` mà không sửa thẳng `post.likes++`?**
 Vì React so sánh tham chiếu: object cũ bị sửa vẫn là object cũ, React không nhận ra thay đổi nên không render lại. Phải tạo object mới ([camXuc.js:43](src/tienIch/camXuc.js#L43) sao chép `demCamXuc` trước khi sửa, [camXuc.js:56-62](src/tienIch/camXuc.js#L56-L62) trả về object mới).
@@ -658,7 +665,7 @@ Vì React so sánh tham chiếu: object cũ bị sửa vẫn là object cũ, Rea
 Vì `sort()` sửa luôn mảng gốc, mà mảng gốc là state. Không được sửa state trực tiếp, nên phải sao chép trước ([xuLyBaiViet.js:26](src/tienIch/xuLyBaiViet.js#L26)).
 
 **❓ `useEffect` dùng khi nào? Chỗ nào trong dự án không cần `useEffect`?**
-Dùng để đồng bộ với thứ ngoài React: tiêu đề tab ([App.jsx:105](src/App.jsx#L105)), localStorage ([useLuuTru.js:24](src/tienIch/useLuuTru.js#L24)), hẹn giờ ([useDongHo.js:11](src/tienIch/useDongHo.js#L11)), sự kiện trên `document` ([useBamRaNgoai.js:11](src/tienIch/useBamRaNgoai.js#L11)). Không cần cho việc tính toán dữ liệu (lọc, sắp xếp) hay xử lý click; những việc đó làm trong lúc render hoặc trong event handler.
+Dùng để đồng bộ với thứ ngoài React: tiêu đề tab ([App.jsx:108](src/App.jsx#L108)), localStorage ([useLuuTru.js:24](src/tienIch/useLuuTru.js#L24)), hẹn giờ ([useDongHo.js:11](src/tienIch/useDongHo.js#L11)), sự kiện trên `document` ([useBamRaNgoai.js:11](src/tienIch/useBamRaNgoai.js#L11)). Không cần cho việc tính toán dữ liệu (lọc, sắp xếp) hay xử lý click; những việc đó làm trong lúc render hoặc trong event handler.
 
 **❓ Cleanup trong `useEffect` để làm gì? Cho ví dụ.**
 Để dọn dẹp khi component bị gỡ, tránh chạy ngầm và rò rỉ bộ nhớ. Ví dụ `clearInterval` ([useDongHo.js:16](src/tienIch/useDongHo.js#L16)), `removeEventListener` ([useBamRaNgoai.js:24](src/tienIch/useBamRaNgoai.js#L24)).
@@ -673,7 +680,7 @@ Cả hai đều giữ giá trị giữa các lần render. Nhưng đổi state t
 Để React nhận ra phần tử nào là phần tử nào khi danh sách thay đổi (thêm, xóa, sắp xếp lại), nhờ đó giữ đúng state cho từng thẻ ([DanhSachBaiViet.jsx:38](src/components/DanhSachBaiViet.jsx#L38)). Key nên là `id` duy nhất, không nên dùng index.
 
 **❓ Chuyển trang không dùng react-router thì làm thế nào?**
-Dùng một state `manHinh` ở `App` ([App.jsx:54](src/App.jsx#L54)) để ghi nhớ đang xem màn hình nào, rồi dùng conditional rendering để hiện component tương ứng ([App.jsx:431-531](src/App.jsx#L431-L531)). Nhược điểm là không có đường dẫn URL riêng cho từng trang, nên không bấm nút Back của trình duyệt được.
+Dùng một state `manHinh` ở `App` ([App.jsx:56](src/App.jsx#L56)) để ghi nhớ đang xem màn hình nào, rồi dùng conditional rendering để hiện component tương ứng ([App.jsx:450-550](src/App.jsx#L450-L550)). Nhược điểm là không có đường dẫn URL riêng cho từng trang, nên không bấm nút Back của trình duyệt được.
 
 **❓ Tại sao F5 không mất dữ liệu?**
 Vì `useLuuTru` lưu `posts` vào localStorage mỗi khi nó thay đổi ([useLuuTru.js:24-30](src/tienIch/useLuuTru.js#L24-L30)), và lần tải trang sau thì đọc lại từ localStorage làm giá trị ban đầu ([useLuuTru.js:13-20](src/tienIch/useLuuTru.js#L13-L20)).
@@ -682,7 +689,7 @@ Vì `useLuuTru` lưu `posts` vào localStorage mỗi khi nó thay đổi ([useLu
 Vì danh sách thành viên nằm ở file riêng [thanhVien.js:8](src/data/thanhVien.js#L8), không tính ra từ bài viết. Chỉ có phần thống kê (số bài, lượt thích) là tính từ bài viết ([xuLyChuoi.js:51-64](src/tienIch/xuLyChuoi.js#L51-L64)), nên xóa hết bài thì người đó vẫn còn, chỉ là 0 bài viết.
 
 **❓ Đăng bài chạy thế nào?**
-`KhungDangBai` giữ chữ đang gõ trong state cục bộ. Khi bấm Đăng, nó gọi callback `khiDangBai` báo lên `App`. `App` tạo object bài viết mới rồi gọi `setPosts(prev => [baiVietMoi, ...prev])` để thêm vào đầu danh sách bằng một mảng mới ([App.jsx:187-225](src/App.jsx#L187-L225)).
+`KhungDangBai` giữ chữ đang gõ trong state cục bộ. Khi bấm Đăng, nó gọi callback `khiDangBai` báo lên `App`. `App` tạo object bài viết mới rồi gọi `setPosts(prev => [baiVietMoi, ...prev])` để thêm vào đầu danh sách bằng một mảng mới ([App.jsx:190-228](src/App.jsx#L190-L228)).
 
 **❓ Sao không dùng `posts.push(baiVietMoi)`?**
 Vì `push` sửa trực tiếp mảng cũ (state), React không nhận ra thay đổi. Phải tạo mảng mới bằng spread `[baiVietMoi, ...prev]`.
@@ -691,13 +698,13 @@ Vì `push` sửa trực tiếp mảng cũ (state), React không nhận ra thay �
 Là ô nhập có `value` lấy từ state và `onChange` cập nhật state ([ONhapBinhLuan.jsx:25-26](src/components/ONhapBinhLuan.jsx#L25-L26)). Nhờ đó React kiểm soát hoàn toàn nội dung ô nhập, ví dụ muốn xóa trắng chỉ cần set state về chuỗi rỗng.
 
 **❓ Bấm hashtag thì chạy thế nào? Dùng kỹ thuật gì?**
-Nút hashtag nằm trong `NoiDungBaiViet`, là cháu của `App`. `App` truyền hàm `xuLyBamHashtag` xuống qua props (đổi tên thành `onBamHashtag` rồi `khiBamHashtag`). Khi bấm, con gọi `khiBamHashtag("#react")` ([NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24)), tức là chạy hàm của `App` ([App.jsx:322-327](src/App.jsx#L322-L327)). Hàm này đổi state `tuKhoaTimKiem`, nên bảng tin, ô tìm kiếm và ô Hashtag nổi bật cùng cập nhật. Kỹ thuật: **props truyền hàm xuống, callback báo lên, Lifting State Up**.
+Nút hashtag nằm trong `NoiDungBaiViet`, là cháu của `App`. `App` truyền hàm `xuLyBamHashtag` xuống qua props (đổi tên thành `onBamHashtag` rồi `khiBamHashtag`). Khi bấm, con gọi `khiBamHashtag("#react")` ([NoiDungBaiViet.jsx:24](src/components/NoiDungBaiViet.jsx#L24)), tức là chạy hàm của `App` ([App.jsx:339-344](src/App.jsx#L339-L344)). Hàm này đổi state `tuKhoaTimKiem`, nên bảng tin, ô tìm kiếm và ô Hashtag nổi bật cùng cập nhật. Kỹ thuật: **props truyền hàm xuống, callback báo lên, Lifting State Up**.
 
 **❓ Sao không tạo state riêng cho hashtag đang chọn?**
 Vì bấm hashtag về bản chất là tìm kiếm theo chữ `#react`. Dùng lại `tuKhoaTimKiem` thì có sẵn ô tìm kiếm hiện chữ, nút ✕ để bỏ lọc, tô vàng, đếm "Tìm thấy 3/7". Thêm state mới thì phải viết lại tất cả những thứ đó (cách làm nếu thầy yêu cầu: [Bài 9 ở Phần 6](#bài-9-dùng-state-riêng-hashtagdangchon-không-đụng-vào-ô-tìm-kiếm)).
 
 **❓ `hashtagNoiBat` có phải state không? Sao không dùng `useEffect` để đếm?**
-Không. Nó là dữ liệu dẫn xuất, tính từ `posts` mỗi lần render ([App.jsx:78](src/App.jsx#L78)). `posts` đổi thì nó tự đúng. Dùng `useState` + `useEffect` để đếm là thừa: vừa render 2 lần, vừa có lúc dữ liệu lệch nhau.
+Không. Nó là dữ liệu dẫn xuất, tính từ `posts` mỗi lần render ([App.jsx:81](src/App.jsx#L81)). `posts` đổi thì nó tự đúng. Dùng `useState` + `useEffect` để đếm là thừa: vừa render 2 lần, vừa có lúc dữ liệu lệch nhau.
 
 **❓ `new Set()` ở [hashtag.js:38](src/tienIch/hashtag.js#L38) để làm gì?**
 `Set` là tập hợp không chứa phần tử trùng. Một bài ghi `#react #react` thì chỉ tính 1 bài. Bỏ `new Set` thì sẽ thành đếm **số lần xuất hiện** chứ không phải **số bài**.
@@ -713,9 +720,9 @@ Vì regex có ngoặc `( )` ([hashtag.js:22](src/tienIch/hashtag.js#L22)), `spli
 
 Khi thầy chỉ vào một dòng và bảo sửa, đừng sửa ngay. Hãy trả lời 4 câu này, mỗi câu tương ứng một chỗ trong code:
 
-1. **Dữ liệu nằm ở đâu?** Tìm `useState` / `useLuuTru`. Gần như mọi dữ liệu dùng chung đều nằm ở [App.jsx:29-54](src/App.jsx#L29-L54). Dữ liệu riêng một thẻ thì nằm trong component đó (ví dụ [PostCard.jsx:41-43](src/components/PostCard.jsx#L41-L43)).
-2. **Ai đổi dữ liệu đó?** Tìm hàm có gọi `set...`. Ví dụ đổi lượt thích là `handleLike` ([App.jsx:137-143](src/App.jsx#L137-L143)). Muốn đổi **cách xử lý** thì sửa ở đây.
-3. **Dữ liệu được tính thêm gì?** Tìm phần dữ liệu dẫn xuất ([App.jsx:67-78](src/App.jsx#L67-L78)) và các hàm trong `tienIch/`. Muốn đổi **cách lọc / đếm / sắp xếp** thì sửa ở đây.
+1. **Dữ liệu nằm ở đâu?** Tìm `useState` / `useLuuTru`. Gần như mọi dữ liệu dùng chung đều nằm ở [App.jsx:30-56](src/App.jsx#L30-L56). Dữ liệu riêng một thẻ thì nằm trong component đó (ví dụ [PostCard.jsx:42-44](src/components/PostCard.jsx#L42-L44)).
+2. **Ai đổi dữ liệu đó?** Tìm hàm có gọi `set...`. Ví dụ đổi lượt thích là `handleLike` ([App.jsx:140-146](src/App.jsx#L140-L146)). Muốn đổi **cách xử lý** thì sửa ở đây.
+3. **Dữ liệu được tính thêm gì?** Tìm phần dữ liệu dẫn xuất ([App.jsx:69-81](src/App.jsx#L69-L81)) và các hàm trong `tienIch/`. Muốn đổi **cách lọc / đếm / sắp xếp** thì sửa ở đây.
 4. **Ai hiển thị, ai bấm?** Theo props từ `App` xuống con (`<NewsFeed ...>`, `<RightSidebar ...>`). Muốn đổi **giao diện** hoặc **nút bấm** thì sửa ở component con. Nếu con cần thêm dữ liệu hay hàm mới thì phải **thêm prop ở cả 2 đầu**: chỗ cha truyền và chỗ con nhận (trong `function Con({ ... })`).
 
 > 🧭 **Mẹo nhớ:** sửa **giao diện** → sửa ở con. Sửa **dữ liệu / cách xử lý** → sửa ở `App` hoặc `tienIch`. Con cần thứ cha có → **thêm prop**. Con cần báo cho cha → **truyền hàm xuống, con gọi hàm**.
@@ -723,7 +730,7 @@ Khi thầy chỉ vào một dòng và bảo sửa, đừng sửa ngay. Hãy tr�
 ### 6.2. Bài tập về hashtag (có lời giải)
 
 #### Bài 1: Chỉ hiện top 3 thay vì top 5
-- **Sửa ở:** [App.jsx:78](src/App.jsx#L78). Hàm `demHashtag` đã có tham số thứ hai `soLuongToiDa` ([hashtag.js:33](src/tienIch/hashtag.js#L33)), nên chỉ cần truyền thêm số.
+- **Sửa ở:** [App.jsx:81](src/App.jsx#L81). Hàm `demHashtag` đã có tham số thứ hai `soLuongToiDa` ([hashtag.js:33](src/tienIch/hashtag.js#L33)), nên chỉ cần truyền thêm số.
 ```js
 const hashtagNoiBat = demHashtag(posts, 3);
 ```
@@ -733,10 +740,10 @@ const hashtagNoiBat = demHashtag(posts, 3);
 ```js
 const hashtagCuaBai = layHashtag(baiViet.content); // không bỏ trùng nữa
 ```
-- Đổi chữ hiển thị ở [RightSidebar.jsx:112](src/components/RightSidebar.jsx#L112): `{muc.soBai} lần` (cho đẹp thì đổi tên `soBai` thành `soLan` ở cả [hashtag.js:46-47](src/tienIch/hashtag.js#L46-L47) và RightSidebar).
+- Đổi chữ hiển thị ở [RightSidebar.jsx:128](src/components/RightSidebar.jsx#L128): `{muc.soBai} lần` (cho đẹp thì đổi tên `soBai` thành `soLan` ở cả [hashtag.js:46-47](src/tienIch/hashtag.js#L46-L47) và RightSidebar).
 
 #### Bài 3: Bấm lại hashtag đang chọn thì bỏ lọc (bật / tắt)
-- **Sửa ở:** [App.jsx:322-327](src/App.jsx#L322-L327). Thêm `if` ở đầu hàm: hashtag bấm vào trùng với từ khóa đang tìm thì xóa từ khóa.
+- **Sửa ở:** [App.jsx:339-344](src/App.jsx#L339-L344). Thêm `if` ở đầu hàm: hashtag bấm vào trùng với từ khóa đang tìm thì xóa từ khóa.
 ```js
 function xuLyBamHashtag(hashtag) {
   if (tuKhoaTimKiem.trim().toLowerCase() === hashtag) {
@@ -751,11 +758,11 @@ function xuLyBamHashtag(hashtag) {
 - Vì sao làm được ở `App`? Vì `App` đang giữ `tuKhoaTimKiem`, nên nó biết hashtag nào đang được chọn. Con **không cần sửa gì**.
 
 #### Bài 4: Bấm hashtag không cuộn lên đầu trang nữa
-- **Xóa** [App.jsx:326](src/App.jsx#L326) (`window.scrollTo(...)`). Xong.
+- **Xóa** [App.jsx:343](src/App.jsx#L343) (`window.scrollTo(...)`). Xong.
 
 #### Bài 5: Bấm hashtag nhưng giữ nguyên bộ lọc "Đã thích" / "Bài của tôi"
-- **Xóa** [App.jsx:324](src/App.jsx#L324) (`setBoLoc("tatCa")`).
-- Giải thích kết quả: vì thứ tự xử lý là tìm kiếm → chủ đề → lọc → sắp xếp ([App.jsx:74-77](src/App.jsx#L74-L77)), nên đang ở "Đã thích" mà bấm `#react` thì chỉ thấy **những bài vừa có #react vừa đã thích**.
+- **Xóa** [App.jsx:341](src/App.jsx#L341) (`setBoLoc("tatCa")`).
+- Giải thích kết quả: vì thứ tự xử lý là tìm kiếm → chủ đề → lọc → sắp xếp ([App.jsx:77-80](src/App.jsx#L77-L80)), nên đang ở "Đã thích" mà bấm `#react` thì chỉ thấy **những bài vừa có #react vừa đã thích**.
 
 #### Bài 6: Bắt buộc bài viết phải có ít nhất 1 hashtag mới cho đăng
 - **Sửa ở:** [KhungDangBai.jsx:36](src/components/KhungDangBai.jsx#L36) (dữ liệu dẫn xuất `coTheDang`). Hàm `xuLyDang` kiểm tra biến này ở [KhungDangBai.jsx:44](src/components/KhungDangBai.jsx#L44), nên **chỉ sửa 1 dòng** là không đăng được nữa. Nhớ đổi câu báo lỗi ở [KhungDangBai.jsx:45](src/components/KhungDangBai.jsx#L45) cho đúng.
@@ -782,16 +789,16 @@ const coTheDang = noiDungGon !== "" && soHashtag <= 3;
   <ToSangTuKhoa vanBan={doan} tuKhoa={tuKhoa} />
 </span>
 ```
-- Ô Hashtag nổi bật bên phải vẫn bấm được, vì nó gọi hàm qua đường khác ([App.jsx:536](src/App.jsx#L536)).
-- Muốn dọn sạch: xóa prop `khiBamHashtag` ở [NoiDungBaiViet.jsx:11](src/components/NoiDungBaiViet.jsx#L11) và [PostCard.jsx:190](src/components/PostCard.jsx#L190). Đây là ví dụ "**thêm prop thì sửa 2 đầu, xóa prop cũng xóa 2 đầu**".
+- Ô Hashtag nổi bật bên phải vẫn bấm được, vì nó gọi hàm qua đường khác ([App.jsx:556](src/App.jsx#L556)).
+- Muốn dọn sạch: xóa prop `khiBamHashtag` ở [NoiDungBaiViet.jsx:11](src/components/NoiDungBaiViet.jsx#L11) và [PostCard.jsx:191](src/components/PostCard.jsx#L191). Đây là ví dụ "**thêm prop thì sửa 2 đầu, xóa prop cũng xóa 2 đầu**".
 
 #### Bài 9: Dùng state riêng `hashtagDangChon`, không đụng vào ô tìm kiếm
 Đây là bài khó nhất, vì phải **thêm state mới** và **thêm prop mới**. Làm theo đúng 4 câu hỏi ở 6.1:
-1. **Dữ liệu ở đâu?** Thêm state ở `App`, gần [App.jsx:41](src/App.jsx#L41):
+1. **Dữ liệu ở đâu?** Thêm state ở `App`, gần [App.jsx:43](src/App.jsx#L43):
    ```js
    const [hashtagDangChon, setHashtagDangChon] = useState("");
    ```
-2. **Dữ liệu tính thêm gì?** Thêm một bước lọc vào giữa tìm kiếm và bộ lọc ([App.jsx:74-76](src/App.jsx#L74-L76)). Nhớ import `layHashtag` ở [App.jsx:16](src/App.jsx#L16):
+2. **Dữ liệu tính thêm gì?** Thêm một bước lọc vào giữa tìm kiếm và bộ lọc ([App.jsx:77-79](src/App.jsx#L77-L79)). Nhớ import `layHashtag` ở [App.jsx:16](src/App.jsx#L16):
    ```js
    const baiVietSauTimKiem = locBaiViet(baiVietTheoTaiKhoan, tuKhoaTimKiem);
    const baiVietSauHashtag = hashtagDangChon === ""
@@ -800,7 +807,7 @@ const coTheDang = noiDungGon !== "" && soHashtag <= 3;
    const baiVietSauChuDe = locTheoChuDe(baiVietSauHashtag, chuDeDangChon);
    const baiVietSauLoc = locTheoBoLoc(baiVietSauChuDe, boLoc, toi, dangTheoDoi);
    ```
-3. **Ai đổi dữ liệu?** Viết lại [App.jsx:322-327](src/App.jsx#L322-L327):
+3. **Ai đổi dữ liệu?** Viết lại [App.jsx:339-344](src/App.jsx#L339-L344):
    ```js
    function xuLyBamHashtag(hashtag) {
      setHashtagDangChon(cu => (cu === hashtag ? "" : hashtag)); // bấm lại thì bỏ chọn
@@ -808,23 +815,23 @@ const coTheDang = noiDungGon !== "" && soHashtag <= 3;
      setShowFeed(true);
    }
    ```
-4. **Ai hiển thị?** Ô bên phải phải biết hashtag nào đang chọn. Đổi prop ở [App.jsx:535](src/App.jsx#L535) thành `hashtagDangChon={hashtagDangChon}`, rồi ở `RightSidebar` đổi tên prop nhận ([RightSidebar.jsx:53](src/components/RightSidebar.jsx#L53)) và đổi điều kiện ở [RightSidebar.jsx:104](src/components/RightSidebar.jsx#L104) thành `hashtagDangChon === muc.hashtag`.
+4. **Ai hiển thị?** Ô bên phải phải biết hashtag nào đang chọn. Đổi prop ở [App.jsx:555](src/App.jsx#L555) thành `hashtagDangChon={hashtagDangChon}`, rồi ở `RightSidebar` đổi tên prop nhận ([RightSidebar.jsx:60](src/components/RightSidebar.jsx#L60)) và đổi điều kiện ở [RightSidebar.jsx:120](src/components/RightSidebar.jsx#L120) thành `hashtagDangChon === muc.hashtag`.
 
 #### Bài 10: Chuyển ô "Hashtag nổi bật" từ cột phải sang đầu bảng tin
-- `App` vẫn giữ dữ liệu và hàm, **chỉ đổi người nhận props**: bỏ 3 props ở [App.jsx:534-536](src/App.jsx#L534-L536), truyền chúng cho `<NewsFeed ...>` ([App.jsx:488-501](src/App.jsx#L488-L501)).
-- Cắt khối `<section className="panel hashtag-card">` ([RightSidebar.jsx:91-118](src/components/RightSidebar.jsx#L91-L118)) dán vào `NewsFeed`, rồi thêm 3 prop đó vào danh sách nhận ở [NewsFeed.jsx:11-24](src/components/NewsFeed.jsx#L11-L24) (đặt **trước** `...hanhDongBaiViet`).
+- `App` vẫn giữ dữ liệu và hàm, **chỉ đổi người nhận props**: bỏ 3 props ở [App.jsx:554-556](src/App.jsx#L554-L556), truyền chúng cho `<NewsFeed ...>` ([App.jsx:507-520](src/App.jsx#L507-L520)).
+- Cắt khối `<section className="panel hashtag-card">` ([RightSidebar.jsx:107-134](src/components/RightSidebar.jsx#L107-L134)) dán vào `NewsFeed`, rồi thêm 3 prop đó vào danh sách nhận ở [NewsFeed.jsx:11-24](src/components/NewsFeed.jsx#L11-L24) (đặt **trước** `...hanhDongBaiViet`).
 - Ý nghĩa: state đặt ở cha chung `App` nên muốn hiện ở đâu cũng được, chỉ cần truyền props tới đó.
 
 ### 6.3. Bài tập về các chức năng khác (cùng cách nghĩ)
 
 | Thầy yêu cầu | Sửa dòng nào | Code mới |
 |---|---|---|
-| Bài mới đăng nằm **cuối** danh sách | [App.jsx:215](src/App.jsx#L215) | `setPosts(prev => [...prev, baiVietMoi]);` |
-| Đăng bài xong **giữ nguyên** từ khóa tìm kiếm | Xóa [App.jsx:218](src/App.jsx#L218) | (xóa dòng `setTuKhoaTimKiem("")`) |
-| Nút Thích chỉ thích được, **không bỏ thích** | [App.jsx:141](src/App.jsx#L141) | thêm `if (daThich) return post;` ngay trước dòng `return doiCamXuc(...)` (đã thích thì giữ nguyên bài) |
+| Bài mới đăng nằm **cuối** danh sách | [App.jsx:218](src/App.jsx#L218) | `setPosts(prev => [...prev, baiVietMoi]);` |
+| Đăng bài xong **giữ nguyên** từ khóa tìm kiếm | Xóa [App.jsx:221](src/App.jsx#L221) | (xóa dòng `setTuKhoaTimKiem("")`) |
+| Nút Thích chỉ thích được, **không bỏ thích** | [App.jsx:144](src/App.jsx#L144) | thêm `if (daThich) return post;` ngay trước dòng `return doiCamXuc(...)` (đã thích thì giữ nguyên bài) |
 | Thích tăng **2** lượt thay vì 1 | [camXuc.js:48](src/tienIch/camXuc.js#L48), [camXuc.js:53](src/tienIch/camXuc.js#L53) | đổi `likes -= 1` → `likes -= 2`, `likes += 1` → `likes += 2` |
-| Bình luận mới hiện **trên cùng** | [App.jsx:254](src/App.jsx#L254) | `binhLuan: [binhLuanMoi, ...post.binhLuan]` |
-| Xóa bài **không hỏi** xác nhận | [PostCard.jsx:79-83](src/components/PostCard.jsx#L79-L83) | bỏ `window.confirm(...)`, gọi thẳng `onXoa(post.id)` |
+| Bình luận mới hiện **trên cùng** | [App.jsx:266](src/App.jsx#L266) | `binhLuan: [binhLuanMoi, ...post.binhLuan]` |
+| Xóa bài **không hỏi** xác nhận | [PostCard.jsx:80-84](src/components/PostCard.jsx#L80-L84) | bỏ `window.confirm(...)`, gọi thẳng `onXoa(post.id)` |
 | Tìm kiếm **chỉ theo nội dung**, không theo tên | [xuLyChuoi.js:40-41](src/tienIch/xuLyChuoi.js#L40-L41) | xóa 2 dòng `author` và `username` (và dấu `\|\|` thừa) |
 | Bài viết tối đa **200** ký tự | [KhungDangBai.jsx:8](src/components/KhungDangBai.jsx#L8) | `const SO_KY_TU_TOI_DA = 200;` |
 | Thêm bộ lọc "Có hashtag" | [xuLyBaiViet.js:39-54](src/tienIch/xuLyBaiViet.js#L39-L54) + nút trong NewsFeed | thêm `if (boLoc === "coHashtag") return danhSach.filter(bv => layHashtag(bv.content).length > 0);` |
@@ -841,11 +848,11 @@ Thầy có ghi: *"Nếu tên hàm/đường dẫn thực tế khác, giữ nguy�
 
 | Tên trong bài của thầy | Tên trong dự án | Ở đâu |
 |---|---|---|
-| `CreatePostForm`, `onAddPost`, `handleAddPost` | `KhungDangBai`, `khiDangBai`, `xuLyDangBai` | [KhungDangBai.jsx:21](src/components/KhungDangBai.jsx#L21), [App.jsx:187](src/App.jsx#L187) |
-| `showForm`, `setShowForm` | `hienKhungDangBai`, `setHienKhungDangBai` | [App.jsx:45](src/App.jsx#L45) |
-| `expanded`, `isLongPost` | `moRong`, `laBaiDai` | [PostCard.jsx:44](src/components/PostCard.jsx#L44), [PostCard.jsx:58](src/components/PostCard.jsx#L58) |
-| `post.topic`, `selectedTopic` | `post.chuDe`, `chuDeDangChon` | [posts.js:27](src/data/posts.js#L27), [App.jsx:46](src/App.jsx#L46) |
-| `filteredPosts` | `baiVietHienThi` (qua 4 bước lọc) | [App.jsx:74-77](src/App.jsx#L74-L77) |
+| `CreatePostForm`, `onAddPost`, `handleAddPost` | `KhungDangBai`, `khiDangBai`, `xuLyDangBai` | [KhungDangBai.jsx:21](src/components/KhungDangBai.jsx#L21), [App.jsx:190](src/App.jsx#L190) |
+| `showForm`, `setShowForm` | `hienKhungDangBai`, `setHienKhungDangBai` | [App.jsx:47](src/App.jsx#L47) |
+| `expanded`, `isLongPost` | `moRong`, `laBaiDai` | [PostCard.jsx:45](src/components/PostCard.jsx#L45), [PostCard.jsx:59](src/components/PostCard.jsx#L59) |
+| `post.topic`, `selectedTopic` | `post.chuDe`, `chuDeDangChon` | [posts.js:27](src/data/posts.js#L27), [App.jsx:48](src/App.jsx#L48) |
+| `filteredPosts` | `baiVietHienThi` (qua 4 bước lọc) | [App.jsx:77-80](src/App.jsx#L77-L80) |
 | `post.liked` | `post.daThich` (tính theo tài khoản) | [taiKhoan.js:14](src/tienIch/taiKhoan.js#L14) |
 | `likedOnly` (checkbox) | `boLoc === "daThich"` (nút "❤️ Đã thích") | [xuLyBaiViet.js:40-41](src/tienIch/xuLyBaiViet.js#L40-L41) |
 
@@ -877,11 +884,11 @@ Thầy có ghi: *"Nếu tên hàm/đường dẫn thực tế khác, giữ nguy�
 
 ### 7.3. Bài 2: Ẩn/hiện khung đăng bài (`&&` và `? :`)
 
-- **State:** [App.jsx:45](src/App.jsx#L45) `const [hienKhungDangBai, setHienKhungDangBai] = useState(false)`, mặc định ẩn.
-- **Nút:** [App.jsx:442-449](src/App.jsx#L442-L449). Bấm thì `setHienKhungDangBai(dangHien => !dangHien)` ([dòng 446](src/App.jsx#L446)): đang `true` thành `false` và ngược lại (functional update).
-- **`? :` chọn chữ trên nút:** [App.jsx:448](src/App.jsx#L448) `{hienKhungDangBai ? "✕ Đóng biểu mẫu" : "✏️ Tạo bài viết"}`. Lúc nào cũng có chữ, chỉ là chữ nào.
-- **`&&` quyết định có vẽ form hay không:** [App.jsx:450-462](src/App.jsx#L450-L462) `{hienKhungDangBai && <KhungDangBai ... />}`. `false` thì React **không vẽ gì cả** (KhungDangBai bị unmount).
-- **Chức năng cũ vẫn chạy:** callback `khiDangBai={xuLyDangBai}` giữ nguyên ([App.jsx:456](src/App.jsx#L456)). Nút "✏️ Đăng bài" ở menu trái gọi `moKhungDangBai`, giờ có thêm `setHienKhungDangBai(true)` ([App.jsx:230](src/App.jsx#L230)) để mở khung ra trước khi đưa con trỏ vào.
+- **State:** [App.jsx:47](src/App.jsx#L47) `const [hienKhungDangBai, setHienKhungDangBai] = useState(false)`, mặc định ẩn.
+- **Nút:** [App.jsx:461-468](src/App.jsx#L461-L468). Bấm thì `setHienKhungDangBai(dangHien => !dangHien)` ([dòng 450](src/App.jsx#L450)): đang `true` thành `false` và ngược lại (functional update).
+- **`? :` chọn chữ trên nút:** [App.jsx:467](src/App.jsx#L467) `{hienKhungDangBai ? "✕ Đóng biểu mẫu" : "✏️ Tạo bài viết"}`. Lúc nào cũng có chữ, chỉ là chữ nào.
+- **`&&` quyết định có vẽ form hay không:** [App.jsx:469-481](src/App.jsx#L469-L481) `{hienKhungDangBai && <KhungDangBai ... />}`. `false` thì React **không vẽ gì cả** (KhungDangBai bị unmount).
+- **Chức năng cũ vẫn chạy:** callback `khiDangBai={xuLyDangBai}` giữ nguyên ([App.jsx:475](src/App.jsx#L475)). Nút "✏️ Đăng bài" ở menu trái gọi `moKhungDangBai`, giờ có thêm `setHienKhungDangBai(true)` ([App.jsx:242](src/App.jsx#L242)) để mở khung ra trước khi đưa con trỏ vào.
 
 **Validation khi đăng** (yêu cầu "Form rỗng báo lỗi"):
 - State lỗi: [KhungDangBai.jsx:24](src/components/KhungDangBai.jsx#L24) `const [loi, setLoi] = useState("")`.
@@ -894,13 +901,13 @@ Thầy có ghi: *"Nếu tên hàm/đường dẫn thực tế khác, giữ nguy�
 ### 7.4. Bài 3: Xem thêm / Thu gọn
 
 - [PostCard.jsx:15](src/components/PostCard.jsx#L15): hằng số `SO_KY_TU_RUT_GON = 120`.
-- [PostCard.jsx:44](src/components/PostCard.jsx#L44): state cục bộ `moRong`. Mỗi bài có `moRong` riêng, mở bài này không ảnh hưởng bài khác. Vì chỉ thẻ đó cần, nên để trong `PostCard`, không cần đưa lên `App`.
-- [PostCard.jsx:58-63](src/components/PostCard.jsx#L58-L63): dữ liệu dẫn xuất.
+- [PostCard.jsx:45](src/components/PostCard.jsx#L45): state cục bộ `moRong`. Mỗi bài có `moRong` riêng, mở bài này không ảnh hưởng bài khác. Vì chỉ thẻ đó cần, nên để trong `PostCard`, không cần đưa lên `App`.
+- [PostCard.jsx:59-64](src/components/PostCard.jsx#L59-L64): dữ liệu dẫn xuất.
   - `laBaiDai = post.content.length > 120`.
   - `hienDayDu = moRong || !laBaiDai || dangTimKiem`: hiện đủ khi đã bấm Xem thêm, **hoặc** bài ngắn, **hoặc** đang tìm kiếm.
   - `noiDungHienThi = hienDayDu ? post.content : post.content.slice(0, 120) + "..."` (`? :`).
-- [PostCard.jsx:187-191](src/components/PostCard.jsx#L187-L191): truyền `noiDungHienThi` (thay cho `post.content`) xuống `NoiDungBaiViet`, nên hashtag vẫn bấm được.
-- [PostCard.jsx:193-197](src/components/PostCard.jsx#L193-L197): `{laBaiDai && !dangTimKiem && <button>...}`: chỉ bài dài mới có nút (`&&`); chữ trên nút `{moRong ? "Thu gọn" : "Xem thêm"}` (`? :`).
+- [PostCard.jsx:188-192](src/components/PostCard.jsx#L188-L192): truyền `noiDungHienThi` (thay cho `post.content`) xuống `NoiDungBaiViet`, nên hashtag vẫn bấm được.
+- [PostCard.jsx:194-198](src/components/PostCard.jsx#L194-L198): `{laBaiDai && !dangTimKiem && <button>...}`: chỉ bài dài mới có nút (`&&`); chữ trên nút `{moRong ? "Thu gọn" : "Xem thêm"}` (`? :`).
 - **Khác bài của thầy ở chỗ `dangTimKiem`:** đang tìm kiếm thì luôn hiện đủ. Nếu không, tìm `#lettersocial` (hashtag nằm cuối bài dài) sẽ ra 1 bài nhưng chữ khớp lại bị `...` che mất.
 - **Bài mẫu dài:** bài số 5 ([posts.js:133-134](src/data/posts.js#L133-L134)) có hơn 120 ký tự để thử.
 
@@ -908,56 +915,56 @@ Thầy có ghi: *"Nếu tên hàm/đường dẫn thực tế khác, giữ nguy�
 
 1. **Dữ liệu:** mỗi bài có thêm `chuDe`, ví dụ [posts.js:27](src/data/posts.js#L27) `chuDe: "Học tập"`. Danh sách chủ đề ở [xuLyBaiViet.js:57-58](src/tienIch/xuLyBaiViet.js#L57-L58).
 2. **Hàm lọc:** [xuLyBaiViet.js:61-65](src/tienIch/xuLyBaiViet.js#L61-L65) `locTheoChuDe`, giống y code của thầy: `chuDeDangChon === "Tất cả" || baiViet.chuDe === chuDeDangChon`.
-3. **State ở App:** [App.jsx:46](src/App.jsx#L46) `chuDeDangChon`. Đặt ở `App` vì `App` là nơi tính danh sách bài để hiển thị.
-4. **Dữ liệu dẫn xuất:** [App.jsx:75](src/App.jsx#L75) `baiVietSauChuDe = locTheoChuDe(baiVietSauTimKiem, chuDeDangChon)`. Thứ tự lọc: tìm kiếm → chủ đề → nút lọc → sắp xếp ([App.jsx:74-77](src/App.jsx#L74-L77)). Thầy dặn *"không dán trùng hai khai báo filteredPosts"*: mỗi bước lọc mình đặt **một tên khác nhau**.
-5. **Ô chọn (controlled input):** [NewsFeed.jsx:69-79](src/components/NewsFeed.jsx#L69-L79). `value={chuDeDangChon}` lấy từ props, `onChange` gọi `khiDoiChuDe(...)` báo lên `App`. `App` truyền xuống ở [App.jsx:497-498](src/App.jsx#L497-L498): `khiDoiChuDe={setChuDeDangChon}` (truyền thẳng hàm `set` làm callback).
-6. **Bài mới có chủ đề:** chọn ở [KhungDangBai.jsx:178-187](src/components/KhungDangBai.jsx#L178-L187), gửi lên App qua `khiDangBai(noiDungGon, chuDe, anh, viTri)` ([KhungDangBai.jsx:49](src/components/KhungDangBai.jsx#L49)), App lưu vào bài ở [App.jsx:206](src/App.jsx#L206).
-7. **Hiện nhãn chủ đề trên bài:** [PostCard.jsx:146-151](src/components/PostCard.jsx#L146-L151) `{post.chuDe && (...)}`. Bài cũ trong localStorage chưa có `chuDe` thì không hiện, nên không bị lỗi `undefined`.
+3. **State ở App:** [App.jsx:48](src/App.jsx#L48) `chuDeDangChon`. Đặt ở `App` vì `App` là nơi tính danh sách bài để hiển thị.
+4. **Dữ liệu dẫn xuất:** [App.jsx:78](src/App.jsx#L78) `baiVietSauChuDe = locTheoChuDe(baiVietSauTimKiem, chuDeDangChon)`. Thứ tự lọc: tìm kiếm → chủ đề → nút lọc → sắp xếp ([App.jsx:77-80](src/App.jsx#L77-L80)). Thầy dặn *"không dán trùng hai khai báo filteredPosts"*: mỗi bước lọc mình đặt **một tên khác nhau**.
+5. **Ô chọn (controlled input):** [NewsFeed.jsx:69-79](src/components/NewsFeed.jsx#L69-L79). `value={chuDeDangChon}` lấy từ props, `onChange` gọi `khiDoiChuDe(...)` báo lên `App`. `App` truyền xuống ở [App.jsx:516-517](src/App.jsx#L516-L517): `khiDoiChuDe={setChuDeDangChon}` (truyền thẳng hàm `set` làm callback).
+6. **Bài mới có chủ đề:** chọn ở [KhungDangBai.jsx:178-187](src/components/KhungDangBai.jsx#L178-L187), gửi lên App qua `khiDangBai(noiDungGon, chuDe, anh, viTri)` ([KhungDangBai.jsx:49](src/components/KhungDangBai.jsx#L49)), App lưu vào bài ở [App.jsx:209](src/App.jsx#L209).
+7. **Hiện nhãn chủ đề trên bài:** [PostCard.jsx:147-152](src/components/PostCard.jsx#L147-L152) `{post.chuDe && (...)}`. Bài cũ trong localStorage chưa có `chuDe` thì không hiện, nên không bị lỗi `undefined`.
 8. Chọn chủ đề không có bài nào thì thấy thông báo rỗng của Bài 1, đúng như thầy yêu cầu.
 
 ### 7.6. Bài 5: Thích bật/tắt và lọc bài đã thích (đã có từ trước)
 
-- **5A:** [App.jsx:137-143](src/App.jsx#L137-L143) `handleLike` đã là bật/tắt: đang thích thì truyền `null` (bỏ), chưa thì truyền `"thich"` ([dòng 141](src/App.jsx#L141)); `doiCamXuc` trừ hoặc cộng 1 `likes` ([camXuc.js:45-54](src/tienIch/camXuc.js#L45-L54)). Giống code của thầy, chỉ khác tên `liked` → `daThich` (và từ Buổi 9 tính theo tài khoản).
-- **5B:** nút Thích nay nằm trong component `NutCamXuc`: [NutCamXuc.jsx:91](src/components/NutCamXuc.jsx#L91) `{daThich ? "😆 Haha" (cảm xúc đã chọn) : "👍 Thích"}`, và đổi màu bằng `className` ở [NutCamXuc.jsx:75](src/components/NutCamXuc.jsx#L75). Số lượt thích hiện riêng ở [PostCard.jsx:228](src/components/PostCard.jsx#L228).
+- **5A:** [App.jsx:140-146](src/App.jsx#L140-L146) `handleLike` đã là bật/tắt: đang thích thì truyền `null` (bỏ), chưa thì truyền `"thich"` ([dòng 144](src/App.jsx#L144)); `doiCamXuc` trừ hoặc cộng 1 `likes` ([camXuc.js:45-54](src/tienIch/camXuc.js#L45-L54)). Giống code của thầy, chỉ khác tên `liked` → `daThich` (và từ Buổi 9 tính theo tài khoản).
+- **5B:** nút Thích nay nằm trong component `NutCamXuc`: [NutCamXuc.jsx:91](src/components/NutCamXuc.jsx#L91) `{daThich ? "😆 Haha" (cảm xúc đã chọn) : "👍 Thích"}`, và đổi màu bằng `className` ở [NutCamXuc.jsx:75](src/components/NutCamXuc.jsx#L75). Số lượt thích hiện riêng ở [PostCard.jsx:229](src/components/PostCard.jsx#L229).
 - **5C:** nút "❤️ Đã thích" ([xuLyBaiViet.js:16](src/tienIch/xuLyBaiViet.js#L16)) → `locTheoBoLoc` giữ bài `daThich` ([xuLyBaiViet.js:40-41](src/tienIch/xuLyBaiViet.js#L40-L41)). Kết hợp với chủ đề: chọn "Công nghệ" + "Đã thích" thì chỉ còn bài **vừa** Công nghệ **vừa** đã thích.
 
 ### 7.7. Bài tập nâng cao
 
-- **Nút Xóa bộ lọc:** hàm [App.jsx:340-343](src/App.jsx#L340-L343) `xoaBoLoc` đưa `chuDeDangChon` về "Tất cả" và `boLoc` về "tatCa" (tương ứng `likedOnly = false` của thầy).
+- **Nút Xóa bộ lọc:** hàm [App.jsx:357-360](src/App.jsx#L357-L360) `xoaBoLoc` đưa `chuDeDangChon` về "Tất cả" và `boLoc` về "tatCa" (tương ứng `likedOnly = false` của thầy).
 - **Chỉ hiện khi có bộ lọc đang bật:** [NewsFeed.jsx:32](src/components/NewsFeed.jsx#L32) `dangBatBoLoc = chuDeDangChon !== "Tất cả" || boLoc !== "tatCa"` (dữ liệu dẫn xuất), rồi [NewsFeed.jsx:82-86](src/components/NewsFeed.jsx#L82-L86) `{dangBatBoLoc && <button>✕ Xóa bộ lọc</button>}`.
 - **Bộ đếm:** [NewsFeed.jsx:90-94](src/components/NewsFeed.jsx#L90-L94). Đang tìm kiếm thì "🔍 Tìm thấy X / Y", không thì "Đang hiển thị X / Y bài viết" (`? :`). X là `posts.length` (đã lọc), Y là `tongSoBaiViet` (tất cả).
 
 ### 7.8. Góp ý ở Footer (Buổi 6)
 
 Dự án chưa có phần này nên mình bổ sung ở [Footer.jsx](src/components/Footer.jsx#L17). *(Nếu bài Buổi 6 của thầy có yêu cầu khác thì bạn đối chiếu lại nhé.)*
-- 3 state cục bộ: [Footer.jsx:18-20](src/components/Footer.jsx#L18-L20) `gopY` (chữ đang gõ), `loi` (câu báo lỗi), `soLanGop` (đã gửi mấy lần).
-- Validation từng trường hợp: [Footer.jsx:27-34](src/components/Footer.jsx#L27-L34). Rỗng → "Vui lòng nhập góp ý"; ít hơn 10 ký tự → "cần ít nhất 10 ký tự". Mỗi trường hợp sai đều `return` để dừng.
-- Hiển thị: [Footer.jsx:105-108](src/components/Footer.jsx#L105-L108). Có lỗi thì hiện lỗi (`&&`); đã gửi và không lỗi thì hiện lời cảm ơn (`&&` với 2 điều kiện).
+- 3 state cục bộ: [Footer.jsx:25-27](src/components/Footer.jsx#L25-L27) `gopY` (chữ đang gõ), `loi` (câu báo lỗi), `soLanGop` (đã gửi mấy lần).
+- Validation từng trường hợp: [Footer.jsx:34-41](src/components/Footer.jsx#L34-L41). Rỗng → "Vui lòng nhập góp ý"; ít hơn 10 ký tự → "cần ít nhất 10 ký tự". Mỗi trường hợp sai đều `return` để dừng.
+- Hiển thị: [Footer.jsx:140-149](src/components/Footer.jsx#L140-L149). Có lỗi thì hiện lỗi (`&&`); đã gửi và không lỗi thì hiện lời cảm ơn (`&&` với 2 điều kiện).
 
 ### 7.9. Trả lời câu hỏi củng cố của thầy
 
 **❓ Khi nào nên dùng `if` trước `return` thay vì toán tử ba ngôi?**
-Khi trường hợp đặc biệt làm **cả giao diện khác hẳn**, không cần vẽ phần còn lại. Ví dụ bảng tin trống thì chỉ cần một câu thông báo, không cần `map` ([DanhSachBaiViet.jsx:11-13](src/components/DanhSachBaiViet.jsx#L11-L13)). Viết `if` cho từng trường hợp thì dễ đọc hơn so với lồng nhiều `? :` vào nhau. Còn `? :` hợp với chỗ **nhỏ bên trong JSX** cần chọn một trong hai, ví dụ chữ trên nút ([App.jsx:448](src/App.jsx#L448)). Lưu ý: bên trong `{ }` của JSX **không viết `if` được**, vì `if` là câu lệnh, không phải biểu thức; `? :` và `&&` là biểu thức nên viết được.
+Khi trường hợp đặc biệt làm **cả giao diện khác hẳn**, không cần vẽ phần còn lại. Ví dụ bảng tin trống thì chỉ cần một câu thông báo, không cần `map` ([DanhSachBaiViet.jsx:11-13](src/components/DanhSachBaiViet.jsx#L11-L13)). Viết `if` cho từng trường hợp thì dễ đọc hơn so với lồng nhiều `? :` vào nhau. Còn `? :` hợp với chỗ **nhỏ bên trong JSX** cần chọn một trong hai, ví dụ chữ trên nút ([App.jsx:467](src/App.jsx#L467)). Lưu ý: bên trong `{ }` của JSX **không viết `if` được**, vì `if` là câu lệnh, không phải biểu thức; `? :` và `&&` là biểu thức nên viết được.
 
 **❓ Tại sao `showForm && <CreatePostForm />` lại ẩn được Form?**
-Toán tử `&&` trong JavaScript: vế trái **sai** thì trả về luôn vế trái (`false`) và không xét vế phải; vế trái **đúng** thì trả về vế phải. Vậy `hienKhungDangBai` là `false` thì biểu thức ra `false`, mà React **không vẽ gì** với `false`, `null`, `undefined`. `true` thì ra `<KhungDangBai />` và React vẽ nó ([App.jsx:450-462](src/App.jsx#L450-L462)). Form không phải bị "ẩn bằng CSS" mà **bị gỡ khỏi trang** (unmount), nên state bên trong nó (chữ đang gõ) cũng mất. Cẩn thận: nếu vế trái là số `0` thì React vẽ ra số 0, nên viết `posts.length > 0 && ...` chứ không viết `posts.length && ...`.
+Toán tử `&&` trong JavaScript: vế trái **sai** thì trả về luôn vế trái (`false`) và không xét vế phải; vế trái **đúng** thì trả về vế phải. Vậy `hienKhungDangBai` là `false` thì biểu thức ra `false`, mà React **không vẽ gì** với `false`, `null`, `undefined`. `true` thì ra `<KhungDangBai />` và React vẽ nó ([App.jsx:469-481](src/App.jsx#L469-L481)). Form không phải bị "ẩn bằng CSS" mà **bị gỡ khỏi trang** (unmount), nên state bên trong nó (chữ đang gõ) cũng mất. Cẩn thận: nếu vế trái là số `0` thì React vẽ ra số 0, nên viết `posts.length > 0 && ...` chứ không viết `posts.length && ...`.
 
 **❓ Tại sao lọc bài đã thích cần trạng thái `liked` ở App?**
-Vì việc lọc diễn ra ở `App` ([App.jsx:76](src/App.jsx#L76)) trên **toàn bộ danh sách** `posts`. Nếu `daThich` là state riêng trong từng `PostCard` thì `App` không biết bài nào đã thích, nên không lọc được. Hơn nữa, `PostCard` bị lọc mất thì bị unmount, và state bên trong nó cũng mất theo. Vì vậy `daThich` phải là một thuộc tính của từng bài trong state `posts` ở `App`, và được đổi bằng `handleLike` ([App.jsx:137-143](src/App.jsx#L137-L143)). Đây là **Lifting State Up**.
+Vì việc lọc diễn ra ở `App` ([App.jsx:79](src/App.jsx#L79)) trên **toàn bộ danh sách** `posts`. Nếu `daThich` là state riêng trong từng `PostCard` thì `App` không biết bài nào đã thích, nên không lọc được. Hơn nữa, `PostCard` bị lọc mất thì bị unmount, và state bên trong nó cũng mất theo. Vì vậy `daThich` phải là một thuộc tính của từng bài trong state `posts` ở `App`, và được đổi bằng `handleLike` ([App.jsx:140-146](src/App.jsx#L140-L146)). Đây là **Lifting State Up**.
 
 **❓ Khi reload trình duyệt, dữ liệu mới đăng còn không? Vì sao?**
-**Trong dự án này: còn.** Bình thường state chỉ nằm trong bộ nhớ của trang, F5 là chạy lại từ đầu với `useState(initialPosts)` nên mất hết. Nhưng dự án dùng custom hook `useLuuTru` ([App.jsx:29](src/App.jsx#L29)): mỗi lần `posts` đổi thì ghi vào localStorage ([useLuuTru.js:24-30](src/tienIch/useLuuTru.js#L24-L30)), và lần tải trang sau thì đọc lại làm giá trị ban đầu ([useLuuTru.js:13-20](src/tienIch/useLuuTru.js#L13-L20)). Ngược lại, các state không lưu như `hienKhungDangBai`, `chuDeDangChon`, `moRong` sẽ **về mặc định** sau F5. Góp ý ở Footer cũng không lưu.
+**Trong dự án này: còn.** Bình thường state chỉ nằm trong bộ nhớ của trang, F5 là chạy lại từ đầu với `useState(initialPosts)` nên mất hết. Nhưng dự án dùng custom hook `useLuuTru` ([App.jsx:30](src/App.jsx#L30)): mỗi lần `posts` đổi thì ghi vào localStorage ([useLuuTru.js:24-30](src/tienIch/useLuuTru.js#L24-L30)), và lần tải trang sau thì đọc lại làm giá trị ban đầu ([useLuuTru.js:13-20](src/tienIch/useLuuTru.js#L13-L20)). Ngược lại, các state không lưu như `hienKhungDangBai`, `chuDeDangChon`, `moRong` sẽ **về mặc định** sau F5. Góp ý ở Footer cũng không lưu.
 
 ### 7.10. Thầy bảo sửa: bài tập Buổi 7
 
 | Thầy yêu cầu | Sửa dòng nào | Code mới |
 |---|---|---|
-| Mở trang là thấy form luôn | [App.jsx:45](src/App.jsx#L45) | `useState(true)` |
-| Đăng xong tự đóng form | trong `xuLyDangBai`, sau [App.jsx:215](src/App.jsx#L215) | thêm `setHienKhungDangBai(false);` |
+| Mở trang là thấy form luôn | [App.jsx:47](src/App.jsx#L47) | `useState(true)` |
+| Đăng xong tự đóng form | trong `xuLyDangBai`, sau [App.jsx:218](src/App.jsx#L218) | thêm `setHienKhungDangBai(false);` |
 | Rút gọn ở 50 ký tự | [PostCard.jsx:15](src/components/PostCard.jsx#L15) | `const SO_KY_TU_RUT_GON = 50;` |
-| Bỏ ngoại lệ "đang tìm kiếm" (đúng như bài thầy) | [PostCard.jsx:60](src/components/PostCard.jsx#L60), [PostCard.jsx:193](src/components/PostCard.jsx#L193) | `hienDayDu = moRong \|\| !laBaiDai`; `{laBaiDai && (` |
+| Bỏ ngoại lệ "đang tìm kiếm" (đúng như bài thầy) | [PostCard.jsx:61](src/components/PostCard.jsx#L61), [PostCard.jsx:194](src/components/PostCard.jsx#L194) | `hienDayDu = moRong \|\| !laBaiDai`; `{laBaiDai && (` |
 | Thêm chủ đề "Giải trí" | [xuLyBaiViet.js:58](src/tienIch/xuLyBaiViet.js#L58) | thêm `"Giải trí"` vào mảng: cả ô lọc lẫn ô đăng bài tự có (vì đều `map` từ mảng này) |
-| Dùng checkbox "Chỉ xem bài đã thích" như bài thầy | thêm state ở [App.jsx:46](src/App.jsx#L46), lọc ở [App.jsx:76](src/App.jsx#L76) | `const [chiXemDaThich, setChiXemDaThich] = useState(false);` rồi `.filter(bv => !chiXemDaThich \|\| bv.daThich)`; truyền `checked` + `onChange={e => setChiXemDaThich(e.target.checked)}` xuống NewsFeed |
+| Dùng checkbox "Chỉ xem bài đã thích" như bài thầy | thêm state ở [App.jsx:48](src/App.jsx#L48), lọc ở [App.jsx:79](src/App.jsx#L79) | `const [chiXemDaThich, setChiXemDaThich] = useState(false);` rồi `.filter(bv => !chiXemDaThich \|\| bv.daThich)`; truyền `checked` + `onChange={e => setChiXemDaThich(e.target.checked)}` xuống NewsFeed |
 | Thông báo bảng tin trống viết bằng `? :` thay vì `if` | [NewsFeed.jsx:97-103](src/components/NewsFeed.jsx#L97-L103) | `{posts.length === 0 ? <p className="empty-feed">...</p> : posts.map(...)}` |
 | Validation: bài phải có ít nhất 10 ký tự | sau [KhungDangBai.jsx:47](src/components/KhungDangBai.jsx#L47) | `if (noiDungGon.length < 10) { setLoi("⚠️ Bài viết cần ít nhất 10 ký tự."); return; }` |
 
@@ -969,13 +976,13 @@ Vì việc lọc diễn ra ở `App` ([App.jsx:76](src/App.jsx#L76)) trên **to�
 
 | Chức năng | Dữ liệu lưu ở đâu | Hàm đổi dữ liệu (App) | Component hiển thị / bấm | Hàm tiện ích |
 |---|---|---|---|---|
-| 😆 Cảm xúc | Trong mỗi bài: `likes`, `daThich`, `camXuc` | `handleLike` [App.jsx:137](src/App.jsx#L137), `xuLyCamXuc` [App.jsx:146](src/App.jsx#L146) | `NutCamXuc` [NutCamXuc.jsx:11](src/components/NutCamXuc.jsx#L11) | [camXuc.js](src/tienIch/camXuc.js#L11) |
-| 🖼️ Ảnh | Trong mỗi bài: `anh` (tên tệp hoặc chuỗi data URL) | `xuLyDangBai` [App.jsx:187](src/App.jsx#L187) | `KhungDangBai` (chọn), `PostCard` (hiện), `XemAnhLon` (phóng to) | [anh.js](src/tienIch/anh.js#L7) |
-| 🔖 Lưu bài | Trong mỗi bài: `daLuu` | `xuLyLuuBai` [App.jsx:157](src/App.jsx#L157) | Nút trong `PostCard` [PostCard.jsx:244-252](src/components/PostCard.jsx#L244-L252), menu `LeftSidebar` | `locTheoBoLoc` [xuLyBaiViet.js:46-48](src/tienIch/xuLyBaiViet.js#L46-L48) |
-| 👥 Theo dõi | **State riêng** ở App: mảng `dangTheoDoi` [App.jsx:34](src/App.jsx#L34) | `xuLyTheoDoi` [App.jsx:164](src/App.jsx#L164) | `NutTheoDoi` trong `TrangThanhVien`, `TrangCaNhan` | `locTheoBoLoc` [xuLyBaiViet.js:49-52](src/tienIch/xuLyBaiViet.js#L49-L52) |
-| 💬 Trả lời, thích bình luận | Trong mỗi bình luận: `luotThich`, `daThich`, `traLoi` (mảng) | `xuLyBinhLuan` [App.jsx:239](src/App.jsx#L239), `xuLyThichBinhLuan` [App.jsx:268](src/App.jsx#L268) | `KhungBinhLuan` → `BinhLuan` → `ONhapBinhLuan` | [binhLuan.js](src/tienIch/binhLuan.js#L11) |
+| 😆 Cảm xúc | Trong mỗi bài: `likes`, `daThich`, `camXuc` | `handleLike` [App.jsx:140](src/App.jsx#L140), `xuLyCamXuc` [App.jsx:149](src/App.jsx#L149) | `NutCamXuc` [NutCamXuc.jsx:11](src/components/NutCamXuc.jsx#L11) | [camXuc.js](src/tienIch/camXuc.js#L11) |
+| 🖼️ Ảnh | Trong mỗi bài: `anh` (tên tệp hoặc chuỗi data URL) | `xuLyDangBai` [App.jsx:190](src/App.jsx#L190) | `KhungDangBai` (chọn), `PostCard` (hiện), `XemAnhLon` (phóng to) | [anh.js](src/tienIch/anh.js#L7) |
+| 🔖 Lưu bài | Trong mỗi bài: `daLuu` | `xuLyLuuBai` [App.jsx:160](src/App.jsx#L160) | Nút trong `PostCard` [PostCard.jsx:245-253](src/components/PostCard.jsx#L245-L253), menu `LeftSidebar` | `locTheoBoLoc` [xuLyBaiViet.js:46-48](src/tienIch/xuLyBaiViet.js#L46-L48) |
+| 👥 Theo dõi | **State riêng** ở App: mảng `dangTheoDoi` [App.jsx:36](src/App.jsx#L36) | `xuLyTheoDoi` [App.jsx:167](src/App.jsx#L167) | `NutTheoDoi` trong `TrangThanhVien`, `TrangCaNhan` | `locTheoBoLoc` [xuLyBaiViet.js:49-52](src/tienIch/xuLyBaiViet.js#L49-L52) |
+| 💬 Trả lời, thích bình luận | Trong mỗi bình luận: `luotThich`, `daThich`, `traLoi` (mảng) | `xuLyBinhLuan` [App.jsx:251](src/App.jsx#L251), `xuLyThichBinhLuan` [App.jsx:280](src/App.jsx#L280) | `KhungBinhLuan` → `BinhLuan` → `ONhapBinhLuan` | [binhLuan.js](src/tienIch/binhLuan.js#L11) |
 
-**Vì sao "đã lưu" nằm trong bài, còn "đang theo dõi" là state riêng?** "Đã lưu" là thông tin **của một bài**, nên gắn vào bài: từ Buổi 9 là mảng `nguoiLuu` (những ai đã lưu). "Đang theo dõi" là thông tin **về người**, không thuộc bài nào; một người có thể chưa có bài viết nào. Vì vậy nó là state riêng `theoDoiCua`, mỗi tài khoản một mảng, ví dụ `{ hoangngoc: ["minhanh", "quocbao"] }`, cũng được lưu localStorage bằng `useLuuTru` ([App.jsx:34](src/App.jsx#L34)).
+**Vì sao "đã lưu" nằm trong bài, còn "đang theo dõi" là state riêng?** "Đã lưu" là thông tin **của một bài**, nên gắn vào bài: từ Buổi 9 là mảng `nguoiLuu` (những ai đã lưu). "Đang theo dõi" là thông tin **về người**, không thuộc bài nào; một người có thể chưa có bài viết nào. Vì vậy nó là state riêng `theoDoiCua`, mỗi tài khoản một mảng, ví dụ `{ hoangngoc: ["minhanh", "quocbao"] }`, cũng được lưu localStorage bằng `useLuuTru` ([App.jsx:36](src/App.jsx#L36)).
 
 Mẫu dữ liệu mới trong [posts.js](src/data/posts.js#L7):
 ```js
@@ -1002,14 +1009,14 @@ Các trường mới đều **không bắt buộc**: bài cũ trong localStorage
 2. Điện thoại không có "rê chuột": `onTouchStart` ([NutCamXuc.jsx:79-88](src/components/NutCamXuc.jsx#L79-L88)) **nhấn giữ** 0,45 giây thì mở thanh. Ref `vuaNhanGiu` để bỏ qua cú click khi nhả tay ([dòng 37-43](src/components/NutCamXuc.jsx#L37-L43)).
 3. Thanh chỉ hiện khi `moThanh` đúng: `{moThanh && ...}` ([NutCamXuc.jsx:55](src/components/NutCamXuc.jsx#L55)), các nút tạo bằng `CAC_CAM_XUC.map` ([dòng 57](src/components/NutCamXuc.jsx#L57)).
 4. Bấm 😆 → `chonCamXuc("haha")` → `khiChonCamXuc("haha")` ([NutCamXuc.jsx:32](src/components/NutCamXuc.jsx#L32)) **báo lên cha**.
-5. `PostCard` đã truyền `khiChonCamXuc={(loai) => onCamXuc(post.id, loai)}` ([PostCard.jsx:255-260](src/components/PostCard.jsx#L255-L260)): gắn thêm `post.id` rồi báo tiếp lên `App`.
-6. `App.xuLyCamXuc` ([App.jsx:146-154](src/App.jsx#L146-L154)) lấy cảm xúc cũ của mình (`loaiCu`), chọn lại đúng loại đó thì truyền `null`, khác thì truyền loại mới ([dòng 152](src/App.jsx#L152)). Hàm `doiCamXuc` lo **3 trường hợp**:
+5. `PostCard` đã truyền `khiChonCamXuc={(loai) => onCamXuc(post.id, loai)}` ([PostCard.jsx:256-261](src/components/PostCard.jsx#L256-L261)): gắn thêm `post.id` rồi báo tiếp lên `App`.
+6. `App.xuLyCamXuc` ([App.jsx:149-157](src/App.jsx#L149-L157)) lấy cảm xúc cũ của mình (`loaiCu`), chọn lại đúng loại đó thì truyền `null`, khác thì truyền loại mới ([dòng 155](src/App.jsx#L155)). Hàm `doiCamXuc` lo **3 trường hợp**:
    - Chọn lại đúng cảm xúc đang có → bỏ cảm xúc, `likes - 1` ([camXuc.js:45-49](src/tienIch/camXuc.js#L45-L49)).
    - Đang có cảm xúc khác → loại cũ −1, loại mới +1, tổng `likes` giữ nguyên ([camXuc.js:45-54](src/tienIch/camXuc.js#L45-L54)).
    - Chưa có → thêm cảm xúc, `likes + 1` ([camXuc.js:50-54](src/tienIch/camXuc.js#L50-L54)).
-7. `posts` đổi → React vẽ lại → nút hiện "😆 Haha" ([NutCamXuc.jsx:91](src/components/NutCamXuc.jsx#L91)), dòng tóm tắt hiện "😆 Bạn và 3 người khác" ([PostCard.jsx:230](src/components/PostCard.jsx#L230), câu chữ do `moTaCamXuc` ở [camXuc.js:26-32](src/tienIch/camXuc.js#L26-L32) tạo ra).
+7. `posts` đổi → React vẽ lại → nút hiện "😆 Haha" ([NutCamXuc.jsx:91](src/components/NutCamXuc.jsx#L91)), dòng tóm tắt hiện "😆 Bạn và 3 người khác" ([PostCard.jsx:231](src/components/PostCard.jsx#L231), câu chữ do `moTaCamXuc` ở [camXuc.js:26-32](src/tienIch/camXuc.js#L26-L32) tạo ra).
 
-**Bấm thẳng nút Thích** (không chọn cảm xúc) vẫn chạy `handleLike` ([App.jsx:137-143](src/App.jsx#L137-L143)): `doiCamXuc(post, toi, daThich ? null : "thich")` ([dòng 141](src/App.jsx#L141)). Vì vậy câu hỏi buổi 5 và bài 5 buổi 7 vẫn đúng.
+**Bấm thẳng nút Thích** (không chọn cảm xúc) vẫn chạy `handleLike` ([App.jsx:140-146](src/App.jsx#L140-L146)): `doiCamXuc(post, toi, daThich ? null : "thich")` ([dòng 144](src/App.jsx#L144)). Vì vậy câu hỏi buổi 5 và bài 5 buổi 7 vẫn đúng.
 
 **Kỹ thuật dùng:**
 | Kỹ thuật | Ở đâu |
@@ -1019,7 +1026,7 @@ Các trường mới đều **không bắt buộc**: bài cũ trong localStorage
 | Tái sử dụng custom hook `useBamRaNgoai`: bấm ra ngoài thì đóng thanh | [NutCamXuc.jsx:21](src/components/NutCamXuc.jsx#L21) |
 | `useEffect` cleanup: gỡ component thì hủy hẹn giờ | [NutCamXuc.jsx:24](src/components/NutCamXuc.jsx#L24) |
 | Callback báo lên cha: `khiBamThich`, `khiChonCamXuc` | [NutCamXuc.jsx:32](src/components/NutCamXuc.jsx#L32), [dòng 42](src/components/NutCamXuc.jsx#L42) |
-| Cập nhật bất biến có điều kiện (3 nhánh `if`) | [App.jsx:146-154](src/App.jsx#L146-L154) |
+| Cập nhật bất biến có điều kiện (3 nhánh `if`) | [App.jsx:149-157](src/App.jsx#L149-L157) |
 | Thuộc tính `data-cam-xuc` để CSS tô màu theo cảm xúc | [NutCamXuc.jsx:76](src/components/NutCamXuc.jsx#L76) |
 
 ### 8.2. 🖼️ Đăng ảnh kèm bài viết
@@ -1032,30 +1039,30 @@ Các trường mới đều **không bắt buộc**: bài cũ trong localStorage
 3. `thuNhoAnh` ([anh.js:16-45](src/tienIch/anh.js#L16-L45)) làm 3 bước: `FileReader` đọc tệp → `Image` tải ảnh → vẽ lại lên `canvas` với cạnh dài nhất 900px → xuất JPEG. Ảnh 2400×1600 nặng vài MB còn khoảng 10–100 KB. **Lý do:** localStorage chỉ chứa được khoảng 5 MB cho cả trang.
 4. Có ảnh thì hiện xem trước + nút ✕ bỏ ảnh: `{anh && ...}` ([KhungDangBai.jsx:117-124](src/components/KhungDangBai.jsx#L117-L124)).
 5. Validation mới: **có chữ HOẶC có ảnh** là đăng được ([KhungDangBai.jsx:36](src/components/KhungDangBai.jsx#L36)).
-6. Đăng → `khiDangBai(noiDungGon, chuDe, anh, viTri)` ([dòng 49](src/components/KhungDangBai.jsx#L49)) → `App.xuLyDangBai` lưu vào bài: `anh,` ([App.jsx:207](src/App.jsx#L207)).
-7. `PostCard` hiện ảnh nếu có: `{post.anh && ...}` ([PostCard.jsx:219-223](src/components/PostCard.jsx#L219-L223)). `layDuongDanAnh` ([anh.js:7-9](src/tienIch/anh.js#L7-L9)) phân biệt ảnh mẫu (tên tệp) và ảnh tải lên (chuỗi `data:`).
-8. Bấm ảnh → `setXemAnhLon(true)` → `{xemAnhLon && <XemAnhLon />}` ([PostCard.jsx:224](src/components/PostCard.jsx#L224)). `XemAnhLon` ([XemAnhLon.jsx:7-27](src/components/XemAnhLon.jsx#L7-L27)) phủ tối màn hình:
+6. Đăng → `khiDangBai(noiDungGon, chuDe, anh, viTri)` ([dòng 49](src/components/KhungDangBai.jsx#L49)) → `App.xuLyDangBai` lưu vào bài: `anh,` ([App.jsx:210](src/App.jsx#L210)).
+7. `PostCard` hiện ảnh nếu có: `{post.anh && ...}` ([PostCard.jsx:220-224](src/components/PostCard.jsx#L220-L224)). `layDuongDanAnh` ([anh.js:7-9](src/tienIch/anh.js#L7-L9)) phân biệt ảnh mẫu (tên tệp) và ảnh tải lên (chuỗi `data:`).
+8. Bấm ảnh → `setXemAnhLon(true)` → `{xemAnhLon && <XemAnhLon />}` ([PostCard.jsx:225](src/components/PostCard.jsx#L225)). `XemAnhLon` ([XemAnhLon.jsx:7-27](src/components/XemAnhLon.jsx#L7-L27)) phủ tối màn hình:
    - `useEffect` lắng nghe phím **Esc** trên cả trang, có cleanup ([dòng 9-15](src/components/XemAnhLon.jsx#L9-L15)).
    - Bấm vùng tối thì đóng; bấm vào ảnh thì **không** đóng nhờ `stopPropagation()` ([dòng 23](src/components/XemAnhLon.jsx#L23)): chặn sự kiện click lan ra thẻ cha.
 
 ### 8.3. 🔖 Lưu bài viết
 
-1. Nút ở [PostCard.jsx:244-252](src/components/PostCard.jsx#L244-L252): chữ đổi theo `post.daLuu` (`? :`), bấm thì `onLuuBai(post.id)`.
-2. `App.xuLyLuuBai` ([App.jsx:157-161](src/App.jsx#L157-L161)): `{ ...post, daLuu: !post.daLuu }`, cùng kiểu bật/tắt như `handleLike`.
+1. Nút ở [PostCard.jsx:245-253](src/components/PostCard.jsx#L245-L253): chữ đổi theo `post.daLuu` (`? :`), bấm thì `onLuuBai(post.id)`.
+2. `App.xuLyLuuBai` ([App.jsx:160-164](src/App.jsx#L160-L164)): `{ ...post, daLuu: !post.daLuu }`, cùng kiểu bật/tắt như `handleLike`.
 3. Xem bài đã lưu, 2 cách:
    - Nút lọc "🔖 Đã lưu" (thêm 1 dòng vào mảng [xuLyBaiViet.js:18](src/tienIch/xuLyBaiViet.js#L18), lọc ở [xuLyBaiViet.js:46-48](src/tienIch/xuLyBaiViet.js#L46-L48)).
-   - Menu trái "🔖 Đã lưu" ([LeftSidebar.jsx:68-73](src/components/LeftSidebar.jsx#L68-L73)) gọi `moBaiDaLuu` ([App.jsx:330-337](src/App.jsx#L330-L337)): về bảng tin, bỏ tìm kiếm và chủ đề, rồi `setBoLoc("daLuu")`.
-4. Menu trái biết đang ở mục "Đã lưu" nhờ `boLoc` App truyền xuống ([App.jsx:421](src/App.jsx#L421)): `dangXemBaiDaLuu` là dữ liệu dẫn xuất ([LeftSidebar.jsx:17](src/components/LeftSidebar.jsx#L17)).
+   - Menu trái "🔖 Đã lưu" ([LeftSidebar.jsx:76-81](src/components/LeftSidebar.jsx#L76-L81)) gọi `moBaiDaLuu` ([App.jsx:347-354](src/App.jsx#L347-L354)): về bảng tin, bỏ tìm kiếm và chủ đề, rồi `setBoLoc("daLuu")`.
+4. Menu trái biết đang ở mục "Đã lưu" nhờ `boLoc` App truyền xuống ([App.jsx:440](src/App.jsx#L440)): `dangXemBaiDaLuu` là dữ liệu dẫn xuất ([LeftSidebar.jsx:17](src/components/LeftSidebar.jsx#L17)).
 
 ### 8.4. 👥 Theo dõi thành viên
 
-1. **State:** `dangTheoDoi` ở App, lưu localStorage ([App.jsx:34](src/App.jsx#L34)).
-2. **Đổi state:** `xuLyTheoDoi` ([App.jsx:164-169](src/App.jsx#L164-L169)). Đang có trong mảng thì `filter` bỏ ra; chưa có thì `[...prev, tenDangNhap]` thêm vào **mảng mới**.
+1. **State:** `dangTheoDoi` ở App, lưu localStorage ([App.jsx:36](src/App.jsx#L36)).
+2. **Đổi state:** `xuLyTheoDoi` ([App.jsx:167-172](src/App.jsx#L167-L172)). Đang có trong mảng thì `filter` bỏ ra; chưa có thì `[...prev, tenDangNhap]` thêm vào **mảng mới**.
 3. **Nút dùng lại ở 2 nơi:** `NutTheoDoi` ([NutTheoDoi.jsx:6-18](src/components/NutTheoDoi.jsx#L6-L18)) **không có state**, chỉ nhận `dangTheoDoi` (true/false) và `khiBam` qua props.
    - Trang Thành viên: [TrangThanhVien.jsx:54-68](src/components/TrangThanhVien.jsx#L54-L68). `dangTheoDoi.includes(...)` trả về true/false. Không hiện nút ở thẻ của chính mình.
    - Trang cá nhân: [TrangCaNhan.jsx:92-94](src/components/TrangCaNhan.jsx#L92-L94). Trang của mình thì thay bằng ô thống kê "Đang theo dõi" ([dòng 109-114](src/components/TrangCaNhan.jsx#L109-L114)).
-4. **Truyền xuống:** [App.jsx:510-511](src/App.jsx#L510-L511) (Thành viên), [App.jsx:523-524](src/App.jsx#L523-L524) (Trang cá nhân).
-5. **Lọc bảng tin "👥 Đang theo dõi":** `locTheoBoLoc` nhận thêm tham số `dangTheoDoi` ([xuLyBaiViet.js:39](src/tienIch/xuLyBaiViet.js#L39)), giữ bài có `username` nằm trong mảng ([dòng 49-52](src/tienIch/xuLyBaiViet.js#L49-L52)). App truyền vào ở [App.jsx:76](src/App.jsx#L76).
+4. **Truyền xuống:** [App.jsx:529-530](src/App.jsx#L529-L530) (Thành viên), [App.jsx:542-543](src/App.jsx#L542-L543) (Trang cá nhân).
+5. **Lọc bảng tin "👥 Đang theo dõi":** `locTheoBoLoc` nhận thêm tham số `dangTheoDoi` ([xuLyBaiViet.js:39](src/tienIch/xuLyBaiViet.js#L39)), giữ bài có `username` nằm trong mảng ([dòng 49-52](src/tienIch/xuLyBaiViet.js#L49-L52)). App truyền vào ở [App.jsx:79](src/App.jsx#L79).
 6. **Lưu ý HTML:** thẻ thành viên là một `<button>`, mà HTML **không cho đặt button trong button**. Vì vậy nút Theo dõi nằm cạnh (anh em) chứ không nằm trong, rồi CSS đặt nó đè lên đáy thẻ.
 
 **Đây là Lifting State Up:** `TrangThanhVien`, `TrangCaNhan` và `NewsFeed` (bộ lọc) đều cần `dangTheoDoi`, nên state phải nằm ở cha chung `App`. Theo dõi ở trang Thành viên thì vào bảng tin lọc thấy ngay.
@@ -1078,15 +1085,15 @@ PostCard
 3. Đúng bình luận đang trả lời thì hiện ô nhập ngay bên dưới: `{dangTraLoi?.idCha === binhLuan.id && <ONhapBinhLuan .../>}` ([KhungBinhLuan.jsx:44-53](src/components/KhungBinhLuan.jsx#L44-L53)). Ô điền sẵn `"@minhanh "` và tự đưa con trỏ vào.
    - Ô nhận `chuBanDau` bằng **lazy initializer** `useState(() => chuBanDau)` ([ONhapBinhLuan.jsx:11](src/components/ONhapBinhLuan.jsx#L11)).
    - `key={dangTraLoi.tenDangNhap}` ([dòng 46](src/components/KhungBinhLuan.jsx#L46)): đổi người được trả lời thì **key đổi**, React tạo ô mới với chữ @ mới (mẹo dùng key để reset state).
-4. Gửi → `guiTraLoi` → `khiGuiBinhLuan(noiDung, idCha)` ([KhungBinhLuan.jsx:22-25](src/components/KhungBinhLuan.jsx#L22-L25)) → `PostCard` gắn `post.id` ([PostCard.jsx:268](src/components/PostCard.jsx#L268)) → `App.xuLyBinhLuan(idBaiViet, noiDung, idBinhLuanCha)` ([App.jsx:239-265](src/App.jsx#L239-L265)):
-   - `idBinhLuanCha === null` → bình luận mới, thêm vào cuối mảng ([dòng 253-255](src/App.jsx#L253-L255)).
-   - Có id cha → dùng `doiBinhLuan` tìm bình luận cha, tạo **mảng `traLoi` mới** có thêm câu trả lời ([dòng 257-263](src/App.jsx#L257-L263)).
+4. Gửi → `guiTraLoi` → `khiGuiBinhLuan(noiDung, idCha)` ([KhungBinhLuan.jsx:22-25](src/components/KhungBinhLuan.jsx#L22-L25)) → `PostCard` gắn `post.id` ([PostCard.jsx:269](src/components/PostCard.jsx#L269)) → `App.xuLyBinhLuan(idBaiViet, noiDung, idBinhLuanCha)` ([App.jsx:251-277](src/App.jsx#L251-L277)):
+   - `idBinhLuanCha === null` → bình luận mới, thêm vào cuối mảng ([dòng 256-258](src/App.jsx#L256-L258)).
+   - Có id cha → dùng `doiBinhLuan` tìm bình luận cha, tạo **mảng `traLoi` mới** có thêm câu trả lời ([dòng 260-266](src/App.jsx#L260-L266)).
 
-**Thích bình luận:** nút "Thích" ([BinhLuan.jsx:32-38](src/components/BinhLuan.jsx#L32-L38)) → `khiThich(binhLuan.id)` → [PostCard.jsx:269](src/components/PostCard.jsx#L269) → `App.xuLyThichBinhLuan` ([App.jsx:268-284](src/App.jsx#L268-L284)) đảo `daThich`, cộng/trừ `luotThich`. Có lượt thích thì hiện huy hiệu "❤️ 2" ([BinhLuan.jsx:26](src/components/BinhLuan.jsx#L26)).
+**Thích bình luận:** nút "Thích" ([BinhLuan.jsx:32-38](src/components/BinhLuan.jsx#L32-L38)) → `khiThich(binhLuan.id)` → [PostCard.jsx:270](src/components/PostCard.jsx#L270) → `App.xuLyThichBinhLuan` ([App.jsx:280-296](src/App.jsx#L280-L296)) đảo `daThich`, cộng/trừ `luotThich`. Có lượt thích thì hiện huy hiệu "❤️ 2" ([BinhLuan.jsx:26](src/components/BinhLuan.jsx#L26)).
 
 **Hàm đệ quy `doiBinhLuan`** ([binhLuan.js:11-21](src/tienIch/binhLuan.js#L11-L21)): bình luận cần sửa có thể nằm ở ngoài cùng **hoặc** trong `traLoi` của bình luận khác. Hàm `map` qua từng bình luận: đúng id thì thay bằng `hamDoi(cu)`; có `traLoi` thì **tự gọi lại chính nó** cho mảng `traLoi`; còn lại giữ nguyên. Kết quả luôn là **mảng mới** (bất biến). Nhờ vậy cả thích bình luận gốc lẫn thích câu trả lời đều dùng chung một hàm.
 
-**Đếm bình luận** tính cả câu trả lời: `demBinhLuan` dùng `reduce` ([binhLuan.js:23-28](src/tienIch/binhLuan.js#L23-L28)), được dùng ở [PostCard.jsx:50](src/components/PostCard.jsx#L50), sắp xếp [xuLyBaiViet.js:32](src/tienIch/xuLyBaiViet.js#L32), trang cá nhân [TrangCaNhan.jsx:68](src/components/TrangCaNhan.jsx#L68).
+**Đếm bình luận** tính cả câu trả lời: `demBinhLuan` dùng `reduce` ([binhLuan.js:23-28](src/tienIch/binhLuan.js#L23-L28)), được dùng ở [PostCard.jsx:51](src/components/PostCard.jsx#L51), sắp xếp [xuLyBaiViet.js:32](src/tienIch/xuLyBaiViet.js#L32), trang cá nhân [TrangCaNhan.jsx:68](src/components/TrangCaNhan.jsx#L68).
 
 **Component tự gọi lại chính nó:** `BinhLuan` vẽ các câu trả lời bằng chính `<BinhLuan laTraLoi />` ([BinhLuan.jsx:46-60](src/components/BinhLuan.jsx#L46-L60)). Có điều kiện `!laTraLoi` để câu trả lời không vẽ tiếp tầng nữa. `children` ([dòng 62](src/components/BinhLuan.jsx#L62)) là chỗ `KhungBinhLuan` nhét ô trả lời vào.
 
@@ -1119,12 +1126,12 @@ Danh sách thành viên ở `thanhVien.js` là dữ liệu cố định, không 
 |---|---|---|
 | Thêm cảm xúc 🥰 "Thương thương" | sau [camXuc.js:17](src/tienIch/camXuc.js#L17) | thêm `{ loai: "thuongThuong", bieuTuong: "🥰", nhan: "Thương thương" },`: thanh cảm xúc tự có thêm nút (vì `map`) |
 | Thanh cảm xúc mở nhanh hơn | [NutCamXuc.jsx:52](src/components/NutCamXuc.jsx#L52) | `henDoi(true, 400)` → `henDoi(true, 150)` |
-| Đổi cảm xúc thì **không** cho, phải bỏ rồi chọn lại | trong `xuLyCamXuc`, trước [App.jsx:152](src/App.jsx#L152) | thêm `if (loaiCu && loaiCu !== loai) return post;` (đang có cảm xúc khác thì giữ nguyên) |
+| Đổi cảm xúc thì **không** cho, phải bỏ rồi chọn lại | trong `xuLyCamXuc`, trước [App.jsx:155](src/App.jsx#L155) | thêm `if (loaiCu && loaiCu !== loai) return post;` (đang có cảm xúc khác thì giữ nguyên) |
 | Ảnh nhỏ hơn nữa (cạnh dài 600px) | [KhungDangBai.jsx:73](src/components/KhungDangBai.jsx#L73) | `await thuNhoAnh(tepAnh, 600)` |
 | Bắt buộc có chữ, ảnh chỉ là thêm | [KhungDangBai.jsx:36](src/components/KhungDangBai.jsx#L36) | `const coTheDang = noiDungGon !== "";` |
-| Bấm ảnh **không** phóng to | xóa [PostCard.jsx:224](src/components/PostCard.jsx#L224) và `onClick` ở [PostCard.jsx:220](src/components/PostCard.jsx#L220) | |
-| Lưu bài xong tự chuyển sang mục Đã lưu | trong `xuLyLuuBai` [App.jsx:157-161](src/App.jsx#L157-L161) | thêm `setBoLoc("daLuu");` |
-| Theo dõi tối đa 3 người | đầu hàm `xuLyTheoDoi`, trước [App.jsx:165](src/App.jsx#L165) | `if (!dangTheoDoi.includes(tenDangNhap) && dangTheoDoi.length >= 3) { alert("Chỉ theo dõi tối đa 3 người"); return; }` |
+| Bấm ảnh **không** phóng to | xóa [PostCard.jsx:225](src/components/PostCard.jsx#L225) và `onClick` ở [PostCard.jsx:221](src/components/PostCard.jsx#L221) | |
+| Lưu bài xong tự chuyển sang mục Đã lưu | trong `xuLyLuuBai` [App.jsx:160-164](src/App.jsx#L160-L164) | thêm `setBoLoc("daLuu");` |
+| Theo dõi tối đa 3 người | đầu hàm `xuLyTheoDoi`, trước [App.jsx:168](src/App.jsx#L168) | `if (!dangTheoDoi.includes(tenDangNhap) && dangTheoDoi.length >= 3) { alert("Chỉ theo dõi tối đa 3 người"); return; }` |
 | Cho trả lời lồng nhiều tầng | [BinhLuan.jsx:46](src/components/BinhLuan.jsx#L46) và [KhungBinhLuan.jsx:40](src/components/KhungBinhLuan.jsx#L40) | bỏ `!laTraLoi &&`; trả lời gắn vào chính bình luận được bấm: `batDauTraLoi(blDuocBam, blDuocBam.id)` (phải đưa ô trả lời vào trong `BinhLuan`) |
 | Bình luận chỉ đếm bình luận gốc | [binhLuan.js:25](src/tienIch/binhLuan.js#L25) | `(tong, binhLuan) => tong + 1` (hoặc `return baiViet.binhLuan.length`) |
 
@@ -1139,19 +1146,19 @@ Bài của thầy đưa một `App.jsx` mẫu để **tham chiếu**, và ghi: *
 | Tên trong bài của thầy | Tên trong dự án | Ở đâu |
 |---|---|---|
 | `src/services/postService.js`, `getPosts`, `sendPost` | **giữ nguyên tên** | [postService.js:58](src/services/postService.js#L58), [postService.js:67](src/services/postService.js#L67) |
-| `loading`, `error` | `dangTaiApi`, `loiTaiApi` | [App.jsx:48-49](src/App.jsx#L48-L49) |
-| `sending`, `sendError` | `dangGuiBai`, `loiGuiBai` | [App.jsx:51-52](src/App.jsx#L51-L52) |
-| `controller` (AbortController) | `boHuy` | [App.jsx:111](src/App.jsx#L111) |
-| `loadPosts` | `taiBaiViet` | [App.jsx:112](src/App.jsx#L112) |
-| `handleAddPost`, `onAddPost`, `CreatePostForm` | `xuLyDangBai`, `khiDangBai`, `KhungDangBai` | [App.jsx:187](src/App.jsx#L187), [KhungDangBai.jsx:21](src/components/KhungDangBai.jsx#L21) |
+| `loading`, `error` | `dangTaiApi`, `loiTaiApi` | [App.jsx:50-51](src/App.jsx#L50-L51) |
+| `sending`, `sendError` | `dangGuiBai`, `loiGuiBai` | [App.jsx:53-54](src/App.jsx#L53-L54) |
+| `controller` (AbortController) | `boHuy` | [App.jsx:114](src/App.jsx#L114) |
+| `loadPosts` | `taiBaiViet` | [App.jsx:115](src/App.jsx#L115) |
+| `handleAddPost`, `onAddPost`, `CreatePostForm` | `xuLyDangBai`, `khiDangBai`, `KhungDangBai` | [App.jsx:190](src/App.jsx#L190), [KhungDangBai.jsx:21](src/components/KhungDangBai.jsx#L21) |
 | `topic`, `liked`, `comments` | `chuDe`, `daThich`, `binhLuan` | [postService.js:36-41](src/services/postService.js#L36-L41) |
-| `setPosts(current => [...current, ...apiPosts])` | `setPosts(cu => ghepBaiApi(cu, baiApi))` (nối vào sau **và** bỏ bài trùng id) | [App.jsx:118](src/App.jsx#L118), [postService.js:84-88](src/services/postService.js#L84-L88) |
+| `setPosts(current => [...current, ...apiPosts])` | `setPosts(cu => ghepBaiApi(cu, baiApi))` (nối vào sau **và** bỏ bài trùng id) | [App.jsx:121](src/App.jsx#L121), [postService.js:84-88](src/services/postService.js#L84-L88) |
 
 | Yêu cầu | Đã làm |
 |---|---|
 | Bài 1: lớp dịch vụ API | File mới [postService.js](src/services/postService.js#L1): `getPosts` (GET), `sendPost` (POST JSON), hàm ánh xạ |
-| Bài 2: GET khi mở app, Loading / Error | `useEffect` ở [App.jsx:110-127](src/App.jsx#L110-L127), giao diện ở [App.jsx:465-485](src/App.jsx#L465-L485) |
-| Bài 2: POST khi đăng bài, Đang gửi / Lỗi gửi | `xuLyDangBai` là `async` ([App.jsx:187-225](src/App.jsx#L187-L225)), giao diện ở [App.jsx:453-454](src/App.jsx#L453-L454) |
+| Bài 2: GET khi mở app, Loading / Error | `useEffect` ở [App.jsx:113-130](src/App.jsx#L113-L130), giao diện ở [App.jsx:484-504](src/App.jsx#L484-L504) |
+| Bài 2: POST khi đăng bài, Đang gửi / Lỗi gửi | `xuLyDangBai` là `async` ([App.jsx:190-228](src/App.jsx#L190-L228)), giao diện ở [App.jsx:472-473](src/App.jsx#L472-L473) |
 | Bài 3: form `await onAddPost(...)` | [KhungDangBai.jsx:40-57](src/components/KhungDangBai.jsx#L40-L57) |
 | Bài 4: kiểm thử | Đã chạy cả 9 tình huống, đều đúng (xem 9.6) |
 | Nâng cao A, B, C | Đều đã làm (xem 9.7) |
@@ -1190,16 +1197,16 @@ Bài của thầy đưa một `App.jsx` mẫu để **tham chiếu**, và ghi: *
 
 ### 9.3. Bài 2: GET bằng `useEffect` (chạy khi mở app)
 
-Luồng chạy ([App.jsx:110-127](src/App.jsx#L110-L127)):
+Luồng chạy ([App.jsx:113-130](src/App.jsx#L113-L130)):
 
 1. `App` hiện lên lần đầu → React chạy effect (mảng phụ thuộc `[setPosts]` không bao giờ đổi, nên effect **chỉ chạy 1 lần**).
-2. Tạo `boHuy = new AbortController()` ([dòng 111](src/App.jsx#L111)): cái "công tắc" để hủy request.
-3. `setDangTaiApi(true)`, `setLoiTaiApi("")` → giao diện hiện "⏳ Đang tải bài viết từ API..." ([App.jsx:466-467](src/App.jsx#L466-L467)).
-4. `await getPosts(boHuy.signal)` ([dòng 116](src/App.jsx#L116)): chờ server.
-5. **Thành công:** `setPosts(cu => ghepBaiApi(cu, baiApi))` ([dòng 118](src/App.jsx#L118)): **nối thêm** vào danh sách cũ, không thay thế. Đây là **functional update**: lấy `cu` (danh sách mới nhất) để tính danh sách mới.
-6. **Thất bại:** `catch` → `setLoiTaiApi(loi.message)` ([dòng 120](src/App.jsx#L120)) → hiện "⚠️ ... Đang dùng dữ liệu mẫu." ([App.jsx:483-485](src/App.jsx#L483-L485)). Bài mẫu vẫn còn nguyên vì mình chưa hề xóa chúng.
-7. `finally` ([dòng 121-122](src/App.jsx#L121-L122)): **dù thành công hay lỗi** cũng tắt Loading.
-8. **Cleanup** `return () => boHuy.abort()` ([dòng 126](src/App.jsx#L126)): nếu `App` bị gỡ trước khi server trả lời thì hủy request, để không gọi `setState` vào một component đã mất.
+2. Tạo `boHuy = new AbortController()` ([dòng 114](src/App.jsx#L114)): cái "công tắc" để hủy request.
+3. `setDangTaiApi(true)`, `setLoiTaiApi("")` → giao diện hiện "⏳ Đang tải bài viết từ API..." ([App.jsx:485-486](src/App.jsx#L485-L486)).
+4. `await getPosts(boHuy.signal)` ([dòng 119](src/App.jsx#L119)): chờ server.
+5. **Thành công:** `setPosts(cu => ghepBaiApi(cu, baiApi))` ([dòng 121](src/App.jsx#L121)): **nối thêm** vào danh sách cũ, không thay thế. Đây là **functional update**: lấy `cu` (danh sách mới nhất) để tính danh sách mới.
+6. **Thất bại:** `catch` → `setLoiTaiApi(loi.message)` ([dòng 123](src/App.jsx#L123)) → hiện "⚠️ ... Đang dùng dữ liệu mẫu." ([App.jsx:502-504](src/App.jsx#L502-L504)). Bài mẫu vẫn còn nguyên vì mình chưa hề xóa chúng.
+7. `finally` ([dòng 124-125](src/App.jsx#L124-L125)): **dù thành công hay lỗi** cũng tắt Loading.
+8. **Cleanup** `return () => boHuy.abort()` ([dòng 129](src/App.jsx#L129)): nếu `App` bị gỡ trước khi server trả lời thì hủy request, để không gọi `setState` vào một component đã mất.
 
 > ⚠️ **Vì sao tab Network thấy 2 lần GET?** Ở chế độ phát triển (`npm run dev`), `StrictMode` ([main.jsx:7](src/main.jsx#L7)) cố ý chạy effect → cleanup → effect lại một lần để phát hiện lỗi. Lần đầu bị `abort()` nên bị bỏ qua (`AbortError`, không báo lỗi). Bản build (GitHub Pages) chỉ GET 1 lần. Nhờ `ghepBaiApi` bỏ bài trùng id, dù có chạy 2 lần cũng không bị nhân đôi bài.
 
@@ -1212,11 +1219,11 @@ Luồng chạy từ con lên cha:
 1. Bấm "📤 Đăng bài" → `xuLyDang` trong `KhungDangBai` ([KhungDangBai.jsx:40](src/components/KhungDangBai.jsx#L40)).
 2. Validation Buổi 6 vẫn chạy trước: ô trống thì báo lỗi và dừng ([KhungDangBai.jsx:44-47](src/components/KhungDangBai.jsx#L44-L47)).
 3. `await khiDangBai(noiDungGon, chuDe, anh, viTri)` ([KhungDangBai.jsx:49](src/components/KhungDangBai.jsx#L49)): gọi callback của cha **và chờ** kết quả.
-4. Trong `App`, `xuLyDangBai` ([App.jsx:187](src/App.jsx#L187)):
-   - `setDangGuiBai(true)` → hiện "⏳ Đang gửi bài viết lên API..." ([App.jsx:453](src/App.jsx#L453)), nút đổi thành "⏳ Đang gửi..." và bị khóa ([KhungDangBai.jsx:189-190](src/components/KhungDangBai.jsx#L189-L190), qua prop `dangGui` ở [App.jsx:456](src/App.jsx#L456)).
-   - `await sendPost(...)` ([App.jsx:191](src/App.jsx#L191)).
-   - **Lỗi:** `catch` → ghi câu lỗi, `return false` ([App.jsx:192-194](src/App.jsx#L192-L194)).
-   - **Thành công:** tạo `baiVietMoi`, thêm vào **đầu** danh sách ([App.jsx:199-215](src/App.jsx#L199-L215)), bỏ bộ lọc, đóng biểu mẫu ([App.jsx:223](src/App.jsx#L223)), `return true` ([App.jsx:224](src/App.jsx#L224)).
+4. Trong `App`, `xuLyDangBai` ([App.jsx:190](src/App.jsx#L190)):
+   - `setDangGuiBai(true)` → hiện "⏳ Đang gửi bài viết lên API..." ([App.jsx:472](src/App.jsx#L472)), nút đổi thành "⏳ Đang gửi..." và bị khóa ([KhungDangBai.jsx:189-190](src/components/KhungDangBai.jsx#L189-L190), qua prop `dangGui` ở [App.jsx:475](src/App.jsx#L475)).
+   - `await sendPost(...)` ([App.jsx:194](src/App.jsx#L194)).
+   - **Lỗi:** `catch` → ghi câu lỗi, `return false` ([App.jsx:195-197](src/App.jsx#L195-L197)).
+   - **Thành công:** tạo `baiVietMoi`, thêm vào **đầu** danh sách ([App.jsx:202-218](src/App.jsx#L202-L218)), bỏ bộ lọc, đóng biểu mẫu ([App.jsx:226](src/App.jsx#L226)), `return true` ([App.jsx:227](src/App.jsx#L227)).
 5. Về lại form: `if (thanhCong)` thì mới xóa trắng chữ và ảnh ([KhungDangBai.jsx:52-57](src/components/KhungDangBai.jsx#L52-L57)).
 
 **Kỹ thuật dùng:** callback từ con lên cha (Props), Lifting State Up (`dangGuiBai` ở `App`, truyền xuống `KhungDangBai` qua prop `dangGui`), `async`/`await`, `try`/`catch`/`finally`, conditional rendering bằng `&&` và `? :`.
@@ -1244,18 +1251,18 @@ Trước Buổi 8, form gọi `khiDangBai(...)` rồi **xóa trắng ngay**. Gi�
 ### 9.7. Bài tập nâng cao
 
 **A. Nút "🔄 Tải lại từ API" có Loading riêng, không trùng id**
-- State riêng `dangTaiLai` ([App.jsx:50](src/App.jsx#L50)), không dùng chung `dangTaiApi`.
-- Hàm `taiLaiTuApi` ([App.jsx:172-183](src/App.jsx#L172-L183)) gọi khi **bấm nút**, nên viết trong hàm xử lý sự kiện, không dùng `useEffect`.
-- Nút đổi chữ "⏳ Đang tải lại..." và bị khóa khi đang tải ([App.jsx:474-481](src/App.jsx#L474-L481)).
+- State riêng `dangTaiLai` ([App.jsx:52](src/App.jsx#L52)), không dùng chung `dangTaiApi`.
+- Hàm `taiLaiTuApi` ([App.jsx:175-186](src/App.jsx#L175-L186)) gọi khi **bấm nút**, nên viết trong hàm xử lý sự kiện, không dùng `useEffect`.
+- Nút đổi chữ "⏳ Đang tải lại..." và bị khóa khi đang tải ([App.jsx:493-500](src/App.jsx#L493-L500)).
 - **Chống trùng:** `ghepBaiApi` ([postService.js:84-88](src/services/postService.js#L84-L88)) gom id đã có vào một `Set`, rồi `filter` chỉ giữ bài API **chưa có**. Bấm 10 lần vẫn chỉ có 5 bài API. F5 cũng không trùng, vì bài API đã lưu trong localStorage có cùng id.
 
 **B. POST lỗi thì giữ nguyên nội dung form**
-- `xuLyDangBai` trả `false` khi lỗi ([App.jsx:194](src/App.jsx#L194)), `true` khi thành công ([App.jsx:224](src/App.jsx#L224)).
+- `xuLyDangBai` trả `false` khi lỗi ([App.jsx:197](src/App.jsx#L197)), `true` khi thành công ([App.jsx:227](src/App.jsx#L227)).
 - Form chỉ xóa khi `thanhCong` ([KhungDangBai.jsx:52-57](src/components/KhungDangBai.jsx#L52-L57)). Lỗi thì chữ và ảnh còn nguyên, có câu "Nội dung vẫn còn trong form, bấm Đăng bài để thử lại."
 
 **C. Đếm bài API và bài cục bộ**
-- Dữ liệu dẫn xuất ([App.jsx:80-81](src/App.jsx#L80-L81)): `posts.filter(laBaiTuApi).length`, không cần state mới. `laBaiTuApi` kiểm tra id có bắt đầu bằng `"api-"` không ([postService.js:20-22](src/services/postService.js#L20-L22)).
-- Conditional rendering ([App.jsx:466-473](src/App.jsx#L466-L473)): đang tải thì hiện Loading, xong thì hiện bộ đếm (`? :`). Chưa có bài API thì ghi "Chưa có bài từ API" thay vì "0 bài từ API" (`? :` lồng bên trong).
+- Dữ liệu dẫn xuất ([App.jsx:83-84](src/App.jsx#L83-L84)): `posts.filter(laBaiTuApi).length`, không cần state mới. `laBaiTuApi` kiểm tra id có bắt đầu bằng `"api-"` không ([postService.js:20-22](src/services/postService.js#L20-L22)).
+- Conditional rendering ([App.jsx:485-492](src/App.jsx#L485-L492)): đang tải thì hiện Loading, xong thì hiện bộ đếm (`? :`). Chưa có bài API thì ghi "Chưa có bài từ API" thay vì "0 bài từ API" (`? :` lồng bên trong).
 
 ### 9.8. Trả lời câu hỏi cuối buổi
 
@@ -1273,7 +1280,7 @@ Vì API trả `{ id, userId, title, body }`, còn `PostCard` đọc `post.author
 
 **❓ Khi reload trang, bài vừa POST còn hay mất?**
 - **Trên server:** mất (thật ra chưa bao giờ được lưu, như câu trên).
-- **Trong app của mình:** **vẫn còn**, vì dự án đã lưu `posts` vào **localStorage** từ trước bằng `useLuuTru` ([App.jsx:29](src/App.jsx#L29)). Dữ liệu này chỉ nằm trong trình duyệt của máy mình: mở bằng máy khác hoặc xóa dữ liệu trình duyệt thì sẽ không thấy. Bản mẫu của thầy không có localStorage nên reload là mất.
+- **Trong app của mình:** **vẫn còn**, vì dự án đã lưu `posts` vào **localStorage** từ trước bằng `useLuuTru` ([App.jsx:30](src/App.jsx#L30)). Dữ liệu này chỉ nằm trong trình duyệt của máy mình: mở bằng máy khác hoặc xóa dữ liệu trình duyệt thì sẽ không thấy. Bản mẫu của thầy không có localStorage nên reload là mất.
 
 ### 9.9. Câu hỏi vấn đáp thêm
 
@@ -1281,7 +1288,7 @@ Vì API trả `{ id, userId, title, body }`, còn `PostCard` đọc `post.author
 Gọi API mất thời gian, nên `fetch` trả về một **Promise** (lời hứa sẽ có kết quả sau). Hàm có chữ `async` thì bên trong được dùng `await`, nghĩa là "chờ lời hứa xong rồi mới chạy dòng dưới". Trong lúc chờ, trình duyệt vẫn chạy bình thường (không bị đơ).
 
 **❓ `try` / `catch` / `finally` để làm gì?**
-`try` chứa đoạn có thể lỗi. Lỗi thì nhảy vào `catch` để xử lý (hiện câu báo lỗi). `finally` luôn chạy dù thành công hay lỗi, nên đặt việc tắt Loading ở đó ([App.jsx:122](src/App.jsx#L122), [App.jsx:196](src/App.jsx#L196)).
+`try` chứa đoạn có thể lỗi. Lỗi thì nhảy vào `catch` để xử lý (hiện câu báo lỗi). `finally` luôn chạy dù thành công hay lỗi, nên đặt việc tắt Loading ở đó ([App.jsx:125](src/App.jsx#L125), [App.jsx:199](src/App.jsx#L199)).
 
 **❓ `JSON.stringify` và `response.json()` khác nhau sao?**
 Ngược chiều nhau. `JSON.stringify` đổi **object → chuỗi** để gửi đi ([postService.js:71](src/services/postService.js#L71)). `response.json()` đổi **chuỗi → object** khi nhận về ([postService.js:62](src/services/postService.js#L62)).
@@ -1304,12 +1311,12 @@ Bài mình vừa đăng phải thấy ngay ở trên cùng. Bài API là dữ li
 | Thử lỗi 404 (`response.ok` sai) | [postService.js:13](src/services/postService.js#L13) | đổi thành `".../postsss"` → "Không tải được bài viết" |
 | Bài API lên **đầu** danh sách | [postService.js:87](src/services/postService.js#L87) và [postService.js:34](src/services/postService.js#L34) | `return [...baiMoi, ...danhSachHienTai];` và `thoiGianDang: Date.now(),` (vì bảng tin xếp theo thời gian) |
 | Gửi thêm tên tác giả trong POST | trong [postService.js:71-76](src/services/postService.js#L71-L76) | thêm `author: "Hoàng Ngọc",` vào object trong `JSON.stringify` |
-| Hiện id server trả về sau khi đăng | [App.jsx:191](src/App.jsx#L191) | `const ketQua = await sendPost(...); alert("Server trả id: " + ketQua.id);` (`ketQua` khai báo bằng `let` ngoài `try` nếu cần dùng ở dưới) |
-| Đăng xong **không** đóng biểu mẫu | xóa [App.jsx:223](src/App.jsx#L223) | |
+| Hiện id server trả về sau khi đăng | [App.jsx:194](src/App.jsx#L194) | `const ketQua = await sendPost(...); alert("Server trả id: " + ketQua.id);` (`ketQua` khai báo bằng `let` ngoài `try` nếu cần dùng ở dưới) |
+| Đăng xong **không** đóng biểu mẫu | xóa [App.jsx:226](src/App.jsx#L226) | |
 | POST lỗi thì **xóa** form luôn (làm ngược bài B) | [KhungDangBai.jsx:52-57](src/components/KhungDangBai.jsx#L52-L57) | bỏ `if (thanhCong)`, luôn gọi `setNoiDung("")` và `setAnh(null)` |
-| POST lỗi vẫn thêm bài vào bảng tin | [App.jsx:193-194](src/App.jsx#L193-L194) | xóa `return false;` (giữ dòng báo lỗi) → code chạy tiếp xuống phần thêm bài |
-| Ẩn bộ đếm bài API / cục bộ | thay cả khối [App.jsx:466-473](src/App.jsx#L466-L473) | `{dangTaiApi && <p className="trang-thai-api">⏳ Đang tải bài viết từ API...</p>}` (bỏ nhánh `: ( ... )`) |
-| Không tự GET khi mở app, chỉ tải khi bấm nút | xóa effect [App.jsx:110-127](src/App.jsx#L110-L127) | đổi `useState(true)` ở [App.jsx:48](src/App.jsx#L48) thành `useState(false)` |
+| POST lỗi vẫn thêm bài vào bảng tin | [App.jsx:196-197](src/App.jsx#L196-L197) | xóa `return false;` (giữ dòng báo lỗi) → code chạy tiếp xuống phần thêm bài |
+| Ẩn bộ đếm bài API / cục bộ | thay cả khối [App.jsx:485-492](src/App.jsx#L485-L492) | `{dangTaiApi && <p className="trang-thai-api">⏳ Đang tải bài viết từ API...</p>}` (bỏ nhánh `: ( ... )`) |
+| Không tự GET khi mở app, chỉ tải khi bấm nút | xóa effect [App.jsx:113-130](src/App.jsx#L113-L130) | đổi `useState(true)` ở [App.jsx:50](src/App.jsx#L50) thành `useState(false)` |
 
 ---
 
@@ -1334,23 +1341,23 @@ Phạm vi đúng như thầy dặn: **không** đổi API, **không** Database, 
 | cleanup `map.remove()` | giữ nguyên | [MapView.jsx:98-103](src/components/MapView.jsx#L98-L103) |
 | `new mapboxgl.Marker({ color: "#e63946" })` | giữ nguyên | [MapView.jsx:65](src/components/MapView.jsx#L65) |
 | `map.on("click", e => { const { lng, lat } = e.lngLat; marker.setLngLat([lng, lat]) ... })` | giữ nguyên | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) |
-| `<MapView onLocationChange={setSelectedLocation} />` | **giữ nguyên tên** `setSelectedLocation` | [App.jsx:57](src/App.jsx#L57), [App.jsx:547](src/App.jsx#L547) → [Footer.jsx:59](src/components/Footer.jsx#L59) |
+| `<MapView onLocationChange={setSelectedLocation} />` | **giữ nguyên tên** `setSelectedLocation` | [App.jsx:59](src/App.jsx#L59), [App.jsx:568](src/App.jsx#L568) → [Footer.jsx:76](src/components/Footer.jsx#L76) |
 | Geocoder tìm "Chợ Bến Thành" | `MapboxGeocoder`, ưu tiên gần TP.HCM | [MapView.jsx:78-95](src/components/MapView.jsx#L78-L95) |
 
 | Nhiệm vụ | Đã làm | Ở đâu |
 |---|---|---|
 | 1. Hiển thị bản đồ | Bản đồ streets-v12, tâm TP.HCM, zoom 11, có nút + / − | [MapView.jsx:50-62](src/components/MapView.jsx#L50-L62) |
-| 2. Hiện / Ẩn bản đồ | Nút ở footer, `hienBanDo && <MapView/>` | [Footer.jsx:49-51](src/components/Footer.jsx#L49-L51), [Footer.jsx:55](src/components/Footer.jsx#L55), state [App.jsx:56](src/App.jsx#L56) |
+| 2. Hiện / Ẩn bản đồ | Nút ở footer, `hienBanDo && <MapView/>` | [Footer.jsx:61-68](src/components/Footer.jsx#L61-L68), [Footer.jsx:72](src/components/Footer.jsx#L72), state [App.jsx:58](src/App.jsx#L58) |
 | 3. Chọn vị trí | Bấm vào bản đồ → Marker đỏ chạy tới | [MapView.jsx:70-74](src/components/MapView.jsx#L70-L74) |
-| 4. Hiển thị tọa độ | `📍 Tọa độ chọn: [106.7210, 10.7907] · tên chỗ đó` | [Footer.jsx:67-76](src/components/Footer.jsx#L67-L76), [banDoService.js:34-36](src/services/banDoService.js#L34-L36) |
+| 4. Hiển thị tọa độ | `📍 Tọa độ chọn: [106.7210, 10.7907] · tên chỗ đó` | [Footer.jsx:84-96](src/components/Footer.jsx#L84-L96), [banDoService.js:34-36](src/services/banDoService.js#L34-L36) |
 | 5. Tìm kiếm địa điểm | Ô tìm kiếm Geocoder trên bản đồ | [MapView.jsx:78-95](src/components/MapView.jsx#L78-L95) |
-| Nâng cao: gắn vị trí vào bài đăng | Nút "📍 Vị trí" trong khung đăng bài, bài hiện "📍 tại ..." | [KhungDangBai.jsx:137-143](src/components/KhungDangBai.jsx#L137-L143), [App.jsx:208](src/App.jsx#L208), [PostCard.jsx:201-216](src/components/PostCard.jsx#L201-L216) |
+| Nâng cao: gắn vị trí vào bài đăng | Nút "📍 Vị trí" trong khung đăng bài, bài hiện "📍 tại ..." | [KhungDangBai.jsx:137-143](src/components/KhungDangBai.jsx#L137-L143), [App.jsx:211](src/App.jsx#L211), [PostCard.jsx:202-217](src/components/PostCard.jsx#L202-L217) |
 
 | Yêu cầu thêm của lớp | Đã làm | Ở đâu |
 |---|---|---|
-| Sidebar phải: tài khoản đăng nhập được, vào trang thành viên để đăng bài | Panel "🔐 Tài khoản" | [DanhSachTaiKhoan.jsx:8-43](src/components/DanhSachTaiKhoan.jsx#L8-L43), [App.jsx:347-352](src/App.jsx#L347-L352) |
+| Sidebar phải: tài khoản đăng nhập được, vào trang thành viên để đăng bài | Panel "🔐 Tài khoản" | [DanhSachTaiKhoan.jsx:8-43](src/components/DanhSachTaiKhoan.jsx#L8-L43), [App.jsx:364-369](src/App.jsx#L364-L369) |
 | Sidebar trái: thống kê bài nhiều 👍 và ❤️, thống kê chủ đề | Panel "📊 Thống kê" | [BangThongKe.jsx:17-86](src/components/BangThongKe.jsx#L17-L86), [thongKe.js](src/tienIch/thongKe.js#L1) |
-| Mapbox ở footer | Bản đồ chung có ghim nhà + bài viết | [Footer.jsx:45-84](src/components/Footer.jsx#L45-L84), [App.jsx:83-102](src/App.jsx#L83-L102) |
+| Mapbox ở footer | Bản đồ chung có ghim nhà + bài viết | [Footer.jsx:54-111](src/components/Footer.jsx#L54-L111), [App.jsx:86-105](src/App.jsx#L86-L105) |
 | Đăng bài ghim tọa độ | (như nâng cao ở trên) | |
 | Mỗi tài khoản có ghim nhà | Thẻ "🏠 Nhà của ..." trên trang cá nhân, đổi được | [thanhVien.js:14](src/data/thanhVien.js#L14), [TrangCaNhan.jsx:118-151](src/components/TrangCaNhan.jsx#L118-L151) |
 
@@ -1364,9 +1371,9 @@ Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự 
 4. **Cleanup `map.remove()`:** [MapView.jsx:98-103](src/components/MapView.jsx#L98-L103). Khi bấm "Ẩn bản đồ", `MapView` bị gỡ (unmount). Không gỡ bản đồ thì WebGL, sự kiện, bộ nhớ vẫn còn → càng bật tắt càng nặng (rò rỉ bộ nhớ).
 
 **Vòng đời (lifecycle) khi bấm Hiện / Ẩn ở footer:**
-- Bấm "🗺️ Hiện bản đồ" → `hienBanDo = true` → `{hienBanDo && <MapView/>}` ([Footer.jsx:55](src/components/Footer.jsx#L55)) → MapView **mount** → effect chạy → `new mapboxgl.Map(...)`.
+- Bấm "🗺️ Hiện bản đồ" → `hienBanDo = true` → `{hienBanDo && <MapView/>}` ([Footer.jsx:72](src/components/Footer.jsx#L72)) → MapView **mount** → effect chạy → `new mapboxgl.Map(...)`.
 - Bấm "✕ Ẩn bản đồ" → `hienBanDo = false` → MapView **unmount** → cleanup chạy → `map.remove()`.
-- Hiện lại → tạo **bản đồ mới**. Vị trí đã chọn không mất vì nó nằm ở state của `App` ([App.jsx:57](src/App.jsx#L57)), không nằm trong MapView.
+- Hiện lại → tạo **bản đồ mới**. Vị trí đã chọn không mất vì nó nằm ở state của `App` ([App.jsx:59](src/App.jsx#L59)), không nằm trong MapView.
 
 **Mảng phụ thuộc `[chiXem, coTimKiem]`** ([MapView.jsx:104](src/components/MapView.jsx#L104)): bản đồ chỉ tạo lại khi đổi chế độ (chỉ xem / có tìm kiếm), không tạo lại mỗi lần cha render.
 
@@ -1386,9 +1393,9 @@ Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự 
 1. **Map Click:** người dùng bấm vào bản đồ, Mapbox gọi hàm ở [MapView.jsx:70](src/components/MapView.jsx#L70).
 2. **Get Coords:** `const { lng, lat } = event.lngLat;` ([MapView.jsx:71](src/components/MapView.jsx#L71)).
 3. **Move Marker:** `marker.setLngLat([lng, lat]).addTo(map)` ([MapView.jsx:72](src/components/MapView.jsx#L72)).
-4. **Callback:** `goiLaiRef.current?.({ ten: null, lng, lat })` ([MapView.jsx:73](src/components/MapView.jsx#L73)) = gọi `onLocationChange` của cha. Ở footer, cha truyền `onLocationChange={khiDoiViTri}` ([Footer.jsx:59](src/components/Footer.jsx#L59)) và `khiDoiViTri` chính là `setSelectedLocation` của App ([App.jsx:547](src/App.jsx#L547)).
+4. **Callback:** `goiLaiRef.current?.({ ten: null, lng, lat })` ([MapView.jsx:73](src/components/MapView.jsx#L73)) = gọi `onLocationChange` của cha. Ở footer, cha truyền `onLocationChange={khiDoiViTri}` ([Footer.jsx:76](src/components/Footer.jsx#L76)) và `khiDoiViTri` chính là `setSelectedLocation` của App ([App.jsx:568](src/App.jsx#L568)).
 5. **React State:** `setSelectedLocation` là hàm `chonViTri` của custom hook `useChonViTri` ([useChonViTri.js:16-32](src/tienIch/useChonViTri.js#L16-L32)): `setViTri` ngay để hiện tọa độ, rồi gọi `layTenDiaDiem` (fetch, giống Buổi 8) để lấy **tên** chỗ đó ([banDoService.js:23-31](src/services/banDoService.js#L23-L31)).
-6. **Update UI:** state đổi → App render lại → Footer hiện `📍 Tọa độ chọn: [lng, lat] · tên` ([Footer.jsx:67-76](src/components/Footer.jsx#L67-L76)).
+6. **Update UI:** state đổi → App render lại → Footer hiện `📍 Tọa độ chọn: [lng, lat] · tên` ([Footer.jsx:84-96](src/components/Footer.jsx#L84-L96)).
 
 > **Lưu ý thứ tự `[lng, lat]`:** Mapbox luôn dùng **[kinh độ, vĩ độ]**, ngược với Google Maps (vĩ độ trước). TP.HCM là `[106.7009, 10.7769]`: 106 là kinh độ, 10 là vĩ độ.
 
@@ -1396,7 +1403,7 @@ Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự 
 
 **Vì sao `useChonViTri` có đoạn so sánh tọa độ** ([useChonViTri.js:27-31](src/tienIch/useChonViTri.js#L27-L31))? Fetch tên mất một lúc. Nếu trong lúc chờ người dùng bấm sang chỗ khác, tên trả về **muộn** của chỗ cũ không được ghi đè lên chỗ mới.
 
-**Một hook, dùng 3 nơi:** bản đồ footer ([App.jsx:57](src/App.jsx#L57)), khung đăng bài ([KhungDangBai.jsx:28](src/components/KhungDangBai.jsx#L28)), đổi nhà ([TrangCaNhan.jsx:35](src/components/TrangCaNhan.jsx#L35)). Mỗi chỗ gọi hook thì có **state riêng**, không dính nhau.
+**Một hook, dùng 3 nơi:** bản đồ footer ([App.jsx:59](src/App.jsx#L59)), khung đăng bài ([KhungDangBai.jsx:28](src/components/KhungDangBai.jsx#L28)), đổi nhà ([TrangCaNhan.jsx:35](src/components/TrangCaNhan.jsx#L35)). Mỗi chỗ gọi hook thì có **state riêng**, không dính nhau.
 
 ### 10.4. Token Mapbox và bảo mật
 
@@ -1411,22 +1418,22 @@ Mapbox GL **không phải thư viện React**. Nó là JavaScript thuần, tự 
 
 1. Trong khung đăng bài bấm **"📍 Vị trí"** → `setMoBanDo` bật/tắt ([KhungDangBai.jsx:169-176](src/components/KhungDangBai.jsx#L169-L176)) → `{moBanDo && <MapView coTimKiem .../>}` ([KhungDangBai.jsx:138-143](src/components/KhungDangBai.jsx#L138-L143)).
 2. Bấm vào bản đồ hoặc tìm "Phố đi bộ Nguyễn Huệ" → `chonViTri` → hiện nhãn "📍 tên · [lng, lat]" có nút ✕ để bỏ ([KhungDangBai.jsx:126-135](src/components/KhungDangBai.jsx#L126-L135)).
-3. Đăng → `khiDangBai(noiDungGon, chuDe, anh, viTri)` ([KhungDangBai.jsx:49](src/components/KhungDangBai.jsx#L49)) → App thêm `viTri` vào bài mới ([App.jsx:208](src/App.jsx#L208)). Thành công thì xóa vị trí và đóng bản đồ ([KhungDangBai.jsx:52-57](src/components/KhungDangBai.jsx#L52-L57)).
-4. Bài có vị trí hiện nút **"📍 tại ..."** ([PostCard.jsx:202-211](src/components/PostCard.jsx#L202-L211)); bấm thì mở bản đồ nhỏ **chỉ xem** (`chiXem`, không chọn được) ([PostCard.jsx:212-216](src/components/PostCard.jsx#L212-L216)).
-5. Bài có vị trí cũng thành **ghim xanh dương** trên bản đồ footer ([App.jsx:93-101](src/App.jsx#L93-L101)).
+3. Đăng → `khiDangBai(noiDungGon, chuDe, anh, viTri)` ([KhungDangBai.jsx:49](src/components/KhungDangBai.jsx#L49)) → App thêm `viTri` vào bài mới ([App.jsx:211](src/App.jsx#L211)). Thành công thì xóa vị trí và đóng bản đồ ([KhungDangBai.jsx:52-57](src/components/KhungDangBai.jsx#L52-L57)).
+4. Bài có vị trí hiện nút **"📍 tại ..."** ([PostCard.jsx:203-212](src/components/PostCard.jsx#L203-L212)); bấm thì mở bản đồ nhỏ **chỉ xem** (`chiXem`, không chọn được) ([PostCard.jsx:213-217](src/components/PostCard.jsx#L213-L217)).
+5. Bài có vị trí cũng thành **ghim xanh dương** trên bản đồ footer ([App.jsx:96-104](src/App.jsx#L96-L104)).
 
-Vị trí chỉ lưu `{ ten, lng, lat }` trong bài viết (localStorage), **không gửi lên API** (thầy dặn không đổi API: `sendPost` vẫn chỉ gửi nội dung và chủ đề, [App.jsx:191](src/App.jsx#L191)).
+Vị trí chỉ lưu `{ ten, lng, lat }` trong bài viết (localStorage), **không gửi lên API** (thầy dặn không đổi API: `sendPost` vẫn chỉ gửi nội dung và chủ đề, [App.jsx:194](src/App.jsx#L194)).
 
 ### 10.6. Đăng nhập tài khoản và dữ liệu riêng từng người
 
-**Trước Buổi 9**, người dùng ghi cứng là `hoangngoc`. **Bây giờ** tên đăng nhập là **state** của App, lưu localStorage để F5 vẫn nhớ ([App.jsx:32](src/App.jsx#L32)). Từ tên đó tìm ra thông tin đầy đủ bằng `timNguoiDung` ([nguoiDungHienTai.js:20-25](src/data/nguoiDungHienTai.js#L20-L25), gọi ở [App.jsx:69](src/App.jsx#L69)).
+**Trước Buổi 9**, người dùng ghi cứng là `hoangngoc`. **Bây giờ** tên đăng nhập là **state** của App, lưu localStorage để F5 vẫn nhớ ([App.jsx:34](src/App.jsx#L34)). Từ tên đó tìm ra thông tin đầy đủ bằng `timNguoiDung` ([nguoiDungHienTai.js:20-25](src/data/nguoiDungHienTai.js#L20-L25), gọi ở [App.jsx:71](src/App.jsx#L71)).
 
 **Đăng nhập ở đâu?**
 - Panel "🔐 Tài khoản" ở sidebar phải ([DanhSachTaiKhoan.jsx:15-39](src/components/DanhSachTaiKhoan.jsx#L15-L39)): tài khoản đang dùng hiện nhãn "Đang dùng", các tài khoản khác có nút "Đăng nhập" (`? :`, [DanhSachTaiKhoan.jsx:25-36](src/components/DanhSachTaiKhoan.jsx#L25-L36)).
 - Trang Thành viên: mỗi thẻ có thêm nút "🔑 Đăng nhập" ([TrangThanhVien.jsx:60-66](src/components/TrangThanhVien.jsx#L60-L66)).
-- Menu tài khoản trên đầu trang: "🔐 Đổi tài khoản" mở trang Thành viên ([App.jsx:414](src/App.jsx#L414)).
+- Menu tài khoản trên đầu trang: "🔐 Đổi tài khoản" mở trang Thành viên ([App.jsx:433](src/App.jsx#L433)).
 
-**Bấm Đăng nhập thì chạy gì?** `dangNhap` ([App.jsx:347-352](src/App.jsx#L347-L352)): đổi tài khoản, bỏ bộ lọc cũ (vì "Bài của tôi", "Đã lưu" của người trước không còn đúng), rồi mở **trang cá nhân** của người đó. Trang của chính mình có khung đăng bài ([TrangCaNhan.jsx:153-156](src/components/TrangCaNhan.jsx#L153-L156)), nên đăng nhập xong là đăng bài được ngay, bài mang tên người đó ([App.jsx:201-203](src/App.jsx#L201-L203)).
+**Bấm Đăng nhập thì chạy gì?** `dangNhap` ([App.jsx:364-369](src/App.jsx#L364-L369)): đổi tài khoản, bỏ bộ lọc cũ (vì "Bài của tôi", "Đã lưu" của người trước không còn đúng), rồi mở **trang cá nhân** của người đó. Trang của chính mình có khung đăng bài ([TrangCaNhan.jsx:153-156](src/components/TrangCaNhan.jsx#L153-L156)), nên đăng nhập xong là đăng bài được ngay, bài mang tên người đó ([App.jsx:204-206](src/App.jsx#L204-L206)).
 
 **Vấn đề:** trước đây mỗi bài lưu `daThich: true/false`. Đổi sang tài khoản khác thì vẫn thấy "đã thích", sai! **Cách sửa: lưu "AI đã làm gì", rồi tính ra cho người đang đăng nhập:**
 
@@ -1438,10 +1445,10 @@ Vị trí chỉ lưu `{ ten, lng, lat }` trong bài viết (localStorage), **kh�
 | bình luận: `nguoiThich: ["quocbao"]` | `daThich` của bình luận |
 
 - Hàm tính: `xemTheoTaiKhoan` ([taiKhoan.js:10-19](src/tienIch/taiKhoan.js#L10-L19)), bình luận lồng nhau dùng **đệ quy** ([taiKhoan.js:22-28](src/tienIch/taiKhoan.js#L22-L28)).
-- Gọi ở [App.jsx:73](src/App.jsx#L73): `posts.map(post => xemTheoTaiKhoan(post, toi))`. Nhờ vậy `PostCard`, `NutCamXuc`, `BinhLuan` **không phải sửa**: chúng vẫn đọc `post.daThich`, `post.daLuu` như cũ.
+- Gọi ở [App.jsx:76](src/App.jsx#L76): `posts.map(post => xemTheoTaiKhoan(post, toi))`. Nhờ vậy `PostCard`, `NutCamXuc`, `BinhLuan` **không phải sửa**: chúng vẫn đọc `post.daThich`, `post.daLuu` như cũ.
 - Đổi cảm xúc dùng hàm thuần `doiCamXuc` ([camXuc.js:38-63](src/tienIch/camXuc.js#L38-L63)): cập nhật cùng lúc `likes`, `demCamXuc`, `camXucCua` để 3 trường luôn khớp nhau.
-- Theo dõi cũng riêng từng người: `theoDoiCua = { hoangngoc: ["minhanh"], ... }` ([App.jsx:34](src/App.jsx#L34)), mình đang theo dõi ai = `theoDoiCua[toi] ?? []` ([App.jsx:71](src/App.jsx#L71)).
-- Đổi cấu trúc dữ liệu nên khóa localStorage đổi thành `letters-social:bai-viet-v2` ([App.jsx:29](src/App.jsx#L29)) để không đọc nhầm dữ liệu kiểu cũ.
+- Theo dõi cũng riêng từng người: `theoDoiCua = { hoangngoc: ["minhanh"], ... }` ([App.jsx:36](src/App.jsx#L36)), mình đang theo dõi ai = `theoDoiCua[toi] ?? []` ([App.jsx:74](src/App.jsx#L74)).
+- Đổi cấu trúc dữ liệu nên khóa localStorage đổi thành `letters-social:bai-viet-v2` ([App.jsx:30](src/App.jsx#L30)) để không đọc nhầm dữ liệu kiểu cũ.
 
 ### 10.7. Thống kê ở sidebar trái
 
@@ -1451,16 +1458,16 @@ Toàn bộ là **dữ liệu dẫn xuất** tính từ `posts`, không có state
 - **Theo chủ đề:** `thongKeChuDe` ([thongKe.js:18-27](src/tienIch/thongKe.js#L18-L27)): với mỗi chủ đề, `filter` bài thuộc chủ đề, đếm số bài, `reduce` cộng tổng cảm xúc. Thanh dài theo tỉ lệ ([BangThongKe.jsx:73-75](src/components/BangThongKe.jsx#L73-L75)).
 - Hai bảng xếp hạng vẽ bằng **1 vòng `map`** trên mảng cấu hình ([BangThongKe.jsx:5-8](src/components/BangThongKe.jsx#L5-L8), [BangThongKe.jsx:25-53](src/components/BangThongKe.jsx#L25-L53)): thêm bảng "😆 Haha nhiều nhất" chỉ cần thêm 1 dòng cấu hình.
 - Chưa có lượt nào thì hiện "Chưa có lượt nào." (`? :`, [BangThongKe.jsx:31-50](src/components/BangThongKe.jsx#L31-L50)).
-- **Bấm 1 bài** → `xemBaiViet` ([App.jsx:355-368](src/App.jsx#L355-L368)): về bảng tin, bỏ lọc, đợi React vẽ xong (`setTimeout`) rồi cuộn tới bài đó và cho nháy viền vàng.
-- **Bấm 1 chủ đề** → `chonChuDeTuThongKe` ([App.jsx:371-376](src/App.jsx#L371-L376)): lọc bảng tin theo chủ đề đó (dùng lại state `chuDeDangChon` của Buổi 7).
+- **Bấm 1 bài** → `xemBaiViet` ([App.jsx:372-385](src/App.jsx#L372-L385)): về bảng tin, bỏ lọc, đợi React vẽ xong (`setTimeout`) rồi cuộn tới bài đó và cho nháy viền vàng.
+- **Bấm 1 chủ đề** → `chonChuDeTuThongKe` ([App.jsx:388-394](src/App.jsx#L388-L394)): lọc bảng tin theo chủ đề đó (dùng lại state `chuDeDangChon` của Buổi 7).
 
 ### 10.8. Ghim nhà cho mỗi tài khoản
 
 - Dữ liệu: mỗi thành viên có `nha: { ten, lng, lat }` ([thanhVien.js:14](src/data/thanhVien.js#L14)).
-- Người dùng tự đổi nhà thì lưu vào state `nhaDaDoi` ([App.jsx:36](src/App.jsx#L36)), **ghi đè** lên nhà có sẵn khi tạo danh sách người dùng: `nha: nhaDaDoi[ten] ?? thanhVien.nha` ([xuLyChuoi.js:59](src/tienIch/xuLyChuoi.js#L59)). File dữ liệu gốc không bị sửa.
+- Người dùng tự đổi nhà thì lưu vào state `nhaDaDoi` ([App.jsx:38](src/App.jsx#L38)), **ghi đè** lên nhà có sẵn khi tạo danh sách người dùng: `nha: nhaDaDoi[ten] ?? thanhVien.nha` ([xuLyChuoi.js:59](src/tienIch/xuLyChuoi.js#L59)). File dữ liệu gốc không bị sửa.
 - Trang cá nhân hiện thẻ "🏠 Nhà của ..." với bản đồ chỉ xem ([TrangCaNhan.jsx:118-151](src/components/TrangCaNhan.jsx#L118-L151)). Trang **của mình** mới có nút "✏️ Đổi vị trí nhà" (`laTrangCuaToi && ...`, [TrangCaNhan.jsx:123-127](src/components/TrangCaNhan.jsx#L123-L127)).
-- Đang đổi: bản đồ có tìm kiếm, chọn xong bấm "💾 Lưu vị trí nhà" → `khiDoiNha` báo lên App ([TrangCaNhan.jsx:37-41](src/components/TrangCaNhan.jsx#L37-L41) → [App.jsx:379-381](src/App.jsx#L379-L381)). Nút Lưu khóa khi chưa có tên chỗ mới ([TrangCaNhan.jsx:142](src/components/TrangCaNhan.jsx#L142)).
-- Nhà của mọi người thành **ghim xanh lá** trên bản đồ footer ([App.jsx:84-92](src/App.jsx#L84-L92)), bấm ghim hiện popup "🏠 Nhà của ...". Popup dùng `setText` (không phải `setHTML`) để chữ người dùng nhập không thể chèn mã HTML ([MapView.jsx:130](src/components/MapView.jsx#L130)).
+- Đang đổi: bản đồ có tìm kiếm, chọn xong bấm "💾 Lưu vị trí nhà" → `khiDoiNha` báo lên App ([TrangCaNhan.jsx:37-41](src/components/TrangCaNhan.jsx#L37-L41) → [App.jsx:397-399](src/App.jsx#L397-L399)). Nút Lưu khóa khi chưa có tên chỗ mới ([TrangCaNhan.jsx:142](src/components/TrangCaNhan.jsx#L142)).
+- Nhà của mọi người thành **ghim xanh lá** trên bản đồ footer ([App.jsx:87-95](src/App.jsx#L87-L95)), bấm ghim hiện popup "🏠 Nhà của ...". Popup dùng `setText` (không phải `setHTML`) để chữ người dùng nhập không thể chèn mã HTML ([MapView.jsx:130](src/components/MapView.jsx#L130)).
 
 ### 10.9. Câu hỏi vấn đáp Buổi 9
 
@@ -1502,14 +1509,60 @@ Không. Nó tính lại từ `posts` mỗi lần render ([BangThongKe.jsx:18](sr
 | Marker kéo thả được | [MapView.jsx:65](src/components/MapView.jsx#L65) | `new mapboxgl.Marker({ color: "#e63946", draggable: true })`, rồi thêm `marker.on("dragend", () => { const { lng, lat } = marker.getLngLat(); goiLaiRef.current?.({ ten: null, lng, lat }); });` |
 | Bỏ nút + / − | xóa [MapView.jsx:62](src/components/MapView.jsx#L62) | |
 | Hiện tọa độ 6 chữ số | [banDoService.js:35](src/services/banDoService.js#L35) | `toFixed(6)` |
-| Bản đồ footer hiện sẵn khi mở trang | [App.jsx:56](src/App.jsx#L56) | `useState(true)` |
-| Bỏ tìm kiếm ở footer | [Footer.jsx:62](src/components/Footer.jsx#L62) | xóa dòng `coTimKiem` |
+| Bản đồ footer hiện sẵn khi mở trang | [App.jsx:58](src/App.jsx#L58) | `useState(true)` |
+| Bỏ tìm kiếm ở footer | [Footer.jsx:79](src/components/Footer.jsx#L79) | xóa dòng `coTimKiem` |
 | Tìm kiếm không giới hạn Việt Nam | [MapView.jsx:84](src/components/MapView.jsx#L84) | xóa dòng `countries: "vn",` |
 | Tìm kiếm cả nước, không chỉ TP.HCM | [MapView.jsx:86](src/components/MapView.jsx#L86) | xóa dòng `bbox: VUNG_TPHCM,` (khi đó gõ "Chợ Bến Thành" có thể ra nhầm ở Hải Phòng, vì dữ liệu Mapbox ở Việt Nam còn thiếu) |
 | Không lấy tên địa điểm khi bấm (chỉ tọa độ) | [useChonViTri.js:18](src/tienIch/useChonViTri.js#L18) | `return;` (bỏ `if (viTriMoi.ten)`) |
 | Top 5 thay vì top 3 | [thongKe.js:8](src/tienIch/thongKe.js#L8) | `soLuong = 5` |
 | Thêm bảng "😆 Haha nhiều nhất" | [BangThongKe.jsx:7](src/components/BangThongKe.jsx#L7) | thêm dòng `{ loai: "haha", tieuDe: "😆 Nhiều lượt Haha nhất", bieuTuong: "😆" },` |
 | Mở app vào tài khoản khác | [nguoiDungHienTai.js:10](src/data/nguoiDungHienTai.js#L10) | `"minhanh"` (xóa localStorage hoặc bấm Đăng nhập nếu đã lưu tài khoản cũ) |
-| Đăng nhập xong ở lại bảng tin | [App.jsx:351](src/App.jsx#L351) | `chuyenManHinh({ loai: "bangTin" });` |
+| Đăng nhập xong ở lại bảng tin | [App.jsx:368](src/App.jsx#L368) | `chuyenManHinh({ loai: "bangTin" });` |
 | Không cho đổi nhà | xóa [TrangCaNhan.jsx:123-127](src/components/TrangCaNhan.jsx#L123-L127) | |
-| Bài viết có vị trí tự mở bản đồ | [PostCard.jsx:46](src/components/PostCard.jsx#L46) | `useState(true)` |
+| Bài viết có vị trí tự mở bản đồ | [PostCard.jsx:47](src/components/PostCard.jsx#L47) | `useState(true)` |
+
+---
+
+## Phần 11. Giao diện Tết, sắp xếp lại trang và sửa lỗi điều hướng
+
+### 11.1. Giao diện Tết Đinh Mùi 2027 🧧
+- **2027 là năm Đinh Mùi, con Dê 🐐.** Mùng 1 Tết rơi vào Thứ Bảy, 06/02/2027.
+- Thêm chủ đề chỉ cần **thêm 1 object** vào mảng `CAC_GIAO_DIEN` ([giaoDien.js:18-27](src/data/giaoDien.js#L18-L27)); không component nào phải viết `if (tet)` riêng, vì chúng đọc dữ liệu từ object (`nhanDauTrang`, `kyHieuRoi`, `loiChuc`...). Đây là cách làm **hướng dữ liệu**.
+- Màu Tết (đỏ + vàng) chỉ là CSS đổi biến dưới `:root[data-giao-dien="tet"]` ([index.css:2698](src/index.css#L2698)). Banner có đèn lồng đung đưa ở sidebar phải ([RightSidebar.jsx:73](src/components/RightSidebar.jsx#L73), CSS [index.css:2790](src/index.css#L2790)). Chi tiết luồng chạy xem mục "🎨 Giao diện theo chủ đề" ở Phần 4.
+- Sự kiện là mảng `CAC_SU_KIEN` hiển thị bằng `map()` ([RightSidebar.jsx:55-58](src/components/RightSidebar.jsx#L55-L58)): Đón năm mới 01/01/2027 và Tết 06/02/2027.
+
+### 11.2. Thống kê nằm trên menu
+- Chỉ **đổi thứ tự JSX** trong [LeftSidebar.jsx:46-53](src/components/LeftSidebar.jsx#L46-L53): `<BangThongKe/>` đặt trước `<nav className="side-menu">`. Không đổi state hay props nào.
+
+### 11.3. Chân trang 2 cột: bản đồ bên trái, góp ý bên phải
+- JSX: thẻ `<div className="luoi-chan-trang">` ([Footer.jsx:52](src/components/Footer.jsx#L52)) bọc 2 khối: bản đồ ([Footer.jsx:54-111](src/components/Footer.jsx#L54-L111)) và form góp ý ([Footer.jsx:113-150](src/components/Footer.jsx#L113-L150)).
+- CSS Grid ([index.css:2873-2880](src/index.css#L2873-L2880)): `grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr)` → bản đồ chiếm 2 phần, góp ý 1 phần (không nhỏ hơn 260px). Màn hình ≤ 800px thì đổi thành 1 cột (xếp chồng).
+- Bản đồ đang ẩn thì hiện hộp gợi ý "Bấm Hiện bản đồ..." ([Footer.jsx:105-110](src/components/Footer.jsx#L105-L110)) để cột trái không bị trống.
+
+### 11.4. Sửa lỗi: bấm "Đã lưu" rồi bấm "Bảng tin" vẫn chỉ hiện bài đã lưu 🐞
+- **Lỗi:** "🔖 Đã lưu" đặt `boLoc = "daLuu"`, nhưng nút "🏠 Bảng tin" chỉ đổi `manHinh`, **không trả `boLoc` về `"tatCa"`**, nên bảng tin vẫn bị lọc.
+- **Nguyên nhân gốc:** state bộ lọc nằm ở `App` (để ẩn/hiện bảng tin không mất lựa chọn), nên chuyển màn hình **không tự xóa** nó. Phải xóa bằng tay.
+- **Cách sửa:** viết hàm dùng chung `datLaiBoLocBangTin()` ([App.jsx:231-236](src/App.jsx#L231-L236)): bỏ bộ lọc, bỏ chủ đề, bỏ từ khóa, hiện bảng tin. Hàm `chuyenManHinh` ([App.jsx:314-322](src/App.jsx#L314-L322)) gọi nó khi đi tới `"bangTin"`. Vì **mọi nút điều hướng** (menu trái, header, thanh dưới điện thoại, nút quay lại ở trang cá nhân) đều gọi `chuyenManHinh`, sửa 1 chỗ là đúng cả 4 nơi.
+- "✏️ Đăng bài" cũng gọi `datLaiBoLocBangTin()` ([App.jsx:241](src/App.jsx#L241)); bấm chủ đề trong bảng thống kê thì bỏ lọc "Đã lưu" ([App.jsx:391](src/App.jsx#L391)).
+- **Kiểm tra bằng trình duyệt (11/11 đạt):** Đã lưu → Bảng tin; Đã lưu → Thành viên → Bảng tin; Đã lưu → Trang của tôi → Bảng tin; Đã lưu → Đăng bài; nút Bảng tin trên header; ẩn bảng tin → Bảng tin; tìm kiếm vẫn lọc đúng; thanh dưới điện thoại.
+- Gõ ô tìm kiếm **không** đi qua `chuyenManHinh` (dùng `setManHinh` trực tiếp ở `xuLyDoiTuKhoa`), nên từ khóa không bị xóa khi đang tìm.
+
+### 11.5. Câu hỏi vấn đáp
+**❓ Thêm chủ đề "Trung Thu" thì sửa ở đâu?**
+Thêm 1 object vào `CAC_GIAO_DIEN` ([giaoDien.js:8](src/data/giaoDien.js#L8)) và thêm khối CSS `:root[data-giao-dien="trungthu"] { ... }`. Nút đổi giao diện và menu tự có thêm lựa chọn, vì chúng dùng `map()` và `giaoDienKeTiep`.
+
+**❓ Vì sao lỗi "Đã lưu" xảy ra? Sửa ở đâu?**
+Bộ lọc là state ở `App`, chuyển màn hình không xóa nó. Sửa ở `chuyenManHinh` ([App.jsx:314-322](src/App.jsx#L314-L322)): đi tới bảng tin thì gọi `datLaiBoLocBangTin()`.
+
+**❓ Vì sao không sửa ngay trong `LeftSidebar`?**
+`LeftSidebar` không giữ state `boLoc` (state nằm ở cha). Hơn nữa có 4 nơi dẫn về bảng tin, sửa ở hàm chung trong `App` thì không bị sót nơi nào.
+
+### 11.6. Thầy bảo sửa
+| Thầy yêu cầu | Sửa dòng nào | Code mới |
+|---|---|---|
+| Mặc định mở bằng giao diện Tết | [giaoDien.js:39](src/data/giaoDien.js#L39) | `export const GIAO_DIEN_MAC_DINH = "tet";` (xóa localStorage nếu đã lưu chủ đề cũ) |
+| Đổi lời chúc Tết | [giaoDien.js:26](src/data/giaoDien.js#L26) | `loiChuc: "🧧 Vạn Sự Như Ý!",` |
+| Tết chỉ rơi hoa mai | [giaoDien.js:24](src/data/giaoDien.js#L24) | `kyHieuRoi: ["🌼"],` |
+| Bản đồ và góp ý rộng bằng nhau | [index.css:2875](src/index.css#L2875) | `grid-template-columns: 1fr 1fr;` |
+| Menu lại nằm trên thống kê | [LeftSidebar.jsx:46-51](src/components/LeftSidebar.jsx#L46-L51) | chuyển khối `<BangThongKe ... />` xuống dưới `</nav>` |
+| Bấm Bảng tin giữ nguyên chủ đề đang lọc | [App.jsx:233](src/App.jsx#L233) | xóa dòng `setChuDeDangChon(TAT_CA_CHU_DE);` |
