@@ -2996,6 +2996,11 @@ a.toggle-button {
   margin: 20px 0 8px;
   color: var(--chu-nhan);
 }
+/* Đoạn văn trong trang riêng: giãn dòng và cách bảng / đoạn sau một chút */
+.trang-rieng > p {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
 .trang-rieng a:not(.toggle-button):not(.nav-link) {
   color: var(--red);
   font-weight: 600;
