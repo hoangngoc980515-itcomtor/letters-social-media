@@ -638,7 +638,7 @@ Chỉ **một** state `tuKhoaTimKiem` ([App.jsx:51](src/App.jsx#L51)) đổi, nh
 - State `giaoDien` ([App.jsx:40](src/App.jsx#L40), lưu localStorage nên F5 vẫn giữ) → **dữ liệu suy ra** `thongTinGiaoDien` ([App.jsx:84](src/App.jsx#L84)) → `useEffect` gắn `data-giao-dien="noel" | "tet" | "toi"` lên thẻ `<html>` ([App.jsx:149-151](src/App.jsx#L149-L151)).
 - Đổi chủ đề có 2 cách: bấm nút tròn trên header (quay vòng, [DauTrang.jsx:97](src/components/DauTrang.jsx#L97)) hoặc chọn trong menu tài khoản (mục "Giao diện", [DauTrang.jsx:166-172](src/components/DauTrang.jsx#L166-L172)). Trên điện thoại là nút cuối của thanh dưới ([ThanhDieuHuongDuoi.jsx:49](src/components/ThanhDieuHuongDuoi.jsx#L49)).
 - Chủ đề đổi luôn **nội dung**, không chỉ màu: ký hiệu rơi ❄ hoặc 🌸🌼 ([App.jsx:584](src/App.jsx#L584)), góc bài viết ([App.jsx:422](src/App.jsx#L422)), lời chúc ở footer ([App.jsx:566](src/App.jsx#L566)), banner Tết có đèn lồng ở sidebar phải ([RightSidebar.jsx:73](src/components/RightSidebar.jsx#L73)).
-- CSS dùng **biến CSS**: màu gốc ở [index.css:9-15](src/index.css#L9-L15), chế độ tối ở [index.css:1493](src/index.css#L1493), Tết (đỏ + vàng) ở [index.css:2702](src/index.css#L2702). Mỗi chủ đề chỉ đổi giá trị các biến, chỗ nào dùng biến tự đổi màu theo.
+- CSS dùng **biến CSS**: màu gốc ở [index.css:9-15](src/index.css#L9-L15), chế độ tối ở [index.css:1493](src/index.css#L1493), Tết (đỏ + vàng) ở [index.css:2711](src/index.css#L2711). Mỗi chủ đề chỉ đổi giá trị các biến, chỗ nào dùng biến tự đổi màu theo.
 - **Năm 2027 là năm Đinh Mùi (con Dê 🐐)**, mùng 1 Tết là Thứ Bảy 06/02/2027, có trong danh sách sự kiện ([RightSidebar.jsx:55](src/components/RightSidebar.jsx#L55)).
 
 ### 📱 Responsive cho điện thoại
@@ -1537,7 +1537,7 @@ Không. Nó tính lại từ `posts` mỗi lần render ([BangThongKe.jsx:18](sr
 ### 11.1. Giao diện Tết Đinh Mùi 2027 🧧
 - **2027 là năm Đinh Mùi, con Dê 🐐.** Mùng 1 Tết rơi vào Thứ Bảy, 06/02/2027.
 - Thêm chủ đề chỉ cần **thêm 1 object** vào mảng `CAC_GIAO_DIEN` ([giaoDien.js:18-27](src/data/giaoDien.js#L18-L27)); không component nào phải viết `if (tet)` riêng, vì chúng đọc dữ liệu từ object (`nhanDauTrang`, `kyHieuRoi`, `loiChuc`...). Đây là cách làm **hướng dữ liệu**.
-- Màu Tết (đỏ + vàng) chỉ là CSS đổi biến dưới `:root[data-giao-dien="tet"]` ([index.css:2702](src/index.css#L2702)). Banner có đèn lồng đung đưa ở sidebar phải ([RightSidebar.jsx:73](src/components/RightSidebar.jsx#L73), CSS [index.css:2794](src/index.css#L2794)). Chi tiết luồng chạy xem mục "🎨 Giao diện theo chủ đề" ở Phần 4.
+- Màu Tết (đỏ + vàng) chỉ là CSS đổi biến dưới `:root[data-giao-dien="tet"]` ([index.css:2711](src/index.css#L2711)). Banner có đèn lồng đung đưa ở sidebar phải ([RightSidebar.jsx:73](src/components/RightSidebar.jsx#L73), CSS [index.css:2803](src/index.css#L2803)). Chi tiết luồng chạy xem mục "🎨 Giao diện theo chủ đề" ở Phần 4.
 - Sự kiện là mảng `CAC_SU_KIEN` hiển thị bằng `map()` ([RightSidebar.jsx:55-58](src/components/RightSidebar.jsx#L55-L58)): Đón năm mới 01/01/2027 và Tết 06/02/2027.
 
 ### 11.2. Thống kê nằm trên menu
@@ -1545,7 +1545,7 @@ Không. Nó tính lại từ `posts` mỗi lần render ([BangThongKe.jsx:18](sr
 
 ### 11.3. Chân trang 2 cột: bản đồ bên trái, góp ý bên phải
 - JSX: thẻ `<div className="luoi-chan-trang">` ([Footer.jsx:52](src/components/Footer.jsx#L52)) bọc 2 khối: bản đồ ([Footer.jsx:54-111](src/components/Footer.jsx#L54-L111)) và form góp ý ([Footer.jsx:113-150](src/components/Footer.jsx#L113-L150)).
-- CSS Grid ([index.css:2877-2884](src/index.css#L2877-L2884)): `grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr)` → bản đồ chiếm 2 phần, góp ý 1 phần (không nhỏ hơn 260px). Màn hình ≤ 800px thì đổi thành 1 cột (xếp chồng).
+- CSS Grid ([index.css:2886-2893](src/index.css#L2886-L2893)): `grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr)` → bản đồ chiếm 2 phần, góp ý 1 phần (không nhỏ hơn 260px). Màn hình ≤ 800px thì đổi thành 1 cột (xếp chồng).
 - Bản đồ đang ẩn thì hiện hộp gợi ý "Bấm Hiện bản đồ..." ([Footer.jsx:105-110](src/components/Footer.jsx#L105-L110)) để cột trái không bị trống.
 
 ### 11.4. Sửa lỗi: bấm "Đã lưu" rồi bấm "Bảng tin" vẫn chỉ hiện bài đã lưu 🐞
@@ -1572,7 +1572,7 @@ Bộ lọc là state ở `App`, chuyển màn hình không xóa nó. Sửa bằn
 | Mặc định mở bằng giao diện Tết | [giaoDien.js:39](src/data/giaoDien.js#L39) | `export const GIAO_DIEN_MAC_DINH = "tet";` (xóa localStorage nếu đã lưu chủ đề cũ) |
 | Đổi lời chúc Tết | [giaoDien.js:26](src/data/giaoDien.js#L26) | `loiChuc: "🧧 Vạn Sự Như Ý!",` |
 | Tết chỉ rơi hoa mai | [giaoDien.js:24](src/data/giaoDien.js#L24) | `kyHieuRoi: ["🌼"],` |
-| Bản đồ và góp ý rộng bằng nhau | [index.css:2879](src/index.css#L2879) | `grid-template-columns: 1fr 1fr;` |
+| Bản đồ và góp ý rộng bằng nhau | [index.css:2888](src/index.css#L2888) | `grid-template-columns: 1fr 1fr;` |
 | Menu lại nằm trên thống kê | [LeftSidebar.jsx:49-54](src/components/LeftSidebar.jsx#L49-L54) | chuyển khối `<BangThongKe ... />` xuống dưới `</nav>` |
 | Bấm Bảng tin giữ nguyên chủ đề đang lọc | [App.jsx:256](src/App.jsx#L256) | xóa dòng `setChuDeDangChon(TAT_CA_CHU_DE);` |
 
@@ -1615,7 +1615,7 @@ Thầy có dặn: *"Nếu phiên bản trên máy khác tên Props/hàm, đối 
 | Bước 4: App có `<Routes>`, `useNavigate`, `posts` ở App | Thêm `Routes` vào App đang có; `posts` vẫn ở App (lưu localStorage) | [App.jsx:477-552](src/App.jsx#L477-L552), [App.jsx:38](src/App.jsx#L38) |
 | `handleAddPost`: gửi API xong `navigate("/")` | **Giữ tên** `handleAddPost`, gọi lại `xuLyDangBai` của Buổi 8 rồi `navigate("/")` | [App.jsx:247-251](src/App.jsx#L247-L251) |
 | `<Route path="*" element={<p>Không tìm thấy trang.</p>}/>` | Làm thành trang `NotFoundPage` có nút về Trang chủ | [App.jsx:551](src/App.jsx#L551), [NotFoundPage.jsx:7](src/pages/NotFoundPage.jsx#L7) |
-| Bước 5: CSS `.nav`, `.nav-link`, `.active` | **Giữ tên class**, màu lấy từ biến CSS để đổi theo giao diện Giáng Sinh / Tết / Tối | [index.css:2938-2969](src/index.css#L2938-L2969) |
+| Bước 5: CSS `.nav`, `.nav-link`, `.active` | **Giữ tên class**, màu lấy từ biến CSS để đổi theo giao diện Giáng Sinh / Tết / Tối | [index.css:2947-2978](src/index.css#L2947-L2978) |
 
 **Vì sao `MapPage` không có state `point` như bài thầy?** Vị trí đã chọn **đã có sẵn ở App** (`viTriDaChon`, [App.jsx:68](src/App.jsx#L68)), dùng chung với bản đồ ở Footer và trang Đăng bài. Thêm `point` nữa là có **2 bản sao** của cùng một dữ liệu, dễ bị lệch nhau. Nên `MapPage` chỉ **đọc** `viTriDaChon` và gọi `onChooseLocation` ([MapPage.jsx:24-30](src/pages/MapPage.jsx#L24-L30)).
 
@@ -1648,7 +1648,7 @@ Thầy có dặn: *"Nếu phiên bản trên máy khác tên Props/hàm, đối 
 3. `<Routes>` thấy URL đổi → chọn `<Route path="/map">` → **gỡ** `HomePage` (unmount), **gắn** `MapPage` (mount) ([App.jsx:477-552](src/App.jsx#L477-L552)).
 4. `App` **không** bị gỡ, nên state `posts`, `boLoc`, `viTriDaChon`... vẫn còn nguyên.
 5. Quay lại `/` → `HomePage` được gắn lại, đọc `posts` từ App → bài đã Thích vẫn hiện là đã Thích.
-6. NavLink tự tính `isActive` → "Bản đồ" có class `nav-link active` ([Navigation.jsx:28](src/components/Navigation.jsx#L28), CSS [index.css:2965](src/index.css#L2965)).
+6. NavLink tự tính `isActive` → "Bản đồ" có class `nav-link active` ([Navigation.jsx:28](src/components/Navigation.jsx#L28), CSS [index.css:2974](src/index.css#L2974)).
 
 **`end` để làm gì?** ([Navigation.jsx:27](src/components/Navigation.jsx#L27)) NavLink mặc định coi "/" là **tiền tố** của mọi đường dẫn, nên "/map", "/create" cũng làm "Trang chủ" sáng lên. `end` bắt phải **khớp đúng** "/" mới sáng.
 
@@ -1672,7 +1672,7 @@ Thầy có dặn: *"Nếu phiên bản trên máy khác tên Props/hàm, đối 
 
 **B. NavLink hiển thị trạng thái đang chọn rõ hơn.**
 - `className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}` ([Navigation.jsx:28](src/components/Navigation.jsx#L28)).
-- CSS: nền đỏ đậm (theo màu giao diện), chữ trắng, **gạch chân vàng** ([index.css:2965](src/index.css#L2965)).
+- CSS: nền đỏ đậm (theo màu giao diện), chữ trắng, **gạch chân vàng** ([index.css:2974](src/index.css#L2974)).
 - Menu trái cũng dùng NavLink ([LeftSidebar.jsx:59-66](src/components/LeftSidebar.jsx#L59-L66)); "Bảng tin" chỉ sáng khi đúng "/" **và** không đang lọc "Đã lưu".
 
 **C. Chọn vị trí ở `/map` rồi sang `/create`: vị trí có được gắn vào bài viết mới không?**
@@ -1752,6 +1752,6 @@ Dùng `useLocation()` lấy `pathname` rồi so sánh ([LeftSidebar.jsx:19](src/
 | Đăng bài xong về trang Bản đồ | [App.jsx:249](src/App.jsx#L249) | `if (thanhCong) navigate("/map");` |
 | URL sai thì tự về Trang chủ | [App.jsx:551](src/App.jsx#L551) | `<Route path="*" element={<Navigate to="/" replace />} />` (import `Navigate` từ react-router-dom) |
 | Thêm trang `/lien-he` | tạo `pages/LienHePage.jsx`, thêm Route trước [App.jsx:551](src/App.jsx#L551), thêm dòng vào `items` [Navigation.jsx:9-17](src/components/Navigation.jsx#L9-L17) | `<Route path="/lien-he" element={<LienHePage />} />`, `["/lien-he", "📞", "Liên hệ"],` |
-| Màu mục menu đang chọn thành xanh | [index.css:2966](src/index.css#L2966) | `background: #126ba5;` (màu trong bài của thầy) |
+| Màu mục menu đang chọn thành xanh | [index.css:2975](src/index.css#L2975) | `background: #126ba5;` (màu trong bài của thầy) |
 | Đổi tên / giới thiệu trên trang Hồ sơ | [nhaPhatTrien.js:6](src/data/nhaPhatTrien.js#L6) | sửa `hoTen`, `gioiThieu`... |
 | Không cuộn lên đầu khi đổi trang | xóa effect [App.jsx:144-146](src/App.jsx#L144-L146) | |

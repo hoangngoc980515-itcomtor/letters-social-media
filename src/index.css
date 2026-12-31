@@ -2616,6 +2616,15 @@ mark {
   white-space: nowrap;
   text-overflow: ellipsis;
 }
+/* Thẻ hẹp không đủ chỗ cho 2 nút nằm ngang (bị cắt thành "Theo ...")
+   nên xếp 2 nút chồng lên nhau, mỗi nút rộng hết thẻ, và chừa chỗ ở đáy thẻ */
+.o-thanh-vien .nhom-nut-thanh-vien {
+  flex-direction: column;
+  align-items: stretch;
+}
+.o-thanh-vien .the-thanh-vien {
+  padding-bottom: 96px;
+}
 
 /* --- Footer: bản đồ --- */
 .khu-ban-do {
