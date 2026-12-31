@@ -18,14 +18,16 @@ const SO_KY_TU_TOI_DA = 500;
 // - Buổi 8: `dangGui` (true khi App đang POST lên API) để khóa nút Đăng bài
 // - Buổi 9: `nguoiDungHienTai` (người đang đăng nhập) do App truyền xuống,
 //   và nút "📍 Vị trí" mở bản đồ để GHIM VỊ TRÍ vào bài (bài nâng cao)
-function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false, nguoiDungHienTai }) {
+// - Buổi 10 (nâng cao C): `viTriBanDau` = vị trí vừa chọn ở trang Bản đồ "/map", được điền sẵn
+//   vào bài mới (người dùng bấm ✕ nếu không muốn gắn)
+function KhungDangBai({ khiDangBai, thamChieuONhap, dangGui = false, nguoiDungHienTai, viTriBanDau = null }) {
   const [noiDung, setNoiDung] = useState("");
   const [chuDe, setChuDe] = useState(CAC_CHU_DE[0]); // mặc định "Học tập"
   const [loi, setLoi] = useState(""); // câu báo lỗi validation ("" = không có lỗi)
   const [anh, setAnh] = useState(null); // ảnh đã chọn (chuỗi data URL), null = chưa chọn
   const [dangXuLyAnh, setDangXuLyAnh] = useState(false); // đang thu nhỏ ảnh
   // Buổi 9: vị trí ghim kèm bài { ten, lng, lat } và có đang mở bản đồ chọn vị trí không
-  const [viTri, chonViTri, xoaViTri] = useChonViTri();
+  const [viTri, chonViTri, xoaViTri] = useChonViTri(viTriBanDau);
   const [moBanDo, setMoBanDo] = useState(false);
 
   // Ref trỏ tới <input type="file"> bị ẩn, để nút "🖼️ Ảnh" bấm hộ nó

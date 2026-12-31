@@ -1,15 +1,17 @@
 # 💌 Letters Social Mini
 
-Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + Vite**, phiên bản Giáng Sinh 2026 🎄.
+Mạng xã hội mini của lớp **Ứng dụng Web**, viết bằng **React + Vite + React Router**, phiên bản **5.0** (Giáng Sinh 2026 🎄 / Tết Đinh Mùi 2027 🧧).
 
 🔗 **Xem trực tiếp:** https://hoangngoc980515-itcomtor.github.io/letters-social-media/
 
 ## Chức năng
 
+- 🧭 **Nhiều trang (SPA) với React Router** (Buổi 10): `/` Trang chủ, `/create` Đăng bài, `/map` Bản đồ, `/thanh-vien` Thành viên, `/profile` Hồ sơ nhà phát triển, `/about` Giới thiệu, `/help` Trợ giúp, URL sai hiện trang 404. Chuyển trang không tải lại, không mất dữ liệu; nút Back / Forward chạy đúng
+- 🗺️ **Trang Bản đồ riêng** `/map`: ghim nhà thành viên + bài viết, chọn vị trí rồi bấm "Đăng bài tại vị trí này" để mang vị trí sang trang Đăng bài
 - 🔍 **Tìm kiếm** theo tên, `@username` hoặc nội dung, không cần gõ dấu ("ngoc" vẫn ra "Ngọc"), có gợi ý người dùng và tô sáng chữ tìm thấy
 - 📌 **Header dính** trên cùng: điều hướng, thông báo, menu tài khoản
 - ✏️ **Đăng bài viết** (bấm nút hoặc Ctrl + Enter), bài mới hiện ở đầu bảng tin
-- 🙈 **Ẩn/hiện khung đăng bài** (nút "✏️ Tạo bài viết" / "✕ Đóng biểu mẫu"), báo lỗi khi đăng bài trống
+- ✏️ **Trang Đăng bài riêng** `/create`, báo lỗi khi đăng bài trống, đăng xong tự về bảng tin
 - 📖 **Xem thêm / Thu gọn** cho bài viết dài hơn 120 ký tự
 - 🏷️ **Chủ đề bài viết** (Học tập / Công nghệ / Chia sẻ): chọn khi đăng, lọc trên bảng tin, nút **Xóa bộ lọc** và bộ đếm "Đang hiển thị X / Y"
 - 🌐 **Kết nối REST API** (JSONPlaceholder): tải thêm bài viết bằng GET, đăng bài gửi JSON bằng POST, có trạng thái Đang tải / Lỗi, nút **Tải lại từ API** (không thêm trùng bài) và bộ đếm bài API / bài cục bộ
@@ -49,9 +51,19 @@ npm run build    # đóng gói vào thư mục docs/ để đưa lên GitHub Pag
 
 ```
 src/
-├── App.jsx                  Component gốc: giữ state chung, chứa các hàm xử lý
+├── main.jsx                 Gắn App vào trang, bọc BrowserRouter (Buổi 10)
+├── App.jsx                  Component gốc: giữ state chung, các hàm xử lý, <Routes>
+├── pages/                   Buổi 10: mỗi trang 1 file
+│   ├── HomePage.jsx         "/"        Bảng tin
+│   ├── CreatePostPage.jsx   "/create"  Đăng bài
+│   ├── MapPage.jsx          "/map"     Bản đồ cộng đồng
+│   ├── ProfilePage.jsx      "/profile" Hồ sơ nhà phát triển
+│   ├── AboutPage.jsx        "/about"   Giới thiệu
+│   ├── HelpPage.jsx         "/help"    Trợ giúp
+│   └── NotFoundPage.jsx     URL sai (404)
 ├── components/
 │   ├── DauTrang.jsx         Header + thanh công cụ dính
+│   ├── Navigation.jsx       Menu chính bằng NavLink (Buổi 10)
 │   ├── ThanhTimKiem.jsx     Ô tìm kiếm + gợi ý người dùng
 │   ├── ToSangTuKhoa.jsx     Tô vàng chữ khớp từ khóa
 │   ├── KhungDangBai.jsx     Khung viết bài mới
@@ -81,7 +93,8 @@ src/
 │   ├── posts.js             Dữ liệu bài viết mẫu
 │   ├── thanhVien.js         Danh sách thành viên của lớp
 │   ├── nguoiDungHienTai.js  Tài khoản mặc định, tìm người đang đăng nhập
-│   └── giaoDien.js          Danh sách chủ đề giao diện (Giáng Sinh, Tết, Tối)
+│   ├── giaoDien.js          Danh sách chủ đề giao diện (Giáng Sinh, Tết, Tối)
+│   └── nhaPhatTrien.js      Thông tin nhà phát triển (trang Hồ sơ)
 └── tienIch/                 Hàm tiện ích và custom hook tự viết
     ├── xuLyChuoi.js         Bỏ dấu, lọc bài viết, tìm người dùng
     ├── xuLyBaiViet.js       Sắp xếp và lọc bảng tin

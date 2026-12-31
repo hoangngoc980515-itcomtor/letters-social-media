@@ -1443,13 +1443,17 @@ mark {
     bottom: 0;
     z-index: 50;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr); /* Buổi 10: thêm nút Bản đồ -> 5 nút */
     padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
     background: var(--nen-the);
     border-top: 1px solid var(--vien);
     box-shadow: 0 -3px 12px #6c30201a;
   }
   .thanh-dieu-huong-duoi button {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     display: grid;
     justify-items: center;
     gap: 2px;
@@ -2929,4 +2933,202 @@ mark {
 }
 [data-giao-dien="tet"] .the-chan-trang {
   background: #fffaf0f2;
+}
+
+/* =============================================================
+   BUỔI 10: REACT ROUTER - MENU ĐIỀU HƯỚNG (Navigation.jsx) VÀ CÁC TRANG
+   Giữ đúng tên class của thầy: .nav, .nav-link, .nav-link.active
+   Màu lấy từ biến (--red, --nen-the...) để tự đổi theo giao diện Giáng Sinh / Tết / Tối
+   ============================================================= */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 20px;
+  justify-content: center;
+  background: var(--nen-the);
+  border-bottom: 1px solid var(--vien);
+}
+.nav-link {
+  color: var(--chu-nhan);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.nav-link:hover {
+  background: var(--nen-hover);
+}
+/* Bài tập nâng cao B: trang đang chọn nổi bật rõ hơn (nền đậm + gạch chân) */
+.nav-link.active {
+  background: linear-gradient(120deg, var(--red), #c6292a);
+  color: #fff;
+  box-shadow: inset 0 -3px 0 #ffd36b;
+}
+@media (max-width: 600px) {
+  .nav {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto; /* điện thoại: menu cuộn ngang thay vì xuống nhiều dòng */
+    padding: 8px 10px;
+  }
+}
+
+/* Link / NavLink dùng lại kiểu của nút cũ (trước Buổi 10 là <button>, nay là thẻ <a>) */
+a.menu-item,
+a.toggle-button,
+a.nut-mo-khung-dang-bai,
+a.nut-dieu-huong {
+  text-decoration: none;
+}
+a.toggle-button {
+  display: inline-block;
+}
+
+/* Khung chung cho các trang mới: /create, /map, /profile, /about, /help, 404 */
+.trang-rieng h2 {
+  margin: 0 0 6px;
+  color: var(--red);
+}
+.trang-rieng h3 {
+  margin: 20px 0 8px;
+  color: var(--chu-nhan);
+}
+.trang-rieng a:not(.toggle-button):not(.nav-link) {
+  color: var(--red);
+  font-weight: 600;
+}
+.mo-ta-trang {
+  margin: 0 0 14px;
+  color: var(--chu-phu);
+  line-height: 1.5;
+}
+.hop-thong-bao {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--nen-o);
+  border: 1px dashed var(--vien);
+  line-height: 1.55;
+}
+.hop-thong-bao p {
+  margin: 0 0 8px;
+}
+.goi-y-nho {
+  font-size: 13px;
+  color: var(--chu-phu);
+}
+
+/* Trang Hồ sơ nhà phát triển */
+.dau-ho-so {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.anh-ho-so {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--red);
+  background: var(--nen-o);
+}
+.nhan-trang {
+  margin: 0;
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--green);
+}
+.vai-tro {
+  margin: 2px 0 0;
+  color: var(--chu-phu);
+}
+.bang-thong-tin {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px 12px;
+  margin: 14px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--nen-o);
+}
+.bang-thong-tin dt {
+  font-weight: bold;
+  color: var(--chu-nhan);
+}
+.bang-thong-tin dd {
+  margin: 0;
+}
+.danh-sach-the {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+.danh-sach-the li {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--nen-o);
+  border: 1px solid var(--vien);
+  font-size: 14px;
+}
+.hanh-trinh {
+  padding-left: 22px;
+  line-height: 1.7;
+}
+
+/* Trang Giới thiệu: bảng các trang */
+.bang-trang {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.bang-trang th,
+.bang-trang td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--vien);
+  text-align: left;
+}
+.bang-trang th {
+  background: var(--nen-o);
+}
+
+/* Trang Trợ giúp: câu hỏi mở / đóng bằng <details> */
+.danh-sach-tro-giup {
+  display: grid;
+  gap: 10px;
+}
+.cau-tro-giup {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--nen-the);
+  border: 1px solid var(--vien);
+}
+.cau-tro-giup summary {
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--chu-nhan);
+}
+.cau-tro-giup[open] summary {
+  color: var(--red);
+}
+.cau-tro-giup p {
+  line-height: 1.6;
+}
+
+/* Trang 404 */
+.trang-404 {
+  text-align: center;
+  padding: 30px 10px;
+}
+.so-404 {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--red);
+  opacity: 0.85;
 }

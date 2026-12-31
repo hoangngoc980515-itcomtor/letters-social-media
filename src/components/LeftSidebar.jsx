@@ -1,22 +1,25 @@
+import { NavLink, useLocation } from "react-router-dom";
 import classAvatar from "../assets/class-avatar.png";
 import BangThongKe from "./BangThongKe";
 
 // Buổi 9: nhận thêm tenDangNhapHienTai (người đang đăng nhập) và dữ liệu cho BangThongKe
+// Buổi 10: menu dùng NavLink của React Router; useLocation() cho biết đang ở trang nào
 function LeftSidebar({
-    manHinh,
-    khiChuyenManHinh,
-    khiMoKhungDangBai,
     boLoc,
+    khiMoBangTin,
     khiMoBaiDaLuu,
+    khiMoTrangCaNhan,
+    tenDangNhapDangXem,
     tenDangNhapHienTai,
     danhSachBaiViet,
     chuDeDangChon,
     khiXemBaiViet,
     khiChonChuDe,
 }) {
-    const dangXemBaiDaLuu = manHinh.loai === "bangTin" && boLoc === "daLuu";
+    const { pathname } = useLocation();
+    const dangXemBaiDaLuu = pathname === "/" && boLoc === "daLuu";
     const laTrangCuaToi =
-        manHinh.loai === "caNhan" && manHinh.tenDangNhap === tenDangNhapHienTai;
+        pathname === "/trang-ca-nhan" && (tenDangNhapDangXem ?? tenDangNhapHienTai) === tenDangNhapHienTai;
 
     // Trả về class "active" cho mục đang được chọn
     const lopMenu = (dangChon) => (dangChon ? "menu-item active" : "menu-item");
@@ -52,26 +55,23 @@ function LeftSidebar({
 
             <nav className="side-menu" aria-label="Menu">
 
-                <button
-                    className={lopMenu(manHinh.loai === "bangTin" && !dangXemBaiDaLuu)}
-                    onClick={() => khiChuyenManHinh({ loai: "bangTin" })}
+                {/* NavLink: bấm là đổi URL; className nhận hàm ({ isActive }) để tô mục đang chọn */}
+                <NavLink
+                    to="/"
+                    end
+                    className={({ isActive }) => lopMenu(isActive && !dangXemBaiDaLuu)}
+                    onClick={khiMoBangTin}
                 >
                     🏠 Bảng tin
-                </button>
+                </NavLink>
 
-                <button
-                    className="menu-item"
-                    onClick={khiMoKhungDangBai}
-                >
+                <NavLink to="/create" className={({ isActive }) => lopMenu(isActive)}>
                     ✏️ Đăng bài
-                </button>
+                </NavLink>
 
-                <button
-                    className={lopMenu(manHinh.loai === "thanhVien")}
-                    onClick={() => khiChuyenManHinh({ loai: "thanhVien" })}
-                >
+                <NavLink to="/thanh-vien" className={({ isActive }) => lopMenu(isActive)}>
                     👥 Thành viên
-                </button>
+                </NavLink>
 
                 <button
                     className={lopMenu(dangXemBaiDaLuu)}
@@ -82,9 +82,7 @@ function LeftSidebar({
 
                 <button
                     className={lopMenu(laTrangCuaToi)}
-                    onClick={() =>
-                        khiChuyenManHinh({ loai: "caNhan", tenDangNhap: tenDangNhapHienTai })
-                    }
+                    onClick={() => khiMoTrangCaNhan(tenDangNhapHienTai)}
                 >
                     👤 Trang của tôi
                 </button>

@@ -1,24 +1,31 @@
+import { useLocation, useNavigate } from "react-router-dom";
 import { giaoDienKeTiep } from "../data/giaoDien";
 
 // =============================================================
 // COMPONENT: ThanhDieuHuongDuoi
 // Thanh menu nằm dưới cùng màn hình, CHỈ HIỆN TRÊN ĐIỆN THOẠI
 // (CSS @media ẩn nó trên máy tính). Thay cho 2 sidebar bị ẩn.
+// Buổi 10: mỗi nút ứng với 1 đường dẫn (Route); useLocation() để biết nút nào đang chọn.
 // =============================================================
-function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, giaoDien, khiChonGiaoDien, tenDangNhapHienTai }) {
+function ThanhDieuHuongDuoi({
+  khiMoBangTin,
+  khiMoTrangCaNhan,
+  tenDangNhapDangXem,
+  giaoDien,
+  khiChonGiaoDien,
+  tenDangNhapHienTai,
+}) {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
   const laTrangCuaToi =
-    manHinh.loai === "caNhan" && manHinh.tenDangNhap === tenDangNhapHienTai;
+    pathname === "/trang-ca-nhan" && (tenDangNhapDangXem ?? tenDangNhapHienTai) === tenDangNhapHienTai;
 
   // Danh sách nút -> dùng map() để tạo ra các nút giống nhau
   const cacNut = [
-    { nhan: "Bảng tin", bieuTuong: "🏠", dangChon: manHinh.loai === "bangTin", manHinhMoi: { loai: "bangTin" } },
-    { nhan: "Thành viên", bieuTuong: "👥", dangChon: manHinh.loai === "thanhVien", manHinhMoi: { loai: "thanhVien" } },
-    {
-      nhan: "Cá nhân",
-      bieuTuong: "👤",
-      dangChon: laTrangCuaToi,
-      manHinhMoi: { loai: "caNhan", tenDangNhap: tenDangNhapHienTai },
-    },
+    { nhan: "Bảng tin", bieuTuong: "🏠", dangChon: pathname === "/", khiBam: khiMoBangTin },
+    { nhan: "Bản đồ", bieuTuong: "🗺️", dangChon: pathname === "/map", khiBam: () => navigate("/map") },
+    { nhan: "Thành viên", bieuTuong: "👥", dangChon: pathname === "/thanh-vien", khiBam: () => navigate("/thanh-vien") },
+    { nhan: "Cá nhân", bieuTuong: "👤", dangChon: laTrangCuaToi, khiBam: () => khiMoTrangCaNhan(tenDangNhapHienTai) },
   ];
 
   return (
@@ -29,7 +36,7 @@ function ThanhDieuHuongDuoi({ manHinh, khiChuyenManHinh, giaoDien, khiChonGiaoDi
           type="button"
           className={nut.dangChon ? "dang-chon" : ""}
           aria-current={nut.dangChon ? "page" : undefined}
-          onClick={() => khiChuyenManHinh(nut.manHinhMoi)}
+          onClick={nut.khiBam}
         >
           <span aria-hidden="true">{nut.bieuTuong}</span>
           {nut.nhan}

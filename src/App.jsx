@@ -1,13 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import DauTrang from "./components/DauTrang";
-import NewsFeed from "./components/NewsFeed";
+import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import LeftSidebar from "./components/LeftSidebar";
 import RightSidebar from "./components/RightSidebar";
 import TrangThanhVien from "./components/TrangThanhVien";
 import TrangCaNhan from "./components/TrangCaNhan";
 import ThanhDieuHuongDuoi from "./components/ThanhDieuHuongDuoi";
-import KhungDangBai from "./components/KhungDangBai";
+// Buổi 10: mỗi trang (Page) là 1 component riêng trong thư mục pages/
+import HomePage from "./pages/HomePage";
+import CreatePostPage from "./pages/CreatePostPage";
+import MapPage from "./pages/MapPage";
+import ProfilePage from "./pages/ProfilePage";
+import AboutPage from "./pages/AboutPage";
+import HelpPage from "./pages/HelpPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { initialPosts } from "./data/posts";
 import { timNguoiDung, TEN_DANG_NHAP_MAC_DINH } from "./data/nguoiDungHienTai";
 import { danhSachThanhVien } from "./data/thanhVien";
@@ -43,8 +51,7 @@ function App() {
   const [tuKhoaTimKiem, setTuKhoaTimKiem] = useState("");
   const [kieuSapXep, setKieuSapXep] = useState("moiNhat");
   const [boLoc, setBoLoc] = useState("tatCa");
-  // Buổi 7: ẩn/hiện khung đăng bài và lọc theo chủ đề
-  const [hienKhungDangBai, setHienKhungDangBai] = useState(false);
+  // Buổi 7: lọc theo chủ đề (Buổi 10: khung đăng bài đã chuyển sang trang riêng "/create")
   const [chuDeDangChon, setChuDeDangChon] = useState(TAT_CA_CHU_DE);
   // Buổi 8: trạng thái gọi API (Loading / Error)
   const [dangTaiApi, setDangTaiApi] = useState(true); // đang GET lần đầu
@@ -52,8 +59,10 @@ function App() {
   const [dangTaiLai, setDangTaiLai] = useState(false); // nâng cao A: Loading riêng của nút Tải lại
   const [dangGuiBai, setDangGuiBai] = useState(false); // đang POST
   const [loiGuiBai, setLoiGuiBai] = useState("");
-  // Màn hình đang xem: { loai: "bangTin" } | { loai: "thanhVien" } | { loai: "caNhan", tenDangNhap }
-  const [manHinh, setManHinh] = useState({ loai: "bangTin" });
+  // Buổi 10: trước đây state manHinh quyết định đang xem bảng tin / thành viên / trang cá nhân.
+  // Nay mỗi màn hình là 1 Route có URL riêng -> chỉ còn cần nhớ đang xem trang cá nhân của AI
+  // (null = của chính mình). Buổi 11 sẽ đưa tên này lên URL bằng Dynamic Route (/user/:id).
+  const [tenDangNhapDangXem, setTenDangNhapDangXem] = useState(null);
   // Buổi 9 - bản đồ ở Footer: hiện / ẩn và vị trí đã chọn (đúng slide: App giữ state vị trí)
   const [hienBanDo, setHienBanDo] = useState(false);
   const [viTriDaChon, setSelectedLocation] = useChonViTri(); // setSelectedLocation: đúng tên trong slide
@@ -61,8 +70,10 @@ function App() {
   // Giờ hiện tại, tự cập nhật mỗi phút (để "5 phút trước" tự đổi)
   const bayGio = useDongHo();
 
-  // Ref trỏ tới ô nhập của khung đăng bài (để đưa con trỏ chuột vào khi cần)
-  const oNhapDangBai = useRef(null);
+  // Buổi 10: useNavigate() trả về hàm navigate("/duong-dan") để CHUYỂN TRANG BẰNG CODE
+  // (khác Link/NavLink là chuyển trang khi người dùng bấm). useLocation() cho biết URL hiện tại.
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   // ================= 2. DỮ LIỆU DẪN XUẤT =================
   // Tính ra từ state có sẵn mỗi lần render: KHÔNG tạo thêm state, KHÔNG cần useEffect
@@ -128,6 +139,11 @@ function App() {
     taiBaiViet();
     return () => boHuy.abort(); // cleanup: App bị gỡ (hoặc StrictMode chạy thử) -> hủy request
   }, [setPosts]); // setPosts không bao giờ đổi -> effect chỉ chạy 1 lần
+
+  // Buổi 10: chuyển sang trang khác thì cuộn lên đầu trang (giống web nhiều trang bình thường)
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
 
   // Gắn thuộc tính data-giao-dien lên thẻ <html> để CSS đổi màu theo giao diện (Giáng Sinh / Tết / Tối)
   useEffect(() => {
@@ -223,8 +239,15 @@ function App() {
     setChuDeDangChon(TAT_CA_CHU_DE);
     setKieuSapXep("moiNhat");
     setShowFeed(true);
-    setHienKhungDangBai(false); // gửi thành công thì đóng biểu mẫu
     return true; // báo cho form: được xóa nội dung
+  }
+
+  // Buổi 10: đăng bài từ trang "/create" -> thành công thì navigate("/") về bảng tin để thấy bài mới.
+  // (Đăng trên trang cá nhân thì dùng thẳng xuLyDangBai: ở lại trang đó, không chuyển trang.)
+  async function handleAddPost(noiDung, chuDe, anh, viTri) {
+    const thanhCong = await xuLyDangBai(noiDung, chuDe, anh, viTri);
+    if (thanhCong) navigate("/");
+    return thanhCong; // vẫn trả true/false cho form như Buổi 8-9
   }
 
   // Đưa bảng tin về trạng thái "hiện tất cả bài" (dùng chung cho nhiều nút điều hướng)
@@ -235,16 +258,11 @@ function App() {
     setShowFeed(true);
   }
 
-  // Bấm "✏️ Đăng bài" ở menu trái: về bảng tin (bỏ lọc "Đã lưu"...) rồi đưa con trỏ vào ô nhập
-  function moKhungDangBai() {
-    setManHinh({ loai: "bangTin" });
+  // Bấm "🏠 Bảng tin" (menu trái, thanh dưới, nút quay lại ở trang cá nhân):
+  // về trang "/" và xem LẠI TẤT CẢ bài (bỏ bộ lọc "Đã lưu", chủ đề, từ khóa)
+  function moBangTin() {
     datLaiBoLocBangTin();
-    setHienKhungDangBai(true); // khung đang ẩn thì mở ra
-    // setTimeout: đợi React vẽ xong màn hình bảng tin (có khung đăng bài) rồi mới focus
-    setTimeout(() => {
-      oNhapDangBai.current?.focus();
-      oNhapDangBai.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 0);
+    navigate("/");
   }
 
   // Thêm bình luận. idBinhLuanCha = null: bình luận mới; có id: là câu TRẢ LỜI bình luận đó
@@ -311,26 +329,18 @@ function App() {
     }
   }
 
-  function chuyenManHinh(manHinhMoi) {
-    setManHinh(manHinhMoi);
-    // Bấm "🏠 Bảng tin" (menu trái, header, thanh dưới, nút quay lại) = xem LẠI TẤT CẢ bài:
-    // bỏ bộ lọc "Đã lưu"/"Bài của tôi"..., bỏ chủ đề, bỏ từ khóa và hiện bảng tin nếu đang ẩn
-    if (manHinhMoi.loai === "bangTin") {
-      datLaiBoLocBangTin();
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
+  // Mở trang cá nhân của 1 thành viên: nhớ tên người cần xem rồi chuyển tới Route "/trang-ca-nhan"
   function moTrangCaNhan(tenDangNhap) {
-    chuyenManHinh({ loai: "caNhan", tenDangNhap });
+    setTenDangNhapDangXem(tenDangNhap);
+    navigate("/trang-ca-nhan");
   }
 
   function xuLyDoiTuKhoa(tuKhoaMoi) {
     setTuKhoaTimKiem(tuKhoaMoi);
-    // Gõ tìm kiếm -> tự quay về bảng tin và hiện bảng tin nếu đang ẩn
+    // Gõ tìm kiếm -> tự quay về trang chủ "/" (kết quả hiện ở bảng tin) và hiện bảng tin nếu đang ẩn
     if (tuKhoaMoi.trim() !== "") {
       setShowFeed(true);
-      setManHinh({ loai: "bangTin" });
+      if (pathname !== "/") navigate("/");
     }
   }
 
@@ -345,11 +355,11 @@ function App() {
 
   // Menu "🔖 Đã lưu": về bảng tin và lọc các bài đã lưu
   function moBaiDaLuu() {
-    setManHinh({ loai: "bangTin" });
     setShowFeed(true);
     setTuKhoaTimKiem("");
     setChuDeDangChon(TAT_CA_CHU_DE);
     setBoLoc("daLuu");
+    navigate("/");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -364,29 +374,28 @@ function App() {
   function dangNhap(tenDangNhap) {
     setTenDangNhapHienTai(tenDangNhap);
     setBoLoc("tatCa"); // bộ lọc "Bài của tôi", "Đã lưu"... của người cũ không còn đúng nữa
-    setHienKhungDangBai(false);
-    chuyenManHinh({ loai: "caNhan", tenDangNhap });
+    moTrangCaNhan(tenDangNhap);
   }
 
   // Bấm 1 bài trong bảng thống kê: về bảng tin, bỏ lọc, rồi cuộn tới đúng bài đó
   function xemBaiViet(id) {
-    setManHinh({ loai: "bangTin" });
+    navigate("/");
     setShowFeed(true);
     setTuKhoaTimKiem("");
     setChuDeDangChon(TAT_CA_CHU_DE);
     setBoLoc("tatCa");
-    // Đợi React vẽ xong bảng tin rồi mới tìm thẻ bài viết (giống moKhungDangBai)
+    // Đợi React vẽ xong bảng tin (và cuộn lên đầu khi đổi trang) rồi mới tìm thẻ bài viết
     setTimeout(() => {
       const theBaiViet = document.getElementById(`bai-viet-${id}`);
       theBaiViet?.scrollIntoView({ behavior: "smooth", block: "center" });
       theBaiViet?.classList.add("nhap-nhay");
       setTimeout(() => theBaiViet?.classList.remove("nhap-nhay"), 1600);
-    }, 0);
+    }, 100);
   }
 
   // Bấm 1 chủ đề trong bảng thống kê: về bảng tin và lọc theo chủ đề đó
   function chonChuDeTuThongKe(chuDe) {
-    setManHinh({ loai: "bangTin" });
+    navigate("/");
     setShowFeed(true);
     setBoLoc("tatCa"); // đang ở "Đã lưu" thì bỏ, để thấy đủ bài của chủ đề
     setChuDeDangChon(chuDe);
@@ -414,6 +423,22 @@ function App() {
     tenDangNhapHienTai: toi, // Buổi 9: PostCard cần để biết bài nào là "của tôi"
   };
 
+  // Buổi 10: các props của NewsFeed (trang chủ) gom vào 1 object, HomePage truyền tiếp bằng {...}
+  const thamSoBangTin = {
+    posts: baiVietHienThi,
+    tuKhoa: tuKhoaTimKiem,
+    tongSoBaiViet: posts.length,
+    khiXoaTuKhoa: () => setTuKhoaTimKiem(""),
+    kieuSapXep,
+    khiDoiKieuSapXep: setKieuSapXep,
+    boLoc,
+    khiDoiBoLoc: setBoLoc,
+    chuDeDangChon,
+    khiDoiChuDe: setChuDeDangChon,
+    khiXoaBoLoc: xoaBoLoc,
+    ...hanhDongBaiViet,
+  };
+
   // ================= 5. GIAO DIỆN (JSX) =================
   return (
     <>
@@ -422,23 +447,23 @@ function App() {
         khiDoiTuKhoa={xuLyDoiTuKhoa}
         danhSachNguoiDung={danhSachNguoiDung}
         danhSachBaiViet={posts}
-        manHinh={manHinh}
-        khiChuyenManHinh={chuyenManHinh}
         khiMoTrangCaNhan={moTrangCaNhan}
         giaoDien={thongTinGiaoDien}
         khiChonGiaoDien={setGiaoDien}
         khiKhoiPhucDuLieu={khoiPhucDuLieuMau}
         bayGio={bayGio}
         nguoiDungHienTai={nguoiDungHienTai}
-        khiDoiTaiKhoan={() => chuyenManHinh({ loai: "thanhVien" })}
+        khiDoiTaiKhoan={() => navigate("/thanh-vien")}
       />
+      {/* Buổi 10: menu điều hướng chính bằng NavLink (dưới header, giống bài của thầy) */}
+      <Navigation khiMoBangTin={datLaiBoLocBangTin} />
       <div className="page">
         <LeftSidebar
-          manHinh={manHinh}
-          khiChuyenManHinh={chuyenManHinh}
-          khiMoKhungDangBai={moKhungDangBai}
           boLoc={boLoc}
+          khiMoBangTin={moBangTin}
           khiMoBaiDaLuu={moBaiDaLuu}
+          khiMoTrangCaNhan={moTrangCaNhan}
+          tenDangNhapDangXem={tenDangNhapDangXem}
           tenDangNhapHienTai={toi}
           danhSachBaiViet={baiVietTheoTaiKhoan}
           chuDeDangChon={chuDeDangChon}
@@ -446,108 +471,85 @@ function App() {
           khiChonChuDe={chonChuDeTuThongKe}
         />
         <main className="feed-panel" id="feed-area">
-          {/* Hiện màn hình tương ứng với state manHinh (conditional rendering) */}
-          {manHinh.loai === "bangTin" && (
-            <>
-              <div className="feed-heading">
-                <h2>📣 Bảng tin lớp</h2>
-                <button className="toggle-button" aria-expanded={showFeed} onClick={() => setShowFeed(prev => !prev)}>
-                  {showFeed ? "◉ Ẩn bảng tin" : "◉ Hiện bảng tin"}
-                </button>
-              </div>
-              <p className="feed-description">Chia sẻ, học tập và cùng xây dựng dự án Letters Social Mini! 🎄</p>
-
-              {/* Buổi 7 - Bài 2: ? : chọn chữ trên nút, && quyết định có vẽ KhungDangBai không */}
-              <button
-                type="button"
-                className="nut-mo-khung-dang-bai"
-                aria-expanded={hienKhungDangBai}
-                onClick={() => setHienKhungDangBai(dangHien => !dangHien)}
-              >
-                {hienKhungDangBai ? "✕ Đóng biểu mẫu" : "✏️ Tạo bài viết"}
-              </button>
-              {hienKhungDangBai && (
-                <>
-                  {/* Buổi 8: đang gửi / gửi lỗi -> conditional rendering bằng && */}
-                  {dangGuiBai && <p className="trang-thai-api" role="status">⏳ Đang gửi bài viết lên API...</p>}
-                  {loiGuiBai && <p className="trang-thai-api loi" role="alert">⚠️ {loiGuiBai}</p>}
-                  <KhungDangBai
-                    khiDangBai={xuLyDangBai}
-                    thamChieuONhap={oNhapDangBai}
-                    dangGui={dangGuiBai}
-                    nguoiDungHienTai={nguoiDungHienTai}
-                  />
-                </>
-              )}
-
-              {/* Buổi 8: trạng thái tải bài viết từ API */}
-              <div className="thanh-api">
-                {dangTaiApi ? (
-                  <p className="trang-thai-api" role="status">⏳ Đang tải bài viết từ API...</p>
-                ) : (
-                  // Nâng cao C: số bài API / cục bộ; chưa có bài API thì ghi khác (? :)
-                  <p className="dem-nguon-bai">
-                    🌐 {soBaiApi > 0 ? `${soBaiApi} bài từ API` : "Chưa có bài từ API"} · 💾 {soBaiCucBo} bài cục bộ
-                  </p>
-                )}
-                <button
-                  type="button"
-                  className="nut-phu nut-tai-lai-api"
-                  onClick={taiLaiTuApi}
-                  disabled={dangTaiApi || dangTaiLai}
-                >
-                  {dangTaiLai ? "⏳ Đang tải lại..." : "🔄 Tải lại từ API"}
-                </button>
-              </div>
-              {loiTaiApi && (
-                <p className="trang-thai-api loi" role="alert">⚠️ {loiTaiApi}. Đang dùng dữ liệu mẫu.</p>
-              )}
-
-              {showFeed && (
-                <NewsFeed
-                  posts={baiVietHienThi}
-                  tuKhoa={tuKhoaTimKiem}
-                  tongSoBaiViet={posts.length}
-                  khiXoaTuKhoa={() => setTuKhoaTimKiem("")}
-                  kieuSapXep={kieuSapXep}
-                  khiDoiKieuSapXep={setKieuSapXep}
-                  boLoc={boLoc}
-                  khiDoiBoLoc={setBoLoc}
-                  chuDeDangChon={chuDeDangChon}
-                  khiDoiChuDe={setChuDeDangChon}
-                  khiXoaBoLoc={xoaBoLoc}
+          {/* Buổi 10: Routes chọn ĐÚNG 1 Route khớp với URL hiện tại rồi hiển thị element của Route đó.
+              State (posts, bộ lọc, vị trí...) nằm ở App, KHÔNG nằm trong Page
+              -> chuyển trang thì Page bị gỡ (unmount) nhưng dữ liệu vẫn còn. */}
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  showFeed={showFeed}
+                  khiBatTatBangTin={() => setShowFeed(prev => !prev)}
+                  dangTaiApi={dangTaiApi}
+                  loiTaiApi={loiTaiApi}
+                  dangTaiLai={dangTaiLai}
+                  soBaiApi={soBaiApi}
+                  soBaiCucBo={soBaiCucBo}
+                  khiTaiLaiTuApi={taiLaiTuApi}
+                  thamSoBangTin={thamSoBangTin}
+                />
+              }
+            />
+            <Route
+              path="/create"
+              element={
+                <CreatePostPage
+                  onAddPost={handleAddPost}
+                  sending={dangGuiBai}
+                  sendError={loiGuiBai}
+                  nguoiDungHienTai={nguoiDungHienTai}
+                  viTriTuBanDo={viTriDaChon}
+                />
+              }
+            />
+            <Route
+              path="/map"
+              element={
+                <MapPage
+                  viTriDaChon={viTriDaChon}
+                  onChooseLocation={setSelectedLocation}
+                  diemTrenBanDo={diemTrenBanDo}
+                />
+              }
+            />
+            <Route path="/profile" element={<ProfilePage posts={posts} khiMoTrangCaNhan={moTrangCaNhan} />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/help" element={<HelpPage />} />
+            <Route
+              path="/thanh-vien"
+              element={
+                <TrangThanhVien
+                  danhSachNguoiDung={danhSachNguoiDung}
+                  khiMoTrangCaNhan={moTrangCaNhan}
+                  dangTheoDoi={dangTheoDoi}
+                  khiTheoDoi={xuLyTheoDoi}
+                  tenDangNhapHienTai={toi}
+                  khiDangNhap={dangNhap}
+                />
+              }
+            />
+            <Route
+              path="/trang-ca-nhan"
+              element={
+                <TrangCaNhan
+                  tenDangNhap={tenDangNhapDangXem ?? toi}
+                  danhSachBaiViet={baiVietTheoTaiKhoan}
+                  danhSachNguoiDung={danhSachNguoiDung}
+                  khiQuayLai={moBangTin}
+                  dangTheoDoi={dangTheoDoi}
+                  khiTheoDoi={xuLyTheoDoi}
+                  nguoiDungHienTai={nguoiDungHienTai}
+                  khiDangBai={xuLyDangBai}
+                  dangGui={dangGuiBai}
+                  khiDoiNha={xuLyDoiNha}
                   {...hanhDongBaiViet}
                 />
-              )}
-            </>
-          )}
-
-          {manHinh.loai === "thanhVien" && (
-            <TrangThanhVien
-              danhSachNguoiDung={danhSachNguoiDung}
-              khiMoTrangCaNhan={moTrangCaNhan}
-              dangTheoDoi={dangTheoDoi}
-              khiTheoDoi={xuLyTheoDoi}
-              tenDangNhapHienTai={toi}
-              khiDangNhap={dangNhap}
+              }
             />
-          )}
-
-          {manHinh.loai === "caNhan" && (
-            <TrangCaNhan
-              tenDangNhap={manHinh.tenDangNhap}
-              danhSachBaiViet={baiVietTheoTaiKhoan}
-              danhSachNguoiDung={danhSachNguoiDung}
-              khiQuayLai={() => chuyenManHinh({ loai: "bangTin" })}
-              dangTheoDoi={dangTheoDoi}
-              khiTheoDoi={xuLyTheoDoi}
-              nguoiDungHienTai={nguoiDungHienTai}
-              khiDangBai={xuLyDangBai}
-              dangGui={dangGuiBai}
-              khiDoiNha={xuLyDoiNha}
-              {...hanhDongBaiViet}
-            />
-          )}
+            {/* path="*": URL không khớp Route nào ở trên -> trang "Không tìm thấy trang" */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
         </main>
         <RightSidebar
           giaoDien={thongTinGiaoDien}
@@ -569,8 +571,9 @@ function App() {
         diemTrenBanDo={diemTrenBanDo}
       />
       <ThanhDieuHuongDuoi
-        manHinh={manHinh}
-        khiChuyenManHinh={chuyenManHinh}
+        khiMoBangTin={moBangTin}
+        khiMoTrangCaNhan={moTrangCaNhan}
+        tenDangNhapDangXem={tenDangNhapDangXem}
         giaoDien={thongTinGiaoDien}
         khiChonGiaoDien={setGiaoDien}
         tenDangNhapHienTai={toi}

@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import ThanhTimKiem from "./ThanhTimKiem";
 import { useBamRaNgoai } from "../tienIch/useBamRaNgoai";
 import { sapXepBaiViet } from "../tienIch/xuLyBaiViet";
@@ -20,8 +21,6 @@ function DauTrang({
   khiDoiTuKhoa,
   danhSachNguoiDung,
   danhSachBaiViet,
-  manHinh,
-  khiChuyenManHinh,
   khiMoTrangCaNhan,
   giaoDien, // thông tin giao diện đang dùng { ma, ten, bieuTuong, nhanDauTrang... }
   khiChonGiaoDien, // callback: chọn giao diện theo mã "noel" / "tet" / "toi"
@@ -76,22 +75,13 @@ function DauTrang({
       {/* ===== Phần 2: Thanh công cụ dính trên cùng ===== */}
       <div className="thanh-cong-cu">
         <div className="thanh-cong-cu-ben-trong">
-          <nav className="menu-dieu-huong" aria-label="Điều hướng chính">
-            <button
-              className={manHinh.loai === "bangTin" ? "nut-dieu-huong dang-chon" : "nut-dieu-huong"}
-              onClick={() => khiChuyenManHinh({ loai: "bangTin" })}
-              title="Trang chủ"
-            >
-              🏠 <span>Trang chủ</span>
-            </button>
-            <button
-              className={manHinh.loai === "thanhVien" ? "nut-dieu-huong dang-chon" : "nut-dieu-huong"}
-              onClick={() => khiChuyenManHinh({ loai: "thanhVien" })}
-              title="Thành viên"
-            >
-              👥 <span>Thành viên</span>
-            </button>
-          </nav>
+          {/* Buổi 10: các nút điều hướng đã chuyển xuống thanh <Navigation/> (NavLink).
+              Ở đây chỉ còn logo nhỏ: Link về trang chủ "/" */}
+          <div className="menu-dieu-huong">
+            <Link to="/" className="nut-dieu-huong" title="Về Trang chủ">
+              💌 <span>Letters</span>
+            </Link>
+          </div>
 
           <ThanhTimKiem
             tuKhoa={tuKhoaTimKiem}
